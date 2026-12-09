@@ -4,7 +4,7 @@ Tags: giveaway, contest, sweepstakes, advent calendar, prize draw
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -69,6 +69,15 @@ No. For GDPR reasons, newsletter actions can never be required. They only give e
 
 Yes. In the *Embedding* box of a giveaway, choose the RafflePress giveaway it replaces. Posts that contain the old shortcode or block then show the new giveaway, even after RafflePress is deactivated.
 
+== Screenshots ==
+
+1. The giveaway widget: prize, countdown, sign-up form and bonus actions.
+2. A participant's view: entries, actions done and the personal referral link.
+3. Advent calendar: one box and one prize per day.
+4. Promotion banner (home page) and card (sidebar) with a live countdown.
+5. Participants page: statistics per action and the manual draw (accept or refuse the suggested winner).
+6. Everything a participant did, in one click.
+
 == External services ==
 
 This plugin connects to the following third-party services, only for features you turn on.
@@ -88,6 +97,9 @@ This plugin connects to the following third-party services, only for features yo
 RafflePress is a trademark of its owner. MD Concours is an independent project: it is not affiliated with, endorsed by or sponsored by RafflePress. The name is only used to describe compatibility with existing RafflePress shortcodes and blocks. Other product names mentioned belong to their respective owners.
 
 == Changelog ==
+
+= 1.6.1 =
+* Participants page: style of the "required" tag in the statistics and participant details.
 
 = 1.6.0 =
 * Participants page: statistics per action (participants who did it, percentage, entries earned) and global indicators.

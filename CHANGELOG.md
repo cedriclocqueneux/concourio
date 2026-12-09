@@ -2,6 +2,10 @@
 
 All notable changes to MD Concours.
 
+## 1.6.1
+- Participants page: style of the "required" tag in the statistics and participant details.
+- WordPress.org images (icon, banner, screenshots) in `.wordpress-org/`.
+
 ## 1.6.0
 - Participants page: statistics per action (participants who did it, percentage, entries earned) and global indicators (confirmed e-mails, newsletter, referrals, average entries).
 - Click a participant (name or number of entries) to see everything they did; a summary shows on hover.

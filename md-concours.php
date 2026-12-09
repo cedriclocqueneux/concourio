@@ -3,7 +3,7 @@
  * Plugin Name:       MD Concours
  * Plugin URI:        https://github.com/cedriclocqueneux/md-concours
  * Description:       Giveaways and prize draws with bonus actions: social networks, referrals, questions, polls and newsletter sign-up (Brevo, Mailchimp), advent calendar, country restriction. Takes over the display of old RafflePress giveaways.
- * Version:           1.6.0
+ * Version:           1.6.1
  * Author:            Maison et Domotique
  * Author URI:        https://www.maison-et-domotique.com/
  * Requires at least: 6.2
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MD_CONCOURS_VERSION', '1.6.0' );
+define( 'MD_CONCOURS_VERSION', '1.6.1' );
 define( 'MD_CONCOURS_FILE', __FILE__ );
 define( 'MD_CONCOURS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'MD_CONCOURS_URL', plugin_dir_url( __FILE__ ) );
