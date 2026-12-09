@@ -35,6 +35,8 @@ class MD_Concours_Contest {
 			'geo_limit'       => 0,
 			'geo_countries'   => array(),
 			'geo_message'     => '',
+			'exclude_sites'   => 0,
+			'exclude_abroad'  => 0,
 		);
 	}
 

@@ -2,6 +2,9 @@
 
 All notable changes to MD Concours.
 
+## 1.8.0
+- Optional draw exclusions (giveaway listing sites, connection outside the giveaway countries), set per giveaway and adjustable at draw time. `{exclusions}` rules tag, added to the rules template.
+
 ## 1.7.0
 - Participant origin recorded at sign-up (first external site, or `utm_source`), shown in an Origin column, in the details, the CSV export and a per-origin table.
 - Giveaway listing sites in red, keywords set in Settings → Giveaway sites (`concours, reflexemedia` by default).

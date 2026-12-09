@@ -29,12 +29,13 @@ class MD_Concours_Rules {
 			'{area}'            => '{zone}',
 			'{reply_delay}'     => '{delai_reponse}',
 			'{politeness}'      => '{politesse}',
+			'{exclusions}'      => '{exclusions}',
 		);
 	}
 
 	/** Tags whose value is a block of paragraphs: they must stand alone on their line. */
 	private static function block_tags() {
-		return array( '{politeness}', '{politesse}' );
+		return array( '{politeness}', '{politesse}', '{exclusions}' );
 	}
 
 	/** Available tags and their description (shown in the admin), in the admin's language. */
@@ -57,6 +58,7 @@ class MD_Concours_Rules {
 			'{area}'            => __( 'Residence condition: “living in France”…', 'md-concours' ),
 			'{reply_delay}'     => __( 'Time the winner has to reply (Settings)', 'md-concours' ),
 			'{politeness}'      => __( 'Politeness clause, if enabled in Settings (on its own line)', 'md-concours' ),
+			'{exclusions}'      => __( 'Draw exclusions, if enabled in the giveaway settings (on its own line)', 'md-concours' ),
 		);
 		if ( 0 !== strpos( determine_locale(), 'fr' ) ) {
 			return $desc;
@@ -113,6 +115,20 @@ class MD_Concours_Rules {
 			. '<p>' . esc_html__( 'Why ask for a hello and a thank you? Behind every giveaway, there are prizes to find, discussions with partners, winners to follow up and sometimes shipping paid by the Organizer. A friendly word in return is all we ask!', 'md-concours' ) . '</p>';
 	}
 
+	/** Clauses for the draw exclusions of a contest (paragraphs), or nothing. */
+	private static function exclusions( $s, array $allowed ) {
+		$out = '';
+		if ( ! empty( $s['exclude_sites'] ) ) {
+			/* translators: %s: site name. */
+			$out .= '<p>' . esc_html( sprintf( __( 'Entries coming from websites, forums or newsletters that list giveaways are not taken into account in the draw: the Organizer wishes to reward the readers of %s.', 'md-concours' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ) ) . '</p>';
+		}
+		if ( ! empty( $s['exclude_abroad'] ) && ! empty( $s['geo_limit'] ) && $allowed ) {
+			/* translators: %s: allowed countries. */
+			$out .= '<p>' . esc_html( sprintf( __( 'Only entries made from a connection located in the Giveaway area (%s), as determined from the IP address, are taken into account in the draw.', 'md-concours' ), MD_Concours_Geo::names( $allowed ) ) ) . '</p>';
+		}
+		return $out;
+	}
+
 	private static function fmt_date( $ts ) {
 		return $ts ? MD_Concours_I18n::long_datetime( $ts ) : '…';
 	}
@@ -166,6 +182,7 @@ class MD_Concours_Rules {
 			'{area}'            => esc_html( self::area( $allowed ) ),
 			'{reply_delay}'     => esc_html( self::reply_delay() ),
 			'{politeness}'      => self::politeness(),
+			'{exclusions}'      => self::exclusions( $s, $allowed ),
 		);
 		foreach ( self::aliases() as $tag => $alias ) {
 			$values[ $alias ] = $values[ $tag ];
@@ -243,6 +260,7 @@ class MD_Concours_Rules {
 			$t[] = $p( __( 'A draw takes place after the end date of the Giveaway among valid entries. Each entry counts as one ticket: the more entries a participant has, the higher their chances of being drawn.', 'md-concours' ) );
 		}
 		$t[] = $p( __( 'The Organizer checks that each winner’s entry is valid before confirming their prize.', 'md-concours' ) );
+		$t[] = '{exclusions}'; // Replaced by the exclusion clauses, or by nothing (giveaway settings).
 
 		$t[] = $h( __( 'Article 6 – Notification of winners and delivery of prizes', 'md-concours' ) );
 		$t[] = $p( __( 'Winners are notified by e-mail at the address given when signing up. It is up to participants to check their inbox, including their spam folder.', 'md-concours' ) );

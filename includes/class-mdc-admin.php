@@ -241,6 +241,15 @@ class MD_Concours_Admin {
 				<td><?php self::geo_field( $s ); ?></td>
 			</tr>
 			<tr>
+				<th><?php esc_html_e( 'Excluded from the draw', 'md-concours' ); ?></th>
+				<td>
+					<label><input type="checkbox" name="mdc[exclude_sites]" value="1" <?php checked( $s['exclude_sites'] ); ?>> <?php esc_html_e( 'Participants who came from a giveaway listing site', 'md-concours' ); ?></label><br>
+					<label><input type="checkbox" name="mdc[exclude_abroad]" value="1" <?php checked( $s['exclude_abroad'] ); ?>> <?php esc_html_e( 'Participants whose connection is outside the giveaway countries', 'md-concours' ); ?></label>
+					<p class="description"><?php esc_html_e( 'These participants can still enter, but the draw will not suggest them. Giveaway sites are the keywords set in Settings; the country only applies if the giveaway is restricted to certain countries, and participants whose country is unknown are kept. You can change these options again when drawing.', 'md-concours' ); ?></p>
+					<p class="mdc-warn"><?php /* translators: %s: rules tag. */ printf( esc_html__( 'Announce it in the rules: the %s tag adds the matching clause (it is in the rules template).', 'md-concours' ), '<code>{exclusions}</code>' ); ?></p>
+				</td>
+			</tr>
+			<tr>
 				<th><label for="mdc-consent"><?php esc_html_e( 'Checkbox', 'md-concours' ); ?></label></th>
 				<td><input type="text" id="mdc-consent" name="mdc[consent_label]" value="<?php echo esc_attr( $s['consent_label'] ); ?>" class="large-text"></td>
 			</tr>
@@ -428,6 +437,8 @@ class MD_Concours_Admin {
 			'geo_limit'       => empty( $in['geo_limit'] ) ? 0 : 1,
 			'geo_countries'   => self::sanitize_countries( isset( $in['geo_countries'] ) ? $in['geo_countries'] : array() ),
 			'geo_message'     => sanitize_textarea_field( isset( $in['geo_message'] ) ? $in['geo_message'] : '' ),
+			'exclude_sites'   => empty( $in['exclude_sites'] ) ? 0 : 1,
+			'exclude_abroad'  => empty( $in['exclude_abroad'] ) ? 0 : 1,
 		);
 		if ( ! $s['geo_countries'] ) {
 			$s['geo_limit'] = 0; // Aucun pays choisi : pas de restriction.
@@ -732,7 +743,8 @@ class MD_Concours_Admin {
 				return 'pending' === $w['status'];
 			}
 		);
-		$pool     = self::draw_pool( $contest, $s, $round, $winners );
+		$pool_all = self::draw_pool( $contest, $s, $round, $winners );
+		$pool     = self::filter_pool( $contest, $pool_all, self::default_filters( $s ) );
 
 		echo '<tr><td><strong>' . esc_html( $label ) . '</strong><br><small>' . /* translators: 1: accepted winners, 2: winners per draw. */ esc_html( sprintf( __( '%1$d / %2$d winner(s) accepted', 'md-concours' ), count( $accepted ), (int) $s['winners_count'] ) ) . '</small></td>';
 		echo '<td>' . count( MD_Concours_Participants::pool( $contest, $round ) ) . '</td><td>';
@@ -759,6 +771,11 @@ class MD_Concours_Admin {
 			/* translators: 1: number of entries, 2: chance in percent. */
 			echo '<br><small>' . esc_html( sprintf( __( '%1$d entry(ies), %2$s%% chance', 'md-concours' ), (int) ( isset( $w['pts'] ) ? $w['pts'] : 0 ), number_format_i18n( $chance, 1 ) ) . ', ' . ( $p->confirmed ? __( 'e-mail confirmed', 'md-concours' ) : __( 'e-mail not confirmed', 'md-concours' ) ) ) . '</small>';
 			echo '<div class="mdc-loyalty">' . self::loyalty_html( $p, true ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			$applied = self::filters_label( isset( $w['filters'] ) ? $w['filters'] : array() );
+			if ( $applied ) {
+				/* translators: %s: exclusions applied, e.g. "giveaway sites excluded". */
+				echo '<small class="mdc-muted">' . esc_html( sprintf( __( 'Draw made with: %s.', 'md-concours' ), $applied ) ) . '</small>';
+			}
 			echo '<div class="mdc-pending-actions"><a class="button button-primary" href="' . esc_url( self::action_url( 'accept', $contest, $p->id, $round ) ) . '">' . esc_html__( 'Accept', 'md-concours' ) . '</a> ';
 			echo '<a class="button" href="' . esc_url( self::action_url( 'refuse', $contest, $p->id, $round ) ) . '" onclick="return confirm(' . esc_attr( wp_json_encode( __( 'Refuse this participant? They will no longer be suggested for this draw.', 'md-concours' ) ) ) . ')">' . esc_html__( 'Refuse', 'md-concours' ) . '</a></div></div>';
 		}
@@ -770,9 +787,21 @@ class MD_Concours_Admin {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 			wp_nonce_field( 'mdc_draw_' . $contest );
 			echo '<input type="hidden" name="action" value="mdc_draw"><input type="hidden" name="contest" value="' . (int) $contest . '"><input type="hidden" name="round" value="' . esc_attr( $round ) . '">';
+			$def = self::default_filters( $s );
+			echo '<p class="mdc-draw-filters"><label><input type="checkbox" name="exclude_sites" value="1" ' . checked( $def['sites'], true, false ) . '> ' . esc_html__( 'Exclude giveaway sites', 'md-concours' ) . '</label>';
+			if ( ! empty( $s['geo_limit'] ) ) {
+				echo ' <label><input type="checkbox" name="exclude_abroad" value="1" ' . checked( $def['abroad'], true, false ) . '> ' . esc_html__( 'Exclude participants outside the area', 'md-concours' ) . '</label>';
+			}
+			echo '</p>';
 			echo '<button class="button button-primary"' . ( $pool ? '' : ' disabled' ) . '>' . esc_html( count( $accepted ) >= (int) $s['winners_count'] ? __( 'Suggest an extra winner', 'md-concours' ) : __( 'Suggest a random winner', 'md-concours' ) ) . '</button>';
+			$out = count( $pool_all ) - count( $pool );
 			/* translators: %d: number of participants. */
-			echo ' <small>' . esc_html( $pool ? sprintf( __( '%d possible participant(s)', 'md-concours' ), count( $pool ) ) : __( 'No more participants to suggest', 'md-concours' ) ) . '</small></form>';
+			$txt = $pool ? sprintf( __( '%d possible participant(s)', 'md-concours' ), count( $pool ) ) : __( 'No more participants to suggest', 'md-concours' );
+			if ( $out > 0 ) {
+				/* translators: %d: number of participants excluded by the giveaway settings. */
+				$txt .= ' ' . sprintf( _n( '(%d excluded by the giveaway settings)', '(%d excluded by the giveaway settings)', $out, 'md-concours' ), $out );
+			}
+			echo ' <small>' . esc_html( $txt ) . '</small></form>';
 		}
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="mdc-pick">';
 		wp_nonce_field( 'mdc_pick_' . $contest );
@@ -799,7 +828,7 @@ class MD_Concours_Admin {
 	 *
 	 * @return int[] [ pid => participations ]
 	 */
-	private static function draw_pool( $contest, $s, $round, $winners ) {
+	private static function draw_pool( $contest, $s, $round, $winners, $filters = array() ) {
 		$pool     = MD_Concours_Participants::pool( $contest, $round );
 		$excluded = get_post_meta( $contest, '_mdc_excluded', true );
 		foreach ( $winners as $w ) {
@@ -812,7 +841,51 @@ class MD_Concours_Admin {
 				unset( $pool[ (int) $x['pid'] ] );
 			}
 		}
+		return self::filter_pool( $contest, $pool, $filters );
+	}
+
+	/** Options d'exclusion du concours (réglage), sous la forme attendue par draw_pool(). */
+	private static function default_filters( $s ) {
+		return array(
+			'sites'  => ! empty( $s['exclude_sites'] ),
+			'abroad' => ! empty( $s['exclude_abroad'] ) && ! empty( $s['geo_limit'] ),
+		);
+	}
+
+	/**
+	 * Retire du tirage les participants venus d'un site de concours et/ou connectés hors de la zone.
+	 * Un pays inconnu ne fait pas exclure le participant.
+	 */
+	private static function filter_pool( $contest, $pool, $filters ) {
+		if ( ! $pool || ( empty( $filters['sites'] ) && empty( $filters['abroad'] ) ) ) {
+			return $pool;
+		}
+		global $wpdb;
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT id, origin, country FROM %i WHERE contest_id = %d', MD_Concours_Participants::table(), $contest ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- table de l'extension.
+		foreach ( $rows as $r ) {
+			$pid = (int) $r->id;
+			if ( ! isset( $pool[ $pid ] ) ) {
+				continue;
+			}
+			if ( ! empty( $filters['sites'] ) && MD_Concours_Participants::origin_flagged( $r->origin ) ) {
+				unset( $pool[ $pid ] );
+			} elseif ( ! empty( $filters['abroad'] ) && false === MD_Concours_Geo::in_zone( $contest, $r->country ) ) {
+				unset( $pool[ $pid ] );
+			}
+		}
 		return $pool;
+	}
+
+	/** Libellé des exclusions appliquées à un tirage. */
+	private static function filters_label( $filters ) {
+		$out = array();
+		if ( ! empty( $filters['sites'] ) ) {
+			$out[] = __( 'giveaway sites excluded', 'md-concours' );
+		}
+		if ( ! empty( $filters['abroad'] ) ) {
+			$out[] = __( 'outside the area excluded', 'md-concours' );
+		}
+		return implode( ', ', $out );
 	}
 
 	private static function save_winners( $contest, $winners ) {
@@ -1120,7 +1193,12 @@ class MD_Concours_Admin {
 				self::back( $contest, 'pending' );
 			}
 		}
-		$pool = self::draw_pool( $contest, $s, $round, $winners );
+		// Cases cochées au moment du tirage (jeton vérifié dans round_request()).
+		$filters = array(
+			'sites'  => ! empty( $_POST['exclude_sites'] ), // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			'abroad' => ! empty( $_POST['exclude_abroad'] ) && ! empty( $s['geo_limit'] ), // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		);
+		$pool    = self::draw_pool( $contest, $s, $round, $winners, $filters );
 		if ( ! $pool ) {
 			self::back( $contest, 'empty' );
 		}
@@ -1133,9 +1211,10 @@ class MD_Concours_Admin {
 					'pid'    => $pid,
 					'round'  => $round,
 					'at'     => time(),
-					'status' => 'pending',
-					'pts'    => $pts,
-					'total'  => $total,
+					'status'  => 'pending',
+					'pts'     => $pts,
+					'total'   => $total,
+					'filters' => $filters,
 				);
 				break;
 			}
