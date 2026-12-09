@@ -292,11 +292,11 @@ msgstr "Tous les concours"
 
 #: includes/class-mdc-admin.php:64 includes/class-mdc-admin.php:458
 #: includes/class-mdc-admin.php:503 includes/class-mdc-admin.php:533
-#: includes/class-mdc-admin.php:555
+#: includes/class-mdc-admin.php:555 includes/class-mdc-admin.php:968
 msgid "Participants"
 msgstr "Participants"
 
-#: includes/class-mdc-admin.php:65 includes/class-mdc-admin.php:1435
+#: includes/class-mdc-admin.php:65 includes/class-mdc-admin.php:1518
 msgid "General giveaway settings"
 msgstr "Réglages des concours"
 
@@ -408,8 +408,8 @@ msgstr "ID de la liste (ex. 12)"
 msgid "per friend"
 msgstr "par ami"
 
-#: includes/class-mdc-admin.php:145 includes/class-mdc-admin.php:891
-#: includes/class-mdc-admin.php:968
+#: includes/class-mdc-admin.php:145 includes/class-mdc-admin.php:944
+#: includes/class-mdc-admin.php:1048
 msgid "required"
 msgstr "obligatoire"
 
@@ -421,7 +421,7 @@ msgstr "Monter"
 msgid "Move down"
 msgstr "Descendre"
 
-#: includes/class-mdc-admin.php:148 includes/class-mdc-admin.php:617
+#: includes/class-mdc-admin.php:148 includes/class-mdc-admin.php:619
 msgid "Delete"
 msgstr "Supprimer"
 
@@ -441,7 +441,7 @@ msgstr "Texte d’explication (facultatif)"
 msgid "Entries earned per friend who signs up"
 msgstr "Participations gagnées par ami inscrit"
 
-#: includes/class-mdc-admin.php:153 includes/class-mdc-admin.php:868
+#: includes/class-mdc-admin.php:153 includes/class-mdc-admin.php:921
 msgid "Entries earned"
 msgstr "Participations gagnées"
 
@@ -680,7 +680,7 @@ msgstr "Organisateur, adresse et e-mail de contact se règlent dans Concours →
 msgid "Choose or upload a PDF"
 msgstr "Choisir ou téléverser un PDF"
 
-#: includes/class-mdc-admin.php:335 includes/class-mdc-admin.php:698
+#: includes/class-mdc-admin.php:335 includes/class-mdc-admin.php:750
 msgid "Remove"
 msgstr "Retirer"
 
@@ -776,8 +776,8 @@ msgstr "Afficher"
 msgid "Choose a giveaway from the list."
 msgstr "Choisissez un concours dans la liste."
 
-#: includes/class-mdc-admin.php:556 includes/class-mdc-admin.php:600
-#: includes/class-mdc-admin.php:1202
+#: includes/class-mdc-admin.php:556 includes/class-mdc-admin.php:601
+#: includes/class-mdc-admin.php:1285
 msgid "Entries"
 msgstr "Participations"
 
@@ -785,212 +785,212 @@ msgstr "Participations"
 msgid "Eligible for the draw"
 msgstr "Éligibles au tirage"
 
-#: includes/class-mdc-admin.php:566 includes/class-mdc-contest.php:153
+#: includes/class-mdc-admin.php:567 includes/class-mdc-contest.php:153
 msgid "Prize draw"
 msgstr "Tirage au sort"
 
-#: includes/class-mdc-admin.php:568
+#: includes/class-mdc-admin.php:569
 msgid "The giveaway is not over: a draw now will not take future entries into account."
 msgstr "Le concours n’est pas terminé : un tirage maintenant ne tiendra pas compte des participations à venir."
 
-#: includes/class-mdc-admin.php:570
+#: includes/class-mdc-admin.php:571
 msgid "The draw suggests a random participant: accept or refuse them. Only accepted winners appear on the giveaway."
 msgstr "Le tirage propose un participant au hasard : acceptez-le ou refusez-le. Seuls les gagnants acceptés apparaissent sur le concours."
 
-#: includes/class-mdc-admin.php:571
+#: includes/class-mdc-admin.php:572
 msgid "(Public display of winners is turned off in the giveaway settings.)"
 msgstr "(L’affichage public des gagnants est désactivé dans les paramètres du concours.)"
 
-#: includes/class-mdc-admin.php:571
+#: includes/class-mdc-admin.php:572
 msgid "You can also choose a winner yourself."
 msgstr "Vous pouvez aussi désigner vous-même un gagnant."
 
-#: includes/class-mdc-admin.php:572
+#: includes/class-mdc-admin.php:573
 msgid "Draw"
 msgstr "Tirage"
 
-#: includes/class-mdc-admin.php:572 includes/class-mdc-admin.php:1202
+#: includes/class-mdc-admin.php:573 includes/class-mdc-admin.php:1285
 msgid "Eligible"
 msgstr "Éligibles"
 
-#: includes/class-mdc-admin.php:572
+#: includes/class-mdc-admin.php:573
 msgid "Winner(s)"
 msgstr "Gagnant(s)"
 
-#: includes/class-mdc-admin.php:572
+#: includes/class-mdc-admin.php:573
 msgid "Draw or choose"
 msgstr "Tirer ou choisir"
 
-#: includes/class-mdc-admin.php:580
+#: includes/class-mdc-admin.php:581
 msgid "Clear all winners of this giveaway?"
 msgstr "Effacer tous les gagnants de ce concours ?"
 
-#: includes/class-mdc-admin.php:580
+#: includes/class-mdc-admin.php:581
 msgid "Clear all winners"
 msgstr "Effacer tous les gagnants"
 
-#: includes/class-mdc-admin.php:582
+#: includes/class-mdc-admin.php:583
 msgid "Each entry counts as one ticket: the more entries a participant has, the higher their chances of being drawn. Required actions and e-mail confirmation (if required) are taken into account."
 msgstr "Chaque participation compte comme un ticket : plus un participant a de participations, plus il a de chances d’être tiré au sort. Les actions obligatoires et la confirmation d’e-mail (si elle est exigée) sont prises en compte."
 
-#: includes/class-mdc-admin.php:589
+#: includes/class-mdc-admin.php:590
 msgid "List of participants"
 msgstr "Liste des participants"
 
-#: includes/class-mdc-admin.php:590
+#: includes/class-mdc-admin.php:591
 msgid "Export to CSV (Excel)"
 msgstr "Exporter en CSV (Excel)"
 
-#: includes/class-mdc-admin.php:598
+#: includes/class-mdc-admin.php:599
 msgid "Name or e-mail"
 msgstr "Nom ou e-mail"
 
-#: includes/class-mdc-admin.php:598
+#: includes/class-mdc-admin.php:599
 msgid "Search"
 msgstr "Rechercher"
 
-#: includes/class-mdc-admin.php:600
+#: includes/class-mdc-admin.php:601
 msgid "Participant"
 msgstr "Participant"
 
-#: includes/class-mdc-admin.php:600 includes/class-mdc-admin.php:1202
+#: includes/class-mdc-admin.php:601 includes/class-mdc-admin.php:1285
 msgid "E-mail"
 msgstr "E-mail"
 
-#: includes/class-mdc-admin.php:600 includes/class-mdc-admin.php:1202
+#: includes/class-mdc-admin.php:601 includes/class-mdc-admin.php:1285
 msgid "Guessed country"
 msgstr "Pays supposé"
 
-#: includes/class-mdc-admin.php:600 includes/class-mdc-admin.php:858
-#: includes/class-mdc-admin.php:1202
+#: includes/class-mdc-admin.php:601 includes/class-mdc-admin.php:911
+#: includes/class-mdc-admin.php:1285
 msgid "E-mail confirmed"
 msgstr "E-mail confirmé"
 
-#: includes/class-mdc-admin.php:600 includes/class-mdc-admin.php:859
-#: includes/class-mdc-admin.php:1202
+#: includes/class-mdc-admin.php:601 includes/class-mdc-admin.php:912
+#: includes/class-mdc-admin.php:1285
 msgid "Newsletter"
 msgstr "Newsletter"
 
-#: includes/class-mdc-admin.php:600
+#: includes/class-mdc-admin.php:601
 msgid "Referred"
 msgstr "Parrainé"
 
-#: includes/class-mdc-admin.php:600 includes/class-mdc-admin.php:1202
+#: includes/class-mdc-admin.php:601 includes/class-mdc-admin.php:1285
 msgid "Signed up"
 msgstr "Inscription"
 
-#: includes/class-mdc-admin.php:602
+#: includes/class-mdc-admin.php:603
 msgid "No participants."
 msgstr "Aucun participant."
 
-#: includes/class-mdc-admin.php:613 includes/class-mdc-admin.php:614
-#: includes/class-mdc-admin.php:615
+#: includes/class-mdc-admin.php:615 includes/class-mdc-admin.php:616
+#: includes/class-mdc-admin.php:617
 msgid "Yes"
 msgstr "Oui"
 
-#: includes/class-mdc-admin.php:613
+#: includes/class-mdc-admin.php:615
 msgid "No"
 msgstr "Non"
 
-#: includes/class-mdc-admin.php:617
+#: includes/class-mdc-admin.php:619
 msgid "Delete this participant and all their entries?"
 msgstr "Supprimer ce participant et toutes ses participations ?"
 
-#: includes/class-mdc-admin.php:653
+#: includes/class-mdc-admin.php:655
 msgid "Outside the giveaway area (or VPN, travelling…)"
 msgstr "Hors de la zone du concours (ou VPN, déplacement…)"
 
-#: includes/class-mdc-admin.php:653
+#: includes/class-mdc-admin.php:655
 msgid "outside area"
 msgstr "hors zone"
 
 #. translators: 1: accepted winners, 2: winners per draw.
-#: includes/class-mdc-admin.php:685
+#: includes/class-mdc-admin.php:737
 #, php-format
 msgid "%1$d / %2$d winner(s) accepted"
 msgstr "%1$d / %2$d gagnant(s) accepté(s)"
 
 #. translators: %s: date and time.
-#: includes/class-mdc-admin.php:696
+#: includes/class-mdc-admin.php:748
 #, php-format
 msgid "drawn, accepted on %s"
 msgstr "tiré au sort, accepté le %s"
 
 #. translators: %s: date and time.
-#: includes/class-mdc-admin.php:696
+#: includes/class-mdc-admin.php:748
 #, php-format
 msgid "chosen, accepted on %s"
 msgstr "choisi, accepté le %s"
 
-#: includes/class-mdc-admin.php:698
+#: includes/class-mdc-admin.php:750
 msgid "Remove this winner? They can no longer be drawn for this draw."
 msgstr "Retirer ce gagnant ? Il ne pourra plus être tiré au sort pour ce tirage."
 
-#: includes/class-mdc-admin.php:706
+#: includes/class-mdc-admin.php:758
 msgid "Suggested by the draw:"
 msgstr "Proposé par le tirage :"
 
 #. translators: 1: number of entries, 2: chance in percent.
-#: includes/class-mdc-admin.php:708
+#: includes/class-mdc-admin.php:760
 #, php-format
 msgid "%1$d entry(ies), %2$s%% chance"
 msgstr "%1$d participation(s), %2$s %% de chances"
 
 #. translators: 1: number of entries, 2: chance in percent.
-#: includes/class-mdc-admin.php:708
+#: includes/class-mdc-admin.php:760
 msgid "e-mail confirmed"
 msgstr "e-mail confirmé"
 
 #. translators: 1: number of entries, 2: chance in percent.
-#: includes/class-mdc-admin.php:708
+#: includes/class-mdc-admin.php:760
 msgid "e-mail not confirmed"
 msgstr "e-mail non confirmé"
 
-#: includes/class-mdc-admin.php:709
+#: includes/class-mdc-admin.php:762
 msgid "Accept"
 msgstr "Accepter"
 
-#: includes/class-mdc-admin.php:710
+#: includes/class-mdc-admin.php:763
 msgid "Refuse this participant? They will no longer be suggested for this draw."
 msgstr "Refuser ce participant ? Il ne sera plus proposé pour ce tirage."
 
-#: includes/class-mdc-admin.php:710
+#: includes/class-mdc-admin.php:763
 msgid "Refuse"
 msgstr "Refuser"
 
-#: includes/class-mdc-admin.php:715
+#: includes/class-mdc-admin.php:768
 msgid "Accept or refuse the suggestion before a new draw."
 msgstr "Acceptez ou refusez la proposition avant un nouveau tirage."
 
-#: includes/class-mdc-admin.php:720
+#: includes/class-mdc-admin.php:773
 msgid "Suggest an extra winner"
 msgstr "Proposer un gagnant supplémentaire"
 
-#: includes/class-mdc-admin.php:720
+#: includes/class-mdc-admin.php:773
 msgid "Suggest a random winner"
 msgstr "Proposer un gagnant au hasard"
 
 #. translators: %d: number of participants.
-#: includes/class-mdc-admin.php:722
+#: includes/class-mdc-admin.php:775
 #, php-format
 msgid "%d possible participant(s)"
 msgstr "%d participant(s) possible(s)"
 
 #. translators: %d: number of participants.
-#: includes/class-mdc-admin.php:722
+#: includes/class-mdc-admin.php:775
 msgid "No more participants to suggest"
 msgstr "Plus aucun participant à proposer"
 
-#: includes/class-mdc-admin.php:727
+#: includes/class-mdc-admin.php:780
 msgid "Participant’s e-mail"
 msgstr "E-mail du participant"
 
-#: includes/class-mdc-admin.php:728
+#: includes/class-mdc-admin.php:781
 msgid "Choose as winner"
 msgstr "Choisir comme gagnant"
 
 #. translators: %d: number of answers.
-#: includes/class-mdc-admin.php:796
+#: includes/class-mdc-admin.php:849
 #, php-format
 msgid "%d answer"
 msgid_plural "%d answers"
@@ -998,385 +998,385 @@ msgstr[0] "%d réponse"
 msgstr[1] "%d réponses"
 
 #. translators: %d: number of answers.
-#: includes/class-mdc-admin.php:805
+#: includes/class-mdc-admin.php:858
 #, php-format
 msgid "%d answer, all in the CSV export"
 msgid_plural "%d answers, all in the CSV export"
 msgstr[0] "%d réponse, dans l’export CSV"
 msgstr[1] "%d réponses, toutes dans l’export CSV"
 
-#: includes/class-mdc-admin.php:813
+#: includes/class-mdc-admin.php:866
 msgid "Questions and polls"
 msgstr "Questions et sondages"
 
-#: includes/class-mdc-admin.php:1019 includes/class-mdc-admin.php:1154
-#: includes/class-mdc-admin.php:1165 includes/class-mdc-admin.php:1184
-#: includes/class-mdc-admin.php:1278 includes/class-mdc-admin.php:1296
-#: includes/class-mdc-admin.php:1396
+#: includes/class-mdc-admin.php:1102 includes/class-mdc-admin.php:1237
+#: includes/class-mdc-admin.php:1248 includes/class-mdc-admin.php:1267
+#: includes/class-mdc-admin.php:1361 includes/class-mdc-admin.php:1379
+#: includes/class-mdc-admin.php:1479
 msgid "Access denied."
 msgstr "Accès refusé."
 
-#: includes/class-mdc-admin.php:1192 includes/class-mdc-admin.php:1203
+#: includes/class-mdc-admin.php:1275 includes/class-mdc-admin.php:1286
 msgid "yes"
 msgstr "oui"
 
-#: includes/class-mdc-admin.php:1193
+#: includes/class-mdc-admin.php:1276
 msgid "(suggested, not accepted)"
 msgstr "(proposé, non validé)"
 
-#: includes/class-mdc-admin.php:1198
+#: includes/class-mdc-admin.php:1281
 msgctxt "export file name"
 msgid "giveaway"
 msgstr "concours"
 
-#: includes/class-mdc-admin.php:1202 includes/class-mdc-admin.php:1495
-#: includes/class-mdc-admin.php:1508 includes/class-mdc-front.php:136
+#: includes/class-mdc-admin.php:1285 includes/class-mdc-admin.php:1578
+#: includes/class-mdc-admin.php:1591 includes/class-mdc-front.php:136
 msgid "First name"
 msgstr "Prénom"
 
-#: includes/class-mdc-admin.php:1202 includes/class-mdc-admin.php:1496
-#: includes/class-mdc-admin.php:1509 includes/class-mdc-front.php:137
+#: includes/class-mdc-admin.php:1285 includes/class-mdc-admin.php:1579
+#: includes/class-mdc-admin.php:1592 includes/class-mdc-front.php:137
 msgid "Last name"
 msgstr "Nom"
 
-#: includes/class-mdc-admin.php:1202
+#: includes/class-mdc-admin.php:1285
 msgid "Winner"
 msgstr "Gagnant"
 
-#: includes/class-mdc-admin.php:1202
+#: includes/class-mdc-admin.php:1285
 msgid "Referred by (ID)"
 msgstr "Parrainé par (ID)"
 
-#: includes/class-mdc-admin.php:1202
+#: includes/class-mdc-admin.php:1285
 msgid "Friends referred"
 msgstr "Amis parrainés"
 
-#: includes/class-mdc-admin.php:1204
+#: includes/class-mdc-admin.php:1287
 msgid "no"
 msgstr "non"
 
 #. translators: %d: day number.
-#: includes/class-mdc-admin.php:1207
+#: includes/class-mdc-admin.php:1290
 #, php-format
 msgid "Day %d"
 msgstr "Jour %d"
 
-#: includes/class-mdc-admin.php:1239
+#: includes/class-mdc-admin.php:1322
 msgid "(outside area)"
 msgstr "(hors zone)"
 
-#: includes/class-mdc-admin.php:1312
+#: includes/class-mdc-admin.php:1395
 msgid "Geolocation (giveaways restricted to certain countries)"
 msgstr "Géolocalisation (concours réservés à certains pays)"
 
-#: includes/class-mdc-admin.php:1313
+#: includes/class-mdc-admin.php:1396
 msgid "Source used"
 msgstr "Source utilisée"
 
-#: includes/class-mdc-admin.php:1316
+#: includes/class-mdc-admin.php:1399
 msgid "your site runs through Cloudflare, which gives the country of each visitor. Nothing else to do."
 msgstr "votre site passe par Cloudflare, qui indique le pays de chaque visiteur. Rien d’autre à faire."
 
-#: includes/class-mdc-admin.php:1318
+#: includes/class-mdc-admin.php:1401
 msgid "your server gives the country of each visitor."
 msgstr "votre serveur indique le pays de chaque visiteur."
 
 #. translators: 1: database version (YYYY-MM), 2: update date.
-#: includes/class-mdc-admin.php:1321
+#: includes/class-mdc-admin.php:1404
 msgid "Local DB-IP database"
 msgstr "Base locale DB-IP"
 
 #. translators: 1: database version (YYYY-MM), 2: update date.
-#: includes/class-mdc-admin.php:1321
+#: includes/class-mdc-admin.php:1404
 #, php-format
 msgid "version %1$s, updated on %2$s. It updates itself every month."
 msgstr "version %1$s, mise à jour le %2$s. Elle se met à jour toute seule chaque mois."
 
-#: includes/class-mdc-admin.php:1323
+#: includes/class-mdc-admin.php:1406
 msgid "No source yet: the participants’ country will remain unknown and no warning will be shown."
 msgstr "Aucune source pour l’instant : le pays des participants restera inconnu et aucun avertissement ne sera affiché."
 
 #. translators: %s: IP address.
-#: includes/class-mdc-admin.php:1328
+#: includes/class-mdc-admin.php:1411
 msgid "Your current connection:"
 msgstr "Votre connexion actuelle :"
 
 #. translators: %s: IP address.
-#: includes/class-mdc-admin.php:1328
+#: includes/class-mdc-admin.php:1411
 msgid "unknown country"
 msgstr "pays inconnu"
 
 #. translators: %s: IP address.
-#: includes/class-mdc-admin.php:1328
+#: includes/class-mdc-admin.php:1411
 #, php-format
 msgid "(local or private IP address: %s)"
 msgstr "(adresse IP locale ou privée : %s)"
 
-#: includes/class-mdc-admin.php:1329
+#: includes/class-mdc-admin.php:1412
 msgid "Country database"
 msgstr "Base des pays"
 
-#: includes/class-mdc-admin.php:1331
+#: includes/class-mdc-admin.php:1414
 msgid "Update now"
 msgstr "Mettre à jour maintenant"
 
-#: includes/class-mdc-admin.php:1331
+#: includes/class-mdc-admin.php:1414
 msgid "Delete the database"
 msgstr "Supprimer la base"
 
-#: includes/class-mdc-admin.php:1333
+#: includes/class-mdc-admin.php:1416
 msgid "Download the country database"
 msgstr "Télécharger la base des pays"
 
-#: includes/class-mdc-admin.php:1336
+#: includes/class-mdc-admin.php:1419
 msgid "Last error:"
 msgstr "Dernière erreur :"
 
 #. translators: 1: DB-IP link, 2: folder.
-#: includes/class-mdc-admin.php:1339
+#: includes/class-mdc-admin.php:1422
 #, php-format
 msgid "Free “IP to Country Lite” database by %1$s (CC BY 4.0 licence), a few megabytes, stored in %2$s. Lookups happen on your server: visitors’ IP addresses are sent to no one. Not needed if your site runs through Cloudflare, except for connections that bypass it."
 msgstr "Base gratuite « IP to Country Lite » de %1$s (licence CC BY 4.0), de quelques mégaoctets, enregistrée dans %2$s. La recherche se fait sur votre serveur : les adresses IP des visiteurs ne sont envoyées à personne. Inutile si votre site passe par Cloudflare, sauf pour les connexions qui ne passent pas par lui."
 
-#: includes/class-mdc-admin.php:1351
+#: includes/class-mdc-admin.php:1434
 msgid "A participant has been drawn: accept or refuse them."
 msgstr "Un participant a été tiré au sort : acceptez-le ou refusez-le."
 
-#: includes/class-mdc-admin.php:1352
+#: includes/class-mdc-admin.php:1435
 msgid "A suggestion is already waiting for your decision for this draw."
 msgstr "Une proposition attend déjà votre décision pour ce tirage."
 
-#: includes/class-mdc-admin.php:1353
+#: includes/class-mdc-admin.php:1436
 msgid "No more eligible participants to suggest for this draw."
 msgstr "Plus aucun participant éligible à proposer pour ce tirage."
 
-#: includes/class-mdc-admin.php:1354
+#: includes/class-mdc-admin.php:1437
 msgid "Winner accepted."
 msgstr "Gagnant accepté."
 
-#: includes/class-mdc-admin.php:1355
+#: includes/class-mdc-admin.php:1438
 msgid "Suggestion refused. You can suggest another winner."
 msgstr "Proposition refusée. Vous pouvez proposer un autre gagnant."
 
-#: includes/class-mdc-admin.php:1356
+#: includes/class-mdc-admin.php:1439
 msgid "Winner chosen and accepted."
 msgstr "Gagnant choisi et validé."
 
-#: includes/class-mdc-admin.php:1357
+#: includes/class-mdc-admin.php:1440
 msgid "Winner chosen and accepted. Warning: this participant did not meet all the draw conditions (required actions, confirmed e-mail or box of the day)."
 msgstr "Gagnant choisi et validé. Attention : ce participant ne remplissait pas toutes les conditions du tirage (actions obligatoires, e-mail confirmé ou case du jour)."
 
-#: includes/class-mdc-admin.php:1358
+#: includes/class-mdc-admin.php:1441
 msgid "No participant in this giveaway with this e-mail address."
 msgstr "Aucun participant de ce concours avec cette adresse e-mail."
 
-#: includes/class-mdc-admin.php:1359
+#: includes/class-mdc-admin.php:1442
 msgid "This participant is already a winner of this draw."
 msgstr "Ce participant est déjà gagnant de ce tirage."
 
-#: includes/class-mdc-admin.php:1360
+#: includes/class-mdc-admin.php:1443
 msgid "Winner removed. You can run a new draw."
 msgstr "Gagnant retiré. Vous pouvez relancer un tirage."
 
-#: includes/class-mdc-admin.php:1361
+#: includes/class-mdc-admin.php:1444
 msgid "All winners have been cleared."
 msgstr "Tous les gagnants ont été effacés."
 
-#: includes/class-mdc-admin.php:1362
+#: includes/class-mdc-admin.php:1445
 msgid "Participant deleted."
 msgstr "Participant supprimé."
 
-#: includes/class-mdc-admin.php:1363
+#: includes/class-mdc-admin.php:1446
 msgid "Unknown draw."
 msgstr "Tirage inconnu."
 
-#: includes/class-mdc-admin.php:1364
+#: includes/class-mdc-admin.php:1447
 msgid "Country database downloaded."
 msgstr "Base des pays téléchargée."
 
-#: includes/class-mdc-admin.php:1365
+#: includes/class-mdc-admin.php:1448
 msgid "Downloading the country database failed (details in the Geolocation section)."
 msgstr "Le téléchargement de la base des pays a échoué (détail dans la section Géolocalisation)."
 
-#: includes/class-mdc-admin.php:1366
+#: includes/class-mdc-admin.php:1449
 msgid "Country database deleted."
 msgstr "Base des pays supprimée."
 
 #. translators: 1: wp-config.php, 2: constant name.
-#: includes/class-mdc-admin.php:1410
+#: includes/class-mdc-admin.php:1493
 #, php-format
 msgid "Key defined in %1$s (%2$s)."
 msgstr "Clé définie dans %1$s (%2$s)."
 
 #. translators: %s: masked key, e.g. ••••••••abcde.
-#: includes/class-mdc-admin.php:1414
+#: includes/class-mdc-admin.php:1497
 #, php-format
 msgid "Key saved: %s"
 msgstr "Clé enregistrée : %s"
 
-#: includes/class-mdc-admin.php:1416
+#: includes/class-mdc-admin.php:1499
 msgid "Paste a new key to replace it"
 msgstr "Collez une nouvelle clé pour la remplacer"
 
-#: includes/class-mdc-admin.php:1418
+#: includes/class-mdc-admin.php:1501
 msgid "Clear the key"
 msgstr "Effacer la clé"
 
-#: includes/class-mdc-admin.php:1424
+#: includes/class-mdc-admin.php:1507
 msgid "Test the connection"
 msgstr "Tester la connexion"
 
 #. translators: 1: service name, 2: number of lists.
-#: includes/class-mdc-admin.php:1443
+#: includes/class-mdc-admin.php:1526
 #, php-format
 msgid "Connected to %1$s: %2$d list(s) found."
 msgstr "Connexion à %1$s réussie : %2$d liste(s) trouvée(s)."
 
 #. translators: %s: service name.
-#: includes/class-mdc-admin.php:1446
+#: includes/class-mdc-admin.php:1529
 #, php-format
 msgid "Cannot connect to %s, or no lists. See the log at the bottom of the page."
 msgstr "Connexion à %s impossible, ou aucune liste. Voir le journal en bas de page."
 
-#: includes/class-mdc-admin.php:1453
+#: includes/class-mdc-admin.php:1536
 msgid "Appearance"
 msgstr "Apparence"
 
-#: includes/class-mdc-admin.php:1455
+#: includes/class-mdc-admin.php:1538
 msgid "Main color"
 msgstr "Couleur principale"
 
-#: includes/class-mdc-admin.php:1457
+#: includes/class-mdc-admin.php:1540
 msgid "Buttons and highlighted elements of the widget. Everything else uses the theme’s font and colors."
 msgstr "Boutons et éléments mis en avant du widget. Le reste reprend la police et les couleurs du thème."
 
-#: includes/class-mdc-admin.php:1460
+#: includes/class-mdc-admin.php:1543
 msgid "Organizer"
 msgstr "Organisateur"
 
-#: includes/class-mdc-admin.php:1461
+#: includes/class-mdc-admin.php:1544
 msgid "Used in the rules, with the tags {organizer}, {address}, {company_id} and {contact_email}."
 msgstr "Utilisé dans les règlements, avec les balises {organisateur}, {adresse}, {identifiant} et {email_contact}."
 
-#: includes/class-mdc-admin.php:1463
+#: includes/class-mdc-admin.php:1546
 msgid "Name"
 msgstr "Nom"
 
-#: includes/class-mdc-admin.php:1465
+#: includes/class-mdc-admin.php:1548
 msgid "Legal status and company number"
 msgstr "Statut et identifiant"
 
-#: includes/class-mdc-admin.php:1466
+#: includes/class-mdc-admin.php:1549
 msgid "Ltd, company number …"
 msgstr "SAS au capital de … €, RCS … / SIRET …"
 
-#: includes/class-mdc-admin.php:1467
+#: includes/class-mdc-admin.php:1550
 msgid "For an individual or a non-profit, enter for example “non-profit association”, or leave the sentence to adapt in the rules."
 msgstr "Pour un particulier ou une association, indiquez par exemple « association loi 1901 » ou laissez la phrase à adapter dans le règlement."
 
-#: includes/class-mdc-admin.php:1468
+#: includes/class-mdc-admin.php:1551
 msgid "Address"
 msgstr "Adresse"
 
-#: includes/class-mdc-admin.php:1470
+#: includes/class-mdc-admin.php:1553
 msgid "Contact e-mail"
 msgstr "E-mail de contact"
 
-#: includes/class-mdc-admin.php:1472
+#: includes/class-mdc-admin.php:1555
 msgid "For complaints and personal data requests."
 msgstr "Pour les réclamations et les demandes liées aux données personnelles."
 
-#: includes/class-mdc-admin.php:1493 includes/class-mdc-admin.php:1506
+#: includes/class-mdc-admin.php:1576 includes/class-mdc-admin.php:1589
 msgid "API key"
 msgstr "Clé API"
 
-#: includes/class-mdc-admin.php:1493
+#: includes/class-mdc-admin.php:1576
 msgid "Brevo → Settings → SMTP & API → API keys. You can also define it in wp-config.php:"
 msgstr "Brevo → Paramètres → SMTP & API → Clés API. Vous pouvez aussi la définir dans wp-config.php :"
 
-#: includes/class-mdc-admin.php:1494
+#: includes/class-mdc-admin.php:1577
 msgid "Attributes"
 msgstr "Attributs"
 
-#: includes/class-mdc-admin.php:1497
+#: includes/class-mdc-admin.php:1580
 msgid "Names of the contact attributes in Brevo (FIRSTNAME / LASTNAME, or PRENOM / NOM on a French account). Empty = not sent."
 msgstr "Noms des attributs de contact dans Brevo (PRENOM / NOM sur un compte en français, FIRSTNAME / LASTNAME sinon). Vide = non envoyé."
 
-#: includes/class-mdc-admin.php:1499
+#: includes/class-mdc-admin.php:1582
 msgid "Double opt-in template"
 msgstr "Modèle de double opt-in"
 
 #. translators: %s: Brevo link tag.
-#: includes/class-mdc-admin.php:1501
+#: includes/class-mdc-admin.php:1584
 #, php-format
 msgid "ID of the Brevo template used by default when a newsletter action uses double opt-in. The template must contain the %s link."
 msgstr "ID du modèle Brevo utilisé par défaut quand une action newsletter est en double opt-in. Le modèle doit contenir le lien %s."
 
-#: includes/class-mdc-admin.php:1506
+#: includes/class-mdc-admin.php:1589
 msgid "Mailchimp → Profile → Extras → API keys. The key ends with the data center (-us21…). Or in wp-config.php:"
 msgstr "Mailchimp → Profil → Extras → API keys. La clé se termine par le centre de données (-us21…). Ou dans wp-config.php :"
 
-#: includes/class-mdc-admin.php:1507
+#: includes/class-mdc-admin.php:1590
 msgid "Merge fields"
 msgstr "Champs de fusion"
 
-#: includes/class-mdc-admin.php:1510
+#: includes/class-mdc-admin.php:1593
 msgid "FNAME / LNAME by default. With double opt-in, Mailchimp sends the audience’s confirmation e-mail."
 msgstr "Par défaut FNAME / LNAME. En double opt-in, c’est Mailchimp qui envoie l’e-mail de confirmation de l’audience."
 
-#: includes/class-mdc-admin.php:1514
+#: includes/class-mdc-admin.php:1597
 msgid "Anti-cheating"
 msgstr "Anti-triche"
 
-#: includes/class-mdc-admin.php:1516
+#: includes/class-mdc-admin.php:1599
 msgid "Sign-ups per connection"
 msgstr "Inscriptions par connexion"
 
-#: includes/class-mdc-admin.php:1517
+#: includes/class-mdc-admin.php:1600
 msgid "per hour and per giveaway (0 = no limit)"
 msgstr "par heure et par concours (0 = pas de limite)"
 
-#: includes/class-mdc-admin.php:1518
+#: includes/class-mdc-admin.php:1601
 msgid "IP addresses are never stored in clear text."
 msgstr "Les adresses IP ne sont jamais enregistrées en clair."
 
-#: includes/class-mdc-admin.php:1519
+#: includes/class-mdc-admin.php:1602
 msgid "Disposable e-mails"
 msgstr "E-mails jetables"
 
-#: includes/class-mdc-admin.php:1520
+#: includes/class-mdc-admin.php:1603
 msgid "Refuse temporary addresses (Yopmail, Mailinator, 10 Minute Mail…)"
 msgstr "Refuser les adresses temporaires (Yopmail, Jetable, Mailinator…)"
 
-#: includes/class-mdc-admin.php:1523
+#: includes/class-mdc-admin.php:1609
 msgid "Personal data"
 msgstr "Données personnelles"
 
-#: includes/class-mdc-admin.php:1525
+#: includes/class-mdc-admin.php:1611
 msgid "Retention"
 msgstr "Conservation"
 
-#: includes/class-mdc-admin.php:1526
+#: includes/class-mdc-admin.php:1612
 msgid "months after the end of the giveaway (0 = keep)"
 msgstr "mois après la fin du concours (0 = garder)"
 
-#: includes/class-mdc-admin.php:1527
+#: includes/class-mdc-admin.php:1613
 msgid "Participants are then deleted automatically. Newsletter subscribers stay in Brevo or Mailchimp."
 msgstr "Les participants sont ensuite supprimés automatiquement. Les inscrits à la newsletter restent dans Brevo ou Mailchimp."
 
-#: includes/class-mdc-admin.php:1528
+#: includes/class-mdc-admin.php:1614
 msgid "Uninstall"
 msgstr "Désinstallation"
 
-#: includes/class-mdc-admin.php:1529
+#: includes/class-mdc-admin.php:1615
 msgid "Delete giveaways, participants and settings when the plugin is deleted"
 msgstr "Supprimer concours, participants et réglages quand l’extension est supprimée"
 
-#: includes/class-mdc-admin.php:1539
+#: includes/class-mdc-admin.php:1625
 msgid "Newsletter error log"
 msgstr "Journal des erreurs newsletter"
 
-#: includes/class-mdc-admin.php:1545
+#: includes/class-mdc-admin.php:1631
 msgid "Clear the log"
 msgstr "Vider le journal"
 
@@ -1477,7 +1477,7 @@ msgstr "Ouvert"
 
 #: includes/class-mdc-front.php:99 includes/class-mdc-promo-widget.php:55
 #: includes/class-mdc-promo.php:84 includes/class-mdc-promo.php:306
-#: includes/class-mdc-rest.php:346 templates/widget.php:27
+#: includes/class-mdc-rest.php:347 templates/widget.php:27
 msgid "Giveaway"
 msgstr "Concours"
 
@@ -1736,15 +1736,15 @@ msgstr "Envoyer par e-mail"
 msgid "Friends signed up: %1$d / %2$d"
 msgstr "Amis inscrits : %1$d / %2$d"
 
-#: includes/class-mdc-front.php:174 includes/class-mdc-rest.php:274
+#: includes/class-mdc-front.php:174 includes/class-mdc-rest.php:275
 msgid "Your answer is too short."
 msgstr "Votre réponse est trop courte."
 
-#: includes/class-mdc-front.php:175 includes/class-mdc-rest.php:290
+#: includes/class-mdc-front.php:175 includes/class-mdc-rest.php:291
 msgid "Choose an answer."
 msgstr "Choisissez une réponse."
 
-#: includes/class-mdc-front.php:176 includes/class-mdc-rest.php:300
+#: includes/class-mdc-front.php:176 includes/class-mdc-rest.php:301
 msgid "Tick the box to confirm your sign-up."
 msgstr "Cochez la case pour confirmer votre inscription."
 
@@ -1883,26 +1883,26 @@ msgid "Unknown service."
 msgstr "Service inconnu."
 
 #. translators: %s: error message.
-#: includes/class-mdc-newsletter.php:103
+#: includes/class-mdc-newsletter.php:125
 #, php-format
 msgid "Reading lists: %s"
 msgstr "Lecture des listes : %s"
 
-#: includes/class-mdc-newsletter.php:143
+#: includes/class-mdc-newsletter.php:165
 msgid "Double opt-in: no Brevo template set."
 msgstr "Double opt-in : aucun modèle Brevo indiqué."
 
-#: includes/class-mdc-newsletter.php:182
+#: includes/class-mdc-newsletter.php:204
 msgid "Invalid Mailchimp key (it must end with -us1, -us21…)."
 msgstr "Clé Mailchimp invalide (elle doit se terminer par -us1, -us21…)."
 
 #. translators: 1: service name, 2: error message.
-#: includes/class-mdc-newsletter.php:225
+#: includes/class-mdc-newsletter.php:247
 #, php-format
 msgid "%1$s unreachable: %2$s"
 msgstr "%1$s injoignable : %2$s"
 
-#: includes/class-mdc-newsletter.php:236
+#: includes/class-mdc-newsletter.php:258
 msgid "unknown error"
 msgstr "erreur inconnue"
 
@@ -2049,7 +2049,7 @@ msgid "This giveaway is not open."
 msgstr "Ce concours n’est pas ouvert."
 
 #: includes/class-mdc-rest.php:128 includes/class-mdc-rest.php:139
-#: includes/class-mdc-rest.php:248 includes/class-mdc-rest.php:321
+#: includes/class-mdc-rest.php:249 includes/class-mdc-rest.php:322
 msgid "Giveaway not found."
 msgstr "Concours introuvable."
 
@@ -2073,31 +2073,31 @@ msgstr "Vous participez déjà à ce concours. Nous venons de vous envoyer un e-
 msgid "Too many entries from this connection. Please try again later."
 msgstr "Trop de participations depuis cette connexion. Réessayez plus tard."
 
-#: includes/class-mdc-rest.php:214
+#: includes/class-mdc-rest.php:215
 msgid "Your entry could not be saved. Please try again."
 msgstr "Impossible d’enregistrer votre participation. Réessayez."
 
-#: includes/class-mdc-rest.php:256 includes/class-mdc-rest.php:329
+#: includes/class-mdc-rest.php:257 includes/class-mdc-rest.php:330
 msgid "Session expired: reload the page."
 msgstr "Session expirée : rechargez la page."
 
-#: includes/class-mdc-rest.php:260
+#: includes/class-mdc-rest.php:261
 msgid "Unknown action."
 msgstr "Action inconnue."
 
-#: includes/class-mdc-rest.php:269
+#: includes/class-mdc-rest.php:270
 msgid "This action is confirmed automatically when your friends enter."
 msgstr "Cette action se valide automatiquement quand vos amis participent."
 
-#: includes/class-mdc-rest.php:304
+#: includes/class-mdc-rest.php:305
 msgid "The newsletter sign-up did not work. Please try again in a few minutes."
 msgstr "L’inscription à la newsletter n’a pas fonctionné. Réessayez dans quelques minutes."
 
-#: includes/class-mdc-rest.php:333
+#: includes/class-mdc-rest.php:334
 msgid "No box to open today."
 msgstr "Aucune case à ouvrir aujourd’hui."
 
-#: includes/class-mdc-rest.php:346
+#: includes/class-mdc-rest.php:347
 msgid "This link is not valid."
 msgstr "Ce lien n’est pas valide."
 
@@ -2354,43 +2354,43 @@ msgstr "Activez JavaScript pour participer à ce concours."
 msgid "Giveaway open to residents of: %s."
 msgstr "Concours réservé aux résidents de : %s."
 
-#: includes/class-mdc-admin.php:1475
+#: includes/class-mdc-admin.php:1558
 msgid "Winners"
 msgstr "Gagnants"
 
-#: includes/class-mdc-admin.php:1476
+#: includes/class-mdc-admin.php:1559
 msgid "Used in the rules, with the tags {reply_delay} and {politeness} (already included in the rules template). Changes apply at once to every giveaway whose rules use these tags."
 msgstr "Utilisé dans les règlements, avec les balises {delai_reponse} et {politesse} (déjà présentes dans le modèle de règlement). Une modification s’applique aussitôt à tous les concours dont le règlement contient ces balises."
 
-#: includes/class-mdc-admin.php:1478
+#: includes/class-mdc-admin.php:1561
 msgid "Time to reply"
 msgstr "Délai de réponse"
 
-#: includes/class-mdc-admin.php:1480
+#: includes/class-mdc-admin.php:1563
 msgid "Unit"
 msgstr "Unité"
 
-#: includes/class-mdc-admin.php:1482
+#: includes/class-mdc-admin.php:1565
 msgid "hours"
 msgstr "heures"
 
-#: includes/class-mdc-admin.php:1484
+#: includes/class-mdc-admin.php:1567
 msgid "Time the winner has to reply to the e-mail announcing their win and give their postal address. After that, another participant is drawn. A few days is common; avoid less than 48 hours, as many people do not check their e-mail every day."
 msgstr "Temps laissé au gagnant pour répondre à l’e-mail qui lui annonce son gain et donner son adresse postale. Passé ce délai, un autre participant est tiré au sort. Quelques jours, c’est l’usage. Évitez de descendre sous 48 heures : beaucoup de gens ne consultent pas leurs e-mails tous les jours."
 
-#: includes/class-mdc-admin.php:1485
+#: includes/class-mdc-admin.php:1568
 msgid "Politeness clause"
 msgstr "Clause de politesse"
 
-#: includes/class-mdc-admin.php:1486
+#: includes/class-mdc-admin.php:1569
 msgid "Require a hello and a thank you in the winner’s reply"
 msgstr "Exiger un bonjour et un merci dans la réponse du gagnant"
 
-#: includes/class-mdc-admin.php:1487
+#: includes/class-mdc-admin.php:1570
 msgid "Some participants enter dozens of giveaways a day and reply with nothing but their address, sometimes copied and pasted. With this option, the rules state that the winner’s reply must include a greeting and a word of thanks, otherwise the prize goes to another participant. It rewards those who are genuinely happy to win, and reminds everyone that a giveaway takes time (and often money) to organize. The criterion is simple and easy to check: there is a hello and a thank you, or there is not. You do not have to judge the tone."
 msgstr "Certains participants jouent à des dizaines de concours par jour et répondent avec leur adresse pour seul message, parfois en copier-coller. Avec cette option, le règlement précise que la réponse du gagnant doit contenir une formule de salutation et un remerciement, faute de quoi le lot revient à un autre participant. Vous récompensez ceux qui sont vraiment contents de gagner, et vous rappelez au passage qu’un concours demande du temps (et souvent de l’argent) à organiser. Le critère est simple à vérifier : il y a un bonjour et un merci, ou il n’y en a pas. Vous n’avez pas à juger le ton."
 
-#: includes/class-mdc-admin.php:1488
+#: includes/class-mdc-admin.php:1571
 msgid "Tip: in your e-mail to the winner, add a link to the rules and ask them to reply “as set out in the rules”."
 msgstr "Conseil : dans votre e-mail au gagnant, ajoutez le lien vers le règlement et demandez-lui de répondre « selon les modalités du règlement »."
 
@@ -2434,7 +2434,7 @@ msgstr "Pour valider son lot, le gagnant doit répondre à cet e-mail dans un d�
 msgid "If no reply is received within this period, or if the reply is incomplete, the prize is considered unclaimed. The winner then loses their prize, without any compensation, and a new draw takes place among the other participants in the same draw, under the same conditions. After three draws without a valid reply, the Organizer may keep the prize or put it back into play in a later giveaway."
 msgstr "Sans réponse dans ce délai, ou si la réponse est incomplète, le lot est considéré comme non réclamé. Le gagnant perd alors son gain, sans aucune contrepartie, et un nouveau tirage au sort a lieu parmi les autres participants du même tirage, aux mêmes conditions. Après trois tirages sans réponse valable, l’Organisateur peut conserver le lot ou le remettre en jeu lors d’un prochain concours."
 
-#: includes/class-mdc-admin.php:1481
+#: includes/class-mdc-admin.php:1564
 msgid "days"
 msgstr "jours"
 
@@ -2448,59 +2448,59 @@ msgstr ""
 msgid "https://www.maison-et-domotique.com/"
 msgstr ""
 
-#: includes/class-mdc-admin.php:609
+#: includes/class-mdc-admin.php:610
 msgid "See what this participant did"
 msgstr "Voir ce que ce participant a fait"
 
-#: includes/class-mdc-admin.php:855
+#: includes/class-mdc-admin.php:908
 msgid "Statistics"
 msgstr "Statistiques"
 
-#: includes/class-mdc-admin.php:860
+#: includes/class-mdc-admin.php:913
 msgid "Came through a friend"
 msgstr "Venus par un ami"
 
-#: includes/class-mdc-admin.php:865
+#: includes/class-mdc-admin.php:918
 msgid "Entries per participant"
 msgstr "Participations par participant"
 
-#: includes/class-mdc-admin.php:868
+#: includes/class-mdc-admin.php:921
 msgid "Action"
 msgstr "Action"
 
-#: includes/class-mdc-admin.php:868
+#: includes/class-mdc-admin.php:921
 msgid "Participants who did it"
 msgstr "Participants qui l’ont faite"
 
 #. translators: %s: average number of boxes opened.
-#: includes/class-mdc-admin.php:871
+#: includes/class-mdc-admin.php:924
 #, php-format
 msgid "average %s boxes"
 msgstr "en moyenne %s cases"
 
-#: includes/class-mdc-admin.php:872
+#: includes/class-mdc-admin.php:925
 msgid "Opened at least one box"
 msgstr "Ont ouvert au moins une case"
 
 #. translators: %d: number of friends.
-#: includes/class-mdc-admin.php:883
+#: includes/class-mdc-admin.php:936
 #, php-format
 msgid "%d friend signed up"
 msgid_plural "%d friends signed up"
 msgstr[0] "%d ami inscrit"
 msgstr[1] "%d amis inscrits"
 
-#: includes/class-mdc-admin.php:935
+#: includes/class-mdc-admin.php:1015
 msgid "Sign-up"
 msgstr "Inscription"
 
-#: includes/class-mdc-admin.php:940
+#: includes/class-mdc-admin.php:1020
 msgctxt "short day format"
 msgid "M j"
 msgstr "j M"
 
 #. translators: 1: number of boxes, 2: list of days.
-#: includes/class-mdc-admin.php:945
+#: includes/class-mdc-admin.php:1025
 #, php-format
 msgid "%1$d box opened: %2$s"
 msgid_plural "%1$d boxes opened: %2$s"
@@ -2508,26 +2508,109 @@ msgstr[0] "%1$d case ouverte : %2$s"
 msgstr[1] "%1$d cases ouvertes : %2$s"
 
 #. translators: %s: list of friends.
-#: includes/class-mdc-admin.php:960
+#: includes/class-mdc-admin.php:1040
 #, php-format
 msgid "friends: %s"
 msgstr "amis : %s"
 
-#: includes/class-mdc-admin.php:990
+#: includes/class-mdc-admin.php:1073
 msgid "Signed up from:"
 msgstr "Inscrit depuis :"
 
-#: includes/class-mdc-admin.php:995
+#: includes/class-mdc-admin.php:1078
 msgid "Invited by:"
 msgstr "Invité par :"
 
 #. translators: %s: list of actions done.
-#: includes/class-mdc-admin.php:1001
+#: includes/class-mdc-admin.php:1084
 #, php-format
 msgid "Done: %s"
 msgstr "Fait : %s"
 
 #. translators: %s: list of actions done.
-#: includes/class-mdc-admin.php:1001
+#: includes/class-mdc-admin.php:1084
 msgid "No bonus action yet"
 msgstr "Aucune action bonus pour l’instant"
+
+#: includes/class-mdc-admin.php:601 includes/class-mdc-admin.php:968
+#: includes/class-mdc-admin.php:1285
+msgid "Origin"
+msgstr "Origine"
+
+#: includes/class-mdc-admin.php:671
+msgid "Came from a giveaway listing site (see Settings → Giveaway sites)."
+msgstr "Venu d’un site de concours (voir Réglages → Sites de concours)."
+
+#. translators: %d: number of other giveaways.
+#: includes/class-mdc-admin.php:688
+#, php-format
+msgid "Entered %d other giveaway"
+msgid_plural "Entered %d other giveaways"
+msgstr[0] "A participé à %d autre concours"
+msgstr[1] "A participé à %d autres concours"
+
+#. translators: %d: number of comments.
+#: includes/class-mdc-admin.php:692
+#, php-format
+msgid "%d comment on the site"
+msgid_plural "%d comments on the site"
+msgstr[0] "%d commentaire sur le site"
+msgstr[1] "%d commentaires sur le site"
+
+#. translators: %s: date.
+#: includes/class-mdc-admin.php:699
+#, php-format
+msgid "Newsletter subscriber since %s"
+msgstr "Abonné à la newsletter depuis le %s"
+
+#: includes/class-mdc-admin.php:703
+msgid "Invited by a participant"
+msgstr "Invité par un participant"
+
+#: includes/class-mdc-admin.php:706
+msgid "No sign of loyalty yet"
+msgstr "Aucun signe de fidélité pour l’instant"
+
+#: includes/class-mdc-admin.php:963
+msgid "Where participants come from"
+msgstr "D’où viennent les participants"
+
+#. translators: 1: number of participants, 2: percentage.
+#: includes/class-mdc-admin.php:966
+#, php-format
+msgid "%1$d from giveaway sites (%2$d %%)"
+msgstr "%1$d venus de sites de concours (%2$d %%)"
+
+#: includes/class-mdc-admin.php:970
+msgid "Not recorded (before version 1.7)"
+msgstr "Non enregistrée (avant la version 1.7)"
+
+#: includes/class-mdc-admin.php:974
+msgid "The origin is the site visitors came from before arriving on the giveaway page, or the utm_source of a tracked link (e.g. ?utm_source=newsletter). Some sites and apps hide it: those visitors count as “Direct / unknown”."
+msgstr "L’origine est le site d’où vient le visiteur avant d’arriver sur la page du concours, ou le utm_source d’un lien suivi (par exemple ?utm_source=newsletter). Certains sites et applications la masquent : ces visiteurs sont comptés en « Direct / inconnue »."
+
+#: includes/class-mdc-admin.php:1070
+msgid "Origin:"
+msgstr "Origine :"
+
+#: includes/class-mdc-admin.php:1323
+msgid "(giveaway site)"
+msgstr "(site de concours)"
+
+#: includes/class-mdc-admin.php:1604
+msgid "Giveaway sites"
+msgstr "Sites de concours"
+
+#: includes/class-mdc-admin.php:1606
+msgid "Words that identify giveaway listing sites in the participants’ origin, separated by commas (e.g. concours, reflexemedia). Matching origins are shown in red in the list of participants. This is only information: every participant still takes part in the draw."
+msgstr "Mots qui identifient les sites de concours dans l’origine des participants, séparés par des virgules (par exemple concours, reflexemedia). Les origines correspondantes s’affichent en rouge dans la liste des participants. C’est une simple information : tous les participants restent dans le tirage."
+
+#: includes/class-mdc-participants.php:67
+msgid "Direct / unknown"
+msgstr "Direct / inconnue"
+
+#. translators: %s: campaign source, e.g. newsletter.
+#: includes/class-mdc-participants.php:71
+#, php-format
+msgid "%s (tracked link)"
+msgstr "%s (lien suivi)"

@@ -206,6 +206,7 @@ class MD_Concours_Rest {
 				'referred_by' => $referrer ? $referrer->id : 0,
 				'ip_hash'     => MD_Concours_Fraud::ip_hash(),
 				'country'     => MD_Concours_Geo::country(),
+				'origin'      => MD_Concours_Participants::sanitize_origin( (string) $req->get_param( 'origin' ) ),
 				'source_url'  => $source,
 				'confirmed'   => $s['require_confirm'] ? 0 : 1,
 			)

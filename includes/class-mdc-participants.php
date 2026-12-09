@@ -22,6 +22,78 @@ class MD_Concours_Participants {
 		return $wpdb->prefix . 'mdc_entries';
 	}
 
+	/**
+	 * Provenance envoyée par le widget : nom de site (« google.fr »), « utm:newsletter » ou « direct ».
+	 * Tout le reste est refusé.
+	 */
+	public static function sanitize_origin( $origin ) {
+		$origin = strtolower( trim( (string) $origin ) );
+		if ( 'direct' === $origin ) {
+			return $origin;
+		}
+		if ( 0 === strpos( $origin, 'utm:' ) ) {
+			$src = preg_replace( '/[^a-z0-9._ -]/', '', substr( $origin, 4 ) );
+			return '' !== trim( $src ) ? 'utm:' . substr( trim( $src ), 0, 60 ) : '';
+		}
+		$origin = preg_replace( '/^www\./', '', $origin );
+		return preg_match( '/^[a-z0-9-]+(\.[a-z0-9-]+)+$/', $origin ) ? substr( $origin, 0, 190 ) : '';
+	}
+
+	/** Mots-clés qui signalent un site de concours (réglage), en minuscules. */
+	public static function origin_flags() {
+		$raw = (string) MD_Concours_Settings::get( 'origin_flags' );
+		return array_values( array_filter( array_map( 'trim', explode( ',', strtolower( $raw ) ) ), 'strlen' ) );
+	}
+
+	/** La provenance contient-elle un des mots-clés des sites de concours ? */
+	public static function origin_flagged( $origin ) {
+		if ( '' === (string) $origin ) {
+			return false;
+		}
+		foreach ( self::origin_flags() as $k ) {
+			if ( false !== strpos( strtolower( $origin ), $k ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Libellé lisible d'une provenance. */
+	public static function origin_label( $origin ) {
+		if ( '' === (string) $origin ) {
+			return '';
+		}
+		if ( 'direct' === $origin ) {
+			return __( 'Direct / unknown', 'md-concours' );
+		}
+		if ( 0 === strpos( $origin, 'utm:' ) ) {
+			/* translators: %s: campaign source, e.g. newsletter. */
+			return sprintf( __( '%s (tracked link)', 'md-concours' ), substr( $origin, 4 ) );
+		}
+		return $origin;
+	}
+
+	/**
+	 * Indices de fidélité : participations à d'autres concours, commentaires sur le site.
+	 *
+	 * @return array [ 'contests' => int, 'comments' => int ]
+	 */
+	public static function loyalty( $p ) {
+		global $wpdb;
+		$contests = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(DISTINCT contest_id) FROM %i WHERE email_norm = %s AND contest_id <> %d', self::table(), $p->email_norm, $p->contest_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- table de l'extension.
+		$comments = (int) get_comments(
+			array(
+				'author_email' => $p->email,
+				'status'       => 'approve',
+				'count'        => true,
+			)
+		);
+		return array(
+			'contests' => $contests,
+			'comments' => $comments,
+		);
+	}
+
 	public static function normalize_email( $email ) {
 		$email = strtolower( trim( (string) $email ) );
 		$parts = explode( '@', $email );
@@ -86,12 +158,13 @@ class MD_Concours_Participants {
 				'referred_by' => (int) $d['referred_by'],
 				'ip_hash'     => $d['ip_hash'],
 				'country'     => isset( $d['country'] ) ? substr( (string) $d['country'], 0, 2 ) : '',
+				'origin'      => isset( $d['origin'] ) ? substr( (string) $d['origin'], 0, 190 ) : '',
 				'source_url'  => substr( $d['source_url'], 0, 255 ),
 				'confirmed'   => (int) $d['confirmed'],
 				'newsletter'  => 0,
 				'created_at'  => current_time( 'mysql', true ),
 			),
-			array( '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%d', '%d', '%s' )
+			array( '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%s', '%d', '%d', '%s' )
 		);
 		$wpdb->suppress_errors( $prev );
 		if ( ! $ok ) {

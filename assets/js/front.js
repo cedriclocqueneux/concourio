@@ -69,6 +69,34 @@
 		try { k = new Intl.PluralRules(LANG).select(n) === 'one' ? 'one' : 'other'; } catch (e) { k = n === 1 ? 'one' : 'other'; }
 		return fmt(f[k], n);
 	}
+	/*
+	 * Provenance du visiteur : première origine extérieure connue (30 jours).
+	 * utm_source dans l'adresse, sinon le site d'où vient le visiteur (document.referrer).
+	 */
+	var ORIGIN_KEY = 'mdc_origin', ORIGIN_DAYS = 30;
+	function host(h) { return String(h || '').toLowerCase().replace(/^www\./, ''); }
+	function currentOrigin() {
+		var m = window.location.search.match(/[?&]utm_source=([^&#]+)/i);
+		if (m) { try { return 'utm:' + decodeURIComponent(m[1].replace(/\+/g, ' ')).slice(0, 60); } catch (e) { return 'utm:' + m[1].slice(0, 60); } }
+		if (!document.referrer) { return 'direct'; }
+		try {
+			var h = host(new URL(document.referrer).hostname);
+			return h && h !== host(window.location.hostname) ? h : ''; // '' : navigation interne.
+		} catch (e) { return ''; }
+	}
+	function rememberOrigin() {
+		var saved = null;
+		try { saved = JSON.parse(store.get(ORIGIN_KEY) || 'null'); } catch (e) { saved = null; }
+		if (saved && saved.t && Date.now() - saved.t > ORIGIN_DAYS * 86400000) { saved = null; }
+		var now = currentOrigin();
+		// On garde la première origine extérieure ; « direct » peut être remplacé par une vraie origine.
+		if (now && now !== 'direct' && (!saved || saved.o === 'direct')) { saved = { o: now, t: Date.now() }; }
+		if (!saved && now === 'direct') { saved = { o: 'direct', t: Date.now() }; }
+		if (saved) { store.set(ORIGIN_KEY, JSON.stringify(saved)); }
+		return saved ? saved.o : '';
+	}
+	var ORIGIN = rememberOrigin();
+
 	function pad(n) { return (n < 10 ? '0' : '') + n; }
 	function duration(d, short) {
 		var j = Math.floor(d / 86400), hh = Math.floor((d % 86400) / 3600), m = Math.floor((d % 3600) / 60), s = d % 60;
@@ -351,7 +379,8 @@
 					website: hp.value,
 					elapsed: Date.now() - self.loadedAt,
 					ref: self.ref,
-					page_url: window.location.href.split('#')[0]
+					page_url: window.location.href.split('#')[0],
+					origin: ORIGIN
 				}).then(function (r) {
 					if (r.resume) {
 						self.notice = { type: 'info', text: r.message };

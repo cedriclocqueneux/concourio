@@ -96,3 +96,9 @@
 .mdc-pts { display: inline-block; padding: 0 6px; border-radius: 99px; background: #d7f0dd; color: #005c1e; font-size: 11px; font-weight: 700; }
 .mdc-did-meta { margin: 8px 0 0; color: #646970; font-size: 12px; }
 .mdc-stats-table .mdc-tag, .mdc-did .mdc-tag { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 99px; background: #f0f0f1; border: 1px solid #dcdcde; color: #50575e; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; vertical-align: middle; }
+
+/* Provenance et fidélité */
+.mdc-loyalty { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.mdc-loyal { display: inline-block; padding: 1px 8px; border-radius: 99px; background: #e7f5ea; color: #005c1e; font-size: 12px; }
+.mdc-loyal.is-none { background: #f0f0f1; color: #646970; }
+h3 small.mdc-out { font-size: 13px; margin-left: 6px; }

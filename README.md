@@ -34,6 +34,7 @@ A free, self-hosted alternative to paid giveaway plugins. No account, no externa
 - **Cache friendly**: the widget talks to a small REST API without cookies or nonces, so it works behind WP Rocket, Varnish or Cloudflare.
 - **RafflePress migration**: a giveaway can take over an old `[rafflepress id="…"]` shortcode or RafflePress block, without editing your posts, even after RafflePress is deactivated.
 - **Translation ready**: English source strings, French translation included. Multilingual sites (Polylang, WPML, TranslatePress): the widget and e-mails follow the language of the page.
+- **Where participants come from**: the origin of each sign-up (referring site or `utm_source`) in a column and a per-origin table, giveaway listing sites in red, and loyalty signs (other giveaways entered, comments, newsletter subscriber).
 - **CSV export**, results of polls and questions, automatic deletion of participants N months after the end (GDPR).
 
 ## Requirements

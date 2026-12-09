@@ -4,7 +4,7 @@ Tags: giveaway, contest, sweepstakes, advent calendar, prize draw
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.6.1
+Stable tag: 1.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,7 +82,7 @@ Yes. In the *Embedding* box of a giveaway, choose the RafflePress giveaway it re
 
 This plugin connects to the following third-party services, only for features you turn on.
 
-**Brevo** – newsletter sign-up. When a participant completes a Brevo newsletter action, their e-mail, first name, last name and the chosen list ID are sent to the Brevo API (api.brevo.com). Your lists are also read from the API to fill the action editor. [Terms of use](https://www.brevo.com/legal/termsofuse/), [privacy policy](https://www.brevo.com/legal/privacypolicy/).
+**Brevo** – newsletter sign-up. When a participant completes a Brevo newsletter action, their e-mail, first name, last name and the chosen list ID are sent to the Brevo API (api.brevo.com). Your lists are also read from the API to fill the action editor, and, for the winner suggested by the draw only, the date the address was added to Brevo (shown as a loyalty sign). [Terms of use](https://www.brevo.com/legal/termsofuse/), [privacy policy](https://www.brevo.com/legal/privacypolicy/).
 
 **Mailchimp** – newsletter sign-up. When a participant completes a Mailchimp newsletter action, their e-mail, first name, last name and the chosen audience ID are sent to the Mailchimp API. Your audiences are also read from the API to fill the action editor. [Terms](https://mailchimp.com/legal/terms/), [privacy policy](https://mailchimp.com/legal/privacy/).
 
@@ -97,6 +97,11 @@ This plugin connects to the following third-party services, only for features yo
 RafflePress is a trademark of its owner. MD Concours is an independent project: it is not affiliated with, endorsed by or sponsored by RafflePress. The name is only used to describe compatibility with existing RafflePress shortcodes and blocks. Other product names mentioned belong to their respective owners.
 
 == Changelog ==
+
+= 1.7.0 =
+* Participant origin: the site visitors came from (or the utm_source of a tracked link) is recorded at sign-up and shown in a new column, in the participant details, in the CSV export and in a per-origin table.
+* Giveaway listing sites are highlighted in red (keywords set in Settings, "concours, reflexemedia" by default).
+* Loyalty signs: other giveaways entered, comments on the site, newsletter subscriber before the giveaway (Brevo), invited by a participant.
 
 = 1.6.1 =
 * Participants page: style of the "required" tag in the statistics and participant details.

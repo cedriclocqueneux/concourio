@@ -561,6 +561,7 @@ class MD_Concours_Admin {
 
 		/* Statistiques des actions */
 		self::render_stats( $contest, $totals );
+		self::render_origins( $contest, (int) $totals['participants'] );
 
 		/* Tirage au sort */
 		echo '<h2>' . esc_html__( 'Prize draw', 'md-concours' ) . '</h2>';
@@ -597,9 +598,9 @@ class MD_Concours_Admin {
 		echo '<form method="get" class="mdc-search"><input type="hidden" name="post_type" value="' . esc_attr( MD_CONCOURS_CPT ) . '"><input type="hidden" name="page" value="mdc-participants"><input type="hidden" name="contest" value="' . (int) $contest . '">';
 		echo '<input type="search" name="s" value="' . esc_attr( $q ) . '" placeholder="' . esc_attr__( 'Name or e-mail', 'md-concours' ) . '"> <button class="button">' . esc_html__( 'Search', 'md-concours' ) . '</button></form>';
 
-		echo '<table class="widefat mdc-ptable"><thead><tr><th>' . esc_html__( 'Participant', 'md-concours' ) . '</th><th>' . esc_html__( 'E-mail', 'md-concours' ) . '</th><th>' . esc_html__( 'Entries', 'md-concours' ) . '</th><th>' . esc_html__( 'Guessed country', 'md-concours' ) . '</th><th>' . esc_html__( 'E-mail confirmed', 'md-concours' ) . '</th><th>' . esc_html__( 'Newsletter', 'md-concours' ) . '</th><th>' . esc_html__( 'Referred', 'md-concours' ) . '</th><th>' . esc_html__( 'Signed up', 'md-concours' ) . '</th><th></th></tr></thead>';
+		echo '<table class="widefat mdc-ptable"><thead><tr><th>' . esc_html__( 'Participant', 'md-concours' ) . '</th><th>' . esc_html__( 'E-mail', 'md-concours' ) . '</th><th>' . esc_html__( 'Entries', 'md-concours' ) . '</th><th>' . esc_html__( 'Guessed country', 'md-concours' ) . '</th><th>' . esc_html__( 'Origin', 'md-concours' ) . '</th><th>' . esc_html__( 'E-mail confirmed', 'md-concours' ) . '</th><th>' . esc_html__( 'Newsletter', 'md-concours' ) . '</th><th>' . esc_html__( 'Referred', 'md-concours' ) . '</th><th>' . esc_html__( 'Signed up', 'md-concours' ) . '</th><th></th></tr></thead>';
 		if ( ! $rows ) {
-			echo '<tbody><tr><td colspan="9">' . esc_html__( 'No participants.', 'md-concours' ) . '</td></tr></tbody>';
+			echo '<tbody><tr><td colspan="10">' . esc_html__( 'No participants.', 'md-concours' ) . '</td></tr></tbody>';
 		}
 		$details = self::participant_details( $contest, $rows );
 		foreach ( $rows as $r ) {
@@ -610,12 +611,13 @@ class MD_Concours_Admin {
 			echo '<td>' . esc_html( $r->email ) . '</td>';
 			echo '<td><button type="button" class="button-link mdc-did-toggle mdc-pts-btn" aria-expanded="false" aria-controls="' . esc_attr( $target ) . '" title="' . esc_attr( $d['summary'] ) . '">' . (int) $r->pts . '</button></td>';
 			echo '<td>' . self::country( $contest, $r->country ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo '<td>' . self::origin( $r->origin ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '<td>' . ( $r->confirmed ? esc_html__( 'Yes', 'md-concours' ) : esc_html__( 'No', 'md-concours' ) ) . '</td>';
 			echo '<td>' . ( $r->newsletter ? esc_html__( 'Yes', 'md-concours' ) : '—' ) . '</td>';
 			echo '<td>' . ( $r->referred_by ? esc_html__( 'Yes', 'md-concours' ) : '—' ) . '</td>';
 			echo '<td>' . esc_html( MD_Concours_I18n::short_datetime( strtotime( $r->created_at . ' UTC' ) ) ) . '</td>';
 			echo '<td><a class="mdc-danger" href="' . esc_url( $del ) . '" onclick="return confirm(' . esc_attr( wp_json_encode( __( 'Delete this participant and all their entries?', 'md-concours' ) ) ) . ')">' . esc_html__( 'Delete', 'md-concours' ) . '</a></td></tr>';
-			echo '<tr class="mdc-did-row" id="' . esc_attr( $target ) . '" hidden><td colspan="9">' . $d['items'] . '</td></tr></tbody>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- construit et échappé dans participant_details().
+			echo '<tr class="mdc-did-row" id="' . esc_attr( $target ) . '" hidden><td colspan="10">' . $d['items'] . '</td></tr></tbody>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- construit et échappé dans participant_details().
 		}
 		echo '</table>';
 
@@ -655,9 +657,59 @@ class MD_Concours_Admin {
 		return $name;
 	}
 
+	/**
+	 * Provenance d'un participant, en rouge si elle correspond à un site de concours (réglage).
+	 *
+	 * @param bool $short true : rien si la provenance est inconnue (à côté d'un nom).
+	 */
+	private static function origin( $origin, $short = false ) {
+		$label = MD_Concours_Participants::origin_label( $origin );
+		if ( '' === $label ) {
+			return $short ? '' : '<span class="mdc-muted">—</span>';
+		}
+		if ( MD_Concours_Participants::origin_flagged( $origin ) ) {
+			return '<span class="mdc-out" title="' . esc_attr__( 'Came from a giveaway listing site (see Settings → Giveaway sites).', 'md-concours' ) . '">⚠ ' . esc_html( $label ) . '</span>';
+		}
+		return esc_html( $label );
+	}
+
 	private static function person( $p ) {
 		$c = isset( $p->country ) ? self::country( $p->contest_id, $p->country, true ) : '';
-		return esc_html( trim( $p->first_name . ' ' . $p->last_name ) ) . ' – <a href="mailto:' . esc_attr( $p->email ) . '">' . esc_html( $p->email ) . '</a>' . ( $c ? ' · ' . $c : '' );
+		$o = isset( $p->origin ) ? self::origin( $p->origin, true ) : '';
+		return esc_html( trim( $p->first_name . ' ' . $p->last_name ) ) . ' – <a href="mailto:' . esc_attr( $p->email ) . '">' . esc_html( $p->email ) . '</a>' . ( $c ? ' · ' . $c : '' ) . ( $o ? ' · ' . $o : '' );
+	}
+
+	/** Indices de fidélité, en pastilles : autres concours, commentaires, abonné avant le concours, parrainé. */
+	private static function loyalty_html( $p, $with_newsletter = false ) {
+		$l    = MD_Concours_Participants::loyalty( $p );
+		$tags = array();
+		if ( $l['contests'] ) {
+			/* translators: %d: number of other giveaways. */
+			$tags[] = sprintf( _n( 'Entered %d other giveaway', 'Entered %d other giveaways', $l['contests'], 'md-concours' ), $l['contests'] );
+		}
+		if ( $l['comments'] ) {
+			/* translators: %d: number of comments. */
+			$tags[] = sprintf( _n( '%d comment on the site', '%d comments on the site', $l['comments'], 'md-concours' ), $l['comments'] );
+		}
+		if ( $with_newsletter ) {
+			$since = MD_Concours_Newsletter::subscriber_since( $p->email );
+			$start = (int) MD_Concours_Contest::settings( $p->contest_id )['start'];
+			if ( $since && ( ! $start || $since < $start ) ) {
+				/* translators: %s: date. */
+				$tags[] = sprintf( __( 'Newsletter subscriber since %s', 'md-concours' ), wp_date( get_option( 'date_format' ), $since ) );
+			}
+		}
+		if ( $p->referred_by ) {
+			$tags[] = __( 'Invited by a participant', 'md-concours' );
+		}
+		if ( ! $tags ) {
+			return '<span class="mdc-loyal is-none">' . esc_html__( 'No sign of loyalty yet', 'md-concours' ) . '</span>';
+		}
+		$out = '';
+		foreach ( $tags as $t ) {
+			$out .= '<span class="mdc-loyal">🏠 ' . esc_html( $t ) . '</span> ';
+		}
+		return $out;
 	}
 
 	/** Une ligne du tableau des tirages : gagnants acceptés, proposition en attente, tirage et choix manuel. */
@@ -695,7 +747,7 @@ class MD_Concours_Admin {
 			/* translators: %s: date and time. */
 			$how = empty( $w['manual'] ) ? __( 'drawn, accepted on %s', 'md-concours' ) : __( 'chosen, accepted on %s', 'md-concours' );
 			echo '<div class="mdc-winner">🏆 ' . self::person( $p ) . ' <small>(' . esc_html( sprintf( $how, MD_Concours_I18n::short_datetime( $w['at'] ) ) ) . ')</small> '; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo '<a href="' . esc_url( self::action_url( 'unwin', $contest, $p->id, $round ) ) . '" class="mdc-danger" onclick="return confirm(' . esc_attr( wp_json_encode( __( 'Remove this winner? They can no longer be drawn for this draw.', 'md-concours' ) ) ) . ')">' . esc_html__( 'Remove', 'md-concours' ) . '</a></div>';
+			echo '<a href="' . esc_url( self::action_url( 'unwin', $contest, $p->id, $round ) ) . '" class="mdc-danger" onclick="return confirm(' . esc_attr( wp_json_encode( __( 'Remove this winner? They can no longer be drawn for this draw.', 'md-concours' ) ) ) . ')">' . esc_html__( 'Remove', 'md-concours' ) . '</a><div class="mdc-loyalty">' . self::loyalty_html( $p, true ) . '</div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		}
 		foreach ( $pending as $w ) {
 			$p = MD_Concours_Participants::get( $w['pid'] );
@@ -706,6 +758,7 @@ class MD_Concours_Admin {
 			echo '<div class="mdc-pending"><strong>' . esc_html__( 'Suggested by the draw:', 'md-concours' ) . '</strong> ' . self::person( $p ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			/* translators: 1: number of entries, 2: chance in percent. */
 			echo '<br><small>' . esc_html( sprintf( __( '%1$d entry(ies), %2$s%% chance', 'md-concours' ), (int) ( isset( $w['pts'] ) ? $w['pts'] : 0 ), number_format_i18n( $chance, 1 ) ) . ', ' . ( $p->confirmed ? __( 'e-mail confirmed', 'md-concours' ) : __( 'e-mail not confirmed', 'md-concours' ) ) ) . '</small>';
+			echo '<div class="mdc-loyalty">' . self::loyalty_html( $p, true ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 			echo '<div class="mdc-pending-actions"><a class="button button-primary" href="' . esc_url( self::action_url( 'accept', $contest, $p->id, $round ) ) . '">' . esc_html__( 'Accept', 'md-concours' ) . '</a> ';
 			echo '<a class="button" href="' . esc_url( self::action_url( 'refuse', $contest, $p->id, $round ) ) . '" onclick="return confirm(' . esc_attr( wp_json_encode( __( 'Refuse this participant? They will no longer be suggested for this draw.', 'md-concours' ) ) ) . ')">' . esc_html__( 'Refuse', 'md-concours' ) . '</a></div></div>';
 		}
@@ -894,6 +947,33 @@ class MD_Concours_Admin {
 		echo '</tbody></table>';
 	}
 
+	/** Participants par provenance (15 premières), sites de concours en rouge. */
+	private static function render_origins( $contest, $total ) {
+		global $wpdb;
+		if ( ! $total ) {
+			return;
+		}
+		$rows = $wpdb->get_results( $wpdb->prepare( 'SELECT origin, COUNT(*) AS n FROM %i WHERE contest_id = %d GROUP BY origin ORDER BY n DESC LIMIT 15', MD_Concours_Participants::table(), $contest ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- table de l'extension.
+		$flag = 0;
+		foreach ( $wpdb->get_results( $wpdb->prepare( 'SELECT origin, COUNT(*) AS n FROM %i WHERE contest_id = %d GROUP BY origin', MD_Concours_Participants::table(), $contest ) ) as $r ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- table de l'extension.
+			if ( MD_Concours_Participants::origin_flagged( $r->origin ) ) {
+				$flag += (int) $r->n;
+			}
+		}
+		echo '<h3>' . esc_html__( 'Where participants come from', 'md-concours' );
+		if ( $flag ) {
+			/* translators: 1: number of participants, 2: percentage. */
+			echo ' <small class="mdc-out">⚠ ' . esc_html( sprintf( __( '%1$d from giveaway sites (%2$d %%)', 'md-concours' ), $flag, self::pct( $flag, $total ) ) ) . '</small>';
+		}
+		echo '</h3><table class="widefat striped mdc-stats-table"><thead><tr><th>' . esc_html__( 'Origin', 'md-concours' ) . '</th><th colspan="2">' . esc_html__( 'Participants', 'md-concours' ) . '</th></tr></thead><tbody>';
+		foreach ( $rows as $r ) {
+			$label = '' === $r->origin ? '<span class="mdc-muted">' . esc_html__( 'Not recorded (before version 1.7)', 'md-concours' ) . '</span>' : self::origin( $r->origin );
+			echo '<tr><td>' . $label . '</td>' . self::bar_cell( (int) $r->n, $total ) . '</tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		}
+		echo '</tbody></table>';
+		echo '<p class="description">' . esc_html__( 'The origin is the site visitors came from before arriving on the giveaway page, or the utm_source of a tracked link (e.g. ?utm_source=newsletter). Some sites and apps hide it: those visitors count as “Direct / unknown”.', 'md-concours' ) . '</p>';
+	}
+
 	/**
 	 * Ce que chaque participant de la page a fait : [ pid => [ 'items' => html, 'summary' => texte ] ].
 	 *
@@ -986,6 +1066,9 @@ class MD_Concours_Admin {
 				$sum[] = $a['title'];
 			}
 			$meta = array();
+			if ( $r->origin ) {
+				$meta[] = esc_html__( 'Origin:', 'md-concours' ) . ' ' . self::origin( $r->origin );
+			}
 			if ( $r->source_url ) {
 				$meta[] = esc_html__( 'Signed up from:', 'md-concours' ) . ' <a href="' . esc_url( $r->source_url ) . '" target="_blank" rel="noopener">' . esc_html( wp_parse_url( $r->source_url, PHP_URL_PATH ) ? wp_parse_url( $r->source_url, PHP_URL_PATH ) : $r->source_url ) . '</a>';
 			}
@@ -996,7 +1079,7 @@ class MD_Concours_Admin {
 				}
 			}
 			$out[ $pid ] = array(
-				'items'   => '<ul class="mdc-did">' . implode( '', $li ) . '</ul>' . ( $meta ? '<p class="mdc-did-meta">' . implode( ' · ', $meta ) . '</p>' : '' ),
+				'items'   => '<ul class="mdc-did">' . implode( '', $li ) . '</ul>' . ( $meta ? '<p class="mdc-did-meta">' . implode( ' · ', $meta ) . '</p>' : '' ) . '<p class="mdc-loyalty">' . self::loyalty_html( $r ) . '</p>',
 				/* translators: %s: list of actions done. */
 				'summary' => $sum ? sprintf( __( 'Done: %s', 'md-concours' ), implode( ', ', $sum ) ) : __( 'No bonus action yet', 'md-concours' ),
 			);
@@ -1199,7 +1282,7 @@ class MD_Concours_Admin {
 		$out = fopen( 'php://output', 'w' );
 		fwrite( $out, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
 
-		$head = array( 'ID', __( 'First name', 'md-concours' ), __( 'Last name', 'md-concours' ), __( 'E-mail', 'md-concours' ), __( 'Entries', 'md-concours' ), __( 'Guessed country', 'md-concours' ), __( 'E-mail confirmed', 'md-concours' ), __( 'Newsletter', 'md-concours' ), __( 'Eligible', 'md-concours' ), __( 'Winner', 'md-concours' ), __( 'Referred by (ID)', 'md-concours' ), __( 'Friends referred', 'md-concours' ), __( 'Signed up', 'md-concours' ) );
+		$head = array( 'ID', __( 'First name', 'md-concours' ), __( 'Last name', 'md-concours' ), __( 'E-mail', 'md-concours' ), __( 'Entries', 'md-concours' ), __( 'Guessed country', 'md-concours' ), __( 'Origin', 'md-concours' ), __( 'E-mail confirmed', 'md-concours' ), __( 'Newsletter', 'md-concours' ), __( 'Eligible', 'md-concours' ), __( 'Winner', 'md-concours' ), __( 'Referred by (ID)', 'md-concours' ), __( 'Friends referred', 'md-concours' ), __( 'Signed up', 'md-concours' ) );
 		$yes  = __( 'yes', 'md-concours' );
 		$no   = __( 'no', 'md-concours' );
 		foreach ( $days as $d ) {
@@ -1237,7 +1320,7 @@ class MD_Concours_Admin {
 				}
 				$eligible = $days ? ( MD_Concours_Participants::is_eligible( $contest, $r ) ? $yes : $no ) : ( isset( $pool[ (int) $r->id ] ) ? $yes : $no );
 				$country  = $r->country ? MD_Concours_Geo::name( $r->country ) . ( false === MD_Concours_Geo::in_zone( $contest, $r->country ) ? ' ' . __( '(outside area)', 'md-concours' ) : '' ) : '';
-				$line     = array( $r->id, $r->first_name, $r->last_name, $r->email, $pts, $country, $r->confirmed ? $yes : $no, $r->newsletter ? $yes : $no, $eligible, isset( $win[ (int) $r->id ] ) ? implode( ', ', $win[ (int) $r->id ] ) : '', $r->referred_by ? $r->referred_by : '', $friends, MD_Concours_I18n::short_datetime( strtotime( $r->created_at . ' UTC' ) ) );
+				$line     = array( $r->id, $r->first_name, $r->last_name, $r->email, $pts, $country, MD_Concours_Participants::origin_label( $r->origin ) . ( MD_Concours_Participants::origin_flagged( $r->origin ) ? ' ' . __( '(giveaway site)', 'md-concours' ) : '' ), $r->confirmed ? $yes : $no, $r->newsletter ? $yes : $no, $eligible, isset( $win[ (int) $r->id ] ) ? implode( ', ', $win[ (int) $r->id ] ) : '', $r->referred_by ? $r->referred_by : '', $friends, MD_Concours_I18n::short_datetime( strtotime( $r->created_at . ' UTC' ) ) );
 				foreach ( $days as $d ) {
 					$line[] = isset( $mine[ '_day:' . $d['date'] ] ) ? $yes : '';
 				}
@@ -1518,6 +1601,9 @@ class MD_Concours_Admin {
 			<p class="description"><?php esc_html_e( 'IP addresses are never stored in clear text.', 'md-concours' ); ?></p></td></tr>
 			<tr><th><?php esc_html_e( 'Disposable e-mails', 'md-concours' ); ?></th>
 			<td><label><input type="checkbox" name="<?php echo esc_attr( $o ); ?>[block_disposable]" value="1" <?php checked( $s['block_disposable'] ); ?>> <?php esc_html_e( 'Refuse temporary addresses (Yopmail, Mailinator, 10 Minute Mail…)', 'md-concours' ); ?></label></td></tr>
+			<tr><th><label for="mdc-flags"><?php esc_html_e( 'Giveaway sites', 'md-concours' ); ?></label></th>
+			<td><input type="text" id="mdc-flags" name="<?php echo esc_attr( $o ); ?>[origin_flags]" value="<?php echo esc_attr( $s['origin_flags'] ); ?>" class="regular-text">
+			<p class="description"><?php esc_html_e( 'Words that identify giveaway listing sites in the participants’ origin, separated by commas (e.g. concours, reflexemedia). Matching origins are shown in red in the list of participants. This is only information: every participant still takes part in the draw.', 'md-concours' ); ?></p></td></tr>
 		</table>
 
 		<h2><?php esc_html_e( 'Personal data', 'md-concours' ); ?></h2>

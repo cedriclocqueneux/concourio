@@ -30,6 +30,7 @@ class MD_Concours_Settings {
 			'mailchimp_attr_last' => 'LNAME',
 			'ip_limit'            => 5,
 			'block_disposable'    => 1,
+			'origin_flags'        => 'concours, reflexemedia',
 			'retention_months'    => 12,
 			'delete_on_uninstall' => 0,
 		);
@@ -71,6 +72,7 @@ class MD_Concours_Settings {
 			'mailchimp_attr_last'  => self::attr( $in, 'mailchimp_attr_last' ),
 			'ip_limit'             => isset( $in['ip_limit'] ) ? min( 1000, absint( $in['ip_limit'] ) ) : 5,
 			'block_disposable'     => empty( $in['block_disposable'] ) ? 0 : 1,
+			'origin_flags'         => isset( $in['origin_flags'] ) ? implode( ', ', array_filter( array_map( 'trim', explode( ',', strtolower( sanitize_text_field( $in['origin_flags'] ) ) ) ), 'strlen' ) ) : '',
 			'retention_months'     => isset( $in['retention_months'] ) ? min( 120, absint( $in['retention_months'] ) ) : 12,
 			'delete_on_uninstall'  => empty( $in['delete_on_uninstall'] ) ? 0 : 1,
 		);

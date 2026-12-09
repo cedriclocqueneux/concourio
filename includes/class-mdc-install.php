@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class MD_Concours_Install {
 
-	const DB_VERSION = '2';
+	const DB_VERSION = '3';
 
 	public static function init() {
 		add_action( 'mdc_daily', array( __CLASS__, 'purge' ) );
@@ -50,6 +50,7 @@ class MD_Concours_Install {
   referred_by bigint(20) unsigned NOT NULL DEFAULT 0,
   ip_hash char(32) NOT NULL DEFAULT '',
   country char(2) NOT NULL DEFAULT '',
+  origin varchar(190) NOT NULL DEFAULT '',
   source_url varchar(255) NOT NULL DEFAULT '',
   confirmed tinyint(1) NOT NULL DEFAULT 0,
   newsletter tinyint(1) NOT NULL DEFAULT 0,

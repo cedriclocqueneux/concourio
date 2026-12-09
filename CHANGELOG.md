@@ -2,6 +2,12 @@
 
 All notable changes to MD Concours.
 
+## 1.7.0
+- Participant origin recorded at sign-up (first external site, or `utm_source`), shown in an Origin column, in the details, the CSV export and a per-origin table.
+- Giveaway listing sites in red, keywords set in Settings → Giveaway sites (`concours, reflexemedia` by default).
+- Loyalty signs: other giveaways entered, comments on the site, Brevo subscriber before the giveaway, invited by a participant.
+- Database version 3 (new `origin` column, added automatically).
+
 ## 1.6.1
 - Participants page: style of the "required" tag in the statistics and participant details.
 - WordPress.org images (icon, banner, screenshots) in `.wordpress-org/`.

@@ -71,6 +71,28 @@ class MD_Concours_Newsletter {
 		return true;
 	}
 
+	/**
+	 * Date d'inscription d'une adresse dans Brevo (horodatage), 0 si inconnue ou Brevo non configuré.
+	 * Sert d'indice de fidélité pour le gagnant proposé ; mis en cache 12 heures.
+	 */
+	public static function subscriber_since( $email ) {
+		if ( ! self::is_configured( 'brevo' ) || ! is_email( $email ) ) {
+			return 0;
+		}
+		$key    = 'mdc_nl_since_' . md5( strtolower( $email ) );
+		$cached = get_transient( $key );
+		if ( false !== $cached ) {
+			return (int) $cached;
+		}
+		$r     = self::brevo( 'GET', '/contacts/' . rawurlencode( strtolower( $email ) ) );
+		$since = 0;
+		if ( ! is_wp_error( $r ) && ! empty( $r['createdAt'] ) && empty( $r['emailBlacklisted'] ) ) {
+			$since = (int) strtotime( $r['createdAt'] );
+		}
+		set_transient( $key, $since, 12 * HOUR_IN_SECONDS );
+		return $since;
+	}
+
 	/** Listes disponibles pour l'éditeur d'actions (mises en cache une heure). */
 	public static function lists( $provider, $refresh = false ) {
 		if ( ! self::is_configured( $provider ) ) {
