@@ -1,5 +1,5 @@
 === MD Concours ===
-Contributors: TODO-wordpress-org-username
+Contributors: cedriclocqueneux
 Tags: giveaway, contest, sweepstakes, advent calendar, prize draw
 Requires at least: 6.2
 Tested up to: 7.2
