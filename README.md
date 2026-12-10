@@ -1,4 +1,4 @@
-# MD Concours
+# Concourio – Giveaways & Advent Calendars
 
 **Giveaways, prize draws and advent calendars for WordPress, with bonus actions, newsletter sign-up and fair, verifiable draws.**
 A free, self-hosted alternative to paid giveaway plugins. No account, no external SaaS: everything stays in your WordPress database.
@@ -44,8 +44,10 @@ A free, self-hosted alternative to paid giveaway plugins. No account, no externa
 
 ## Installation
 
-1. Download the latest release ZIP (or clone this repository into `wp-content/plugins/md-concours`).
-2. Activate **MD Concours** in *Plugins*.
+Formerly **MD Concours**: activating Concourio deactivates MD Concours and takes over its giveaways, participants, settings, widgets and shortcodes.
+
+1. Download the latest release ZIP (or clone this repository into `wp-content/plugins/concourio`).
+2. Activate **Concourio** in *Plugins*.
 3. Go to **Giveaways → Settings**:
    - main color and organizer details (used in the rules);
    - Brevo or Mailchimp API keys, if you want newsletter actions;
@@ -56,27 +58,27 @@ A free, self-hosted alternative to paid giveaway plugins. No account, no externa
 5. Paste the shortcode shown in the *Embedding* box into a post or page:
 
    ```
-   [md_concours id="123"]
+   [concourio id="123"]
    ```
 
-6. Optional: promote it on the home page or in the sidebar with the **Giveaway promotion** block, the **MD Concours – giveaway promotion** widget, or the shortcode:
+6. Optional: promote it on the home page or in the sidebar with the **Giveaway promotion** block, the **Concourio – giveaway promotion** widget, or the shortcode:
 
    ```
-   [md_concours_promo id="auto" layout="banner"]   (layout="card" for sidebars)
+   [concourio_promo id="auto" layout="banner"]   (layout="card" for sidebars)
    ```
 
 The draw happens in **Giveaways → Participants**: *Suggest a random winner*, then accept or refuse.
 
 ## Translations
 
-- Strings use the `md-concours` text domain. `languages/md-concours.pot` is the template, and a French translation is included.
-- To add a language, translate the `.pot` file with Loco Translate or Poedit, then put `md-concours-{locale}.mo` in `wp-content/languages/plugins/`.
+- Strings use the `concourio` text domain; translations come from translate.wordpress.org. `languages/concourio.pot` is the template, and the repository keeps a French translation (`languages/concourio-fr_FR.po`, not shipped in the ZIP).
+- To add a language, translate the `.pot` file with Loco Translate or Poedit, then put `concourio-{locale}.mo` in `wp-content/languages/plugins/`.
 
 ## For developers
 
-- **Filters**: `md_concours_action_types`, `md_concours_brands`, `md_concours_newsletter_providers`, `md_concours_newsletter_subscribe_{service}`, `md_concours_pre_enter`, `md_concours_front_config`, `md_concours_disposable_domains`, `md_concours_client_ip`, `md_concours_pre_country`, `md_concours_country`, `md_concours_countries`, `md_concours_promo_auto_contest`, `md_concours_mail_subject`, `md_concours_mail_body`, `md_concours_rafflepress_compat`.
-- **Actions**: `md_concours_participant_created`, `md_concours_action_completed`, `md_concours_newsletter_subscribed`, `md_concours_winner_accepted`, `md_concours_winners_drawn`.
-- **Template**: copy `templates/widget.php` to `your-theme/md-concours/widget.php` to override it.
+- **Filters**: `concourio_action_types`, `concourio_brands`, `concourio_newsletter_providers`, `concourio_newsletter_subscribe_{service}`, `concourio_pre_enter`, `concourio_front_config`, `concourio_disposable_domains`, `concourio_client_ip`, `concourio_pre_country`, `concourio_country`, `concourio_countries`, `concourio_promo_auto_contest`, `concourio_mail_subject`, `concourio_mail_body`, `concourio_rafflepress_compat`.
+- **Actions**: `concourio_participant_created`, `concourio_action_completed`, `concourio_newsletter_subscribed`, `concourio_winner_accepted`, `concourio_winners_drawn`.
+- **Template**: copy `templates/widget.php` to `your-theme/concourio/widget.php` to override it.
 - **CSS variables**: `--mdc-accent`, `--mdc-radius`, `--mdc-promo-bg`…
 - **API keys**: they can be defined in `wp-config.php` with `MD_CONCOURS_BREVO_API_KEY` and `MD_CONCOURS_MAILCHIMP_API_KEY` (the older `MDC_…` names still work).
 
@@ -103,7 +105,7 @@ The plugin only contacts third-party services for features you turn on:
 
 ## Trademarks
 
-RafflePress is a trademark of its owner. MD Concours is an independent project: it is not affiliated with, endorsed by or sponsored by RafflePress. The name is only used to describe compatibility with existing RafflePress shortcodes and blocks. Other product names (Brevo, Mailchimp, Facebook, Instagram, X, YouTube, TikTok, Pinterest, LinkedIn, Trustpilot, WhatsApp, Cloudflare) belong to their respective owners.
+RafflePress is a trademark of its owner. Concourio is an independent project: it is not affiliated with, endorsed by or sponsored by RafflePress. The name is only used to describe compatibility with existing RafflePress shortcodes and blocks. Other product names (Brevo, Mailchimp, Facebook, Instagram, X, YouTube, TikTok, Pinterest, LinkedIn, Trustpilot, WhatsApp, Cloudflare) belong to their respective owners.
 
 ---
 
@@ -124,10 +126,10 @@ Une alternative gratuite et auto-hébergée aux extensions de concours payantes 
 - reprise des anciens concours RafflePress sans modifier les articles ;
 - traduction française incluse.
 
-**Installation :** décompressez l'archive dans `wp-content/plugins/`, activez l'extension, puis réglez-la dans **Concours → Réglages**. Créez un concours dans **Concours → Nouveau concours** et collez son code court `[md_concours id="…"]` dans un article.
+**Installation :** décompressez l'archive dans `wp-content/plugins/`, activez l'extension, puis réglez-la dans **Concours → Réglages**. Créez un concours dans **Concours → Nouveau concours** et collez son code court `[concourio id="…"]` dans un article.
 
 La documentation complète en français se trouve dans [LISEZMOI.md](LISEZMOI.md).
 
 Licence GPL-2.0 ou ultérieure. Développé par [Maison et Domotique](https://www.maison-et-domotique.com/).
 
-**Marques :** RafflePress est une marque de son propriétaire. MD Concours est un projet indépendant, ni affilié à RafflePress, ni approuvé ou parrainé par lui. Le nom n'est cité que pour décrire la compatibilité avec les anciens codes courts et blocs RafflePress. Les autres noms de produits (Brevo, Mailchimp, Facebook, Instagram, X, YouTube, TikTok, Pinterest, LinkedIn, Trustpilot, WhatsApp, Cloudflare) appartiennent à leurs propriétaires respectifs.
+**Marques :** RafflePress est une marque de son propriétaire. Concourio est un projet indépendant, ni affilié à RafflePress, ni approuvé ou parrainé par lui. Le nom n'est cité que pour décrire la compatibilité avec les anciens codes courts et blocs RafflePress. Les autres noms de produits (Brevo, Mailchimp, Facebook, Instagram, X, YouTube, TikTok, Pinterest, LinkedIn, Trustpilot, WhatsApp, Cloudflare) appartiennent à leurs propriétaires respectifs.

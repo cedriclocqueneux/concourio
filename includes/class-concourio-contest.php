@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  *               avec son lot, le participant ouvre la case du jour pour participer au tirage
  *               de ce jour (manche « AAAA-MM-JJ »).
  */
-class MD_Concours_Contest {
+class Concourio_Contest {
 
 	public static function defaults() {
 		return array(
@@ -26,7 +26,7 @@ class MD_Concours_Contest {
 			'rules_text'      => '',
 			'rules_pdf'       => 0,
 			'rules_url'       => '',
-			'consent_label'   => __( 'I accept the giveaway rules.', 'md-concours' ),
+			'consent_label'   => __( 'I accept the giveaway rules.', 'concourio' ),
 			'prize_value'     => '',
 			'day_prizes'      => '',
 			'show_count'      => 1,
@@ -41,7 +41,7 @@ class MD_Concours_Contest {
 	}
 
 	public static function settings( $id ) {
-		$s = get_post_meta( $id, '_mdc_settings', true );
+		$s = get_post_meta( $id, '_concourio_settings', true );
 		return wp_parse_args( is_array( $s ) ? $s : array(), self::defaults() );
 	}
 
@@ -50,7 +50,7 @@ class MD_Concours_Contest {
 	}
 
 	public static function actions( $id ) {
-		$a = get_post_meta( $id, '_mdc_actions', true );
+		$a = get_post_meta( $id, '_concourio_actions', true );
 		return is_array( $a ) ? $a : array();
 	}
 
@@ -65,7 +65,7 @@ class MD_Concours_Contest {
 
 	public static function refer_action( $id ) {
 		foreach ( self::actions( $id ) as $a ) {
-			if ( 'refer' === MD_Concours_Actions::kind( $a['type'] ) ) {
+			if ( 'refer' === Concourio_Actions::kind( $a['type'] ) ) {
 				return $a;
 			}
 		}
@@ -84,12 +84,20 @@ class MD_Concours_Contest {
 
 	public static function exists( $id ) {
 		$post = get_post( $id );
-		return $post && MD_CONCOURS_CPT === $post->post_type;
+		return $post && CONCOURIO_CPT === $post->post_type;
+	}
+
+	/** Published giveaway, or one the current user can edit (preview). */
+	public static function is_public( $id ) {
+		if ( ! self::exists( $id ) ) {
+			return false;
+		}
+		return 'publish' === get_post_status( $id ) || current_user_can( 'edit_post', $id );
 	}
 
 	public static function status( $id ) {
 		$post = get_post( $id );
-		if ( ! $post || MD_CONCOURS_CPT !== $post->post_type ) {
+		if ( ! $post || CONCOURIO_CPT !== $post->post_type ) {
 			return 'missing';
 		}
 		if ( 'publish' !== $post->post_status ) {
@@ -152,12 +160,12 @@ class MD_Concours_Contest {
 	/** Manches de tirage : « main » ou une par jour du calendrier. */
 	public static function rounds( $id ) {
 		if ( ! self::is_calendar( $id ) ) {
-			return array( 'main' => __( 'Prize draw', 'md-concours' ) );
+			return array( 'main' => __( 'Prize draw', 'concourio' ) );
 		}
 		$out = array();
 		foreach ( self::calendar_days( $id ) as $d ) {
 			/* translators: 1: day number, 2: date. */
-			$label             = sprintf( __( 'Day %1$d – %2$s', 'md-concours' ), $d['n'], wp_date( _x( 'F j', 'calendar day format', 'md-concours' ), strtotime( $d['date'] . ' 12:00:00' ) ) );
+			$label             = sprintf( __( 'Day %1$d – %2$s', 'concourio' ), $d['n'], wp_date( _x( 'F j', 'calendar day format', 'concourio' ), strtotime( $d['date'] . ' 12:00:00' ) ) );
 			$out[ $d['date'] ] = $d['prize'] ? $label . ' : ' . $d['prize'] : $label;
 		}
 		return $out;
@@ -169,7 +177,7 @@ class MD_Concours_Contest {
 	 * @return array[] [ 'pid' => int, 'round' => string, 'at' => int, 'status' => 'pending'|'accepted', 'manual' => 0|1 ]
 	 */
 	public static function winners( $id ) {
-		$w   = get_post_meta( $id, '_mdc_winners', true );
+		$w   = get_post_meta( $id, '_concourio_winners', true );
 		$out = array();
 		foreach ( is_array( $w ) ? $w : array() as $row ) {
 			$row['round']  = isset( $row['round'] ) ? $row['round'] : 'main';
@@ -205,7 +213,7 @@ class MD_Concours_Contest {
 		$rounds = self::rounds( $id );
 		$out    = array();
 		foreach ( self::accepted_winners( $id ) as $w ) {
-			$p = MD_Concours_Participants::get( $w['pid'] );
+			$p = Concourio_Participants::get( $w['pid'] );
 			if ( ! $p ) {
 				continue;
 			}

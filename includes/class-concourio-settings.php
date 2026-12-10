@@ -2,14 +2,14 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Réglages généraux de l'extension (option unique « mdc_settings »).
+ * Réglages généraux de l'extension (option unique « concourio_settings »).
  * Les clés API peuvent aussi être définies dans wp-config.php :
- *   define( 'MD_CONCOURS_BREVO_API_KEY', '...' );
- *   define( 'MD_CONCOURS_MAILCHIMP_API_KEY', '...' );
+ *   define( 'CONCOURIO_BREVO_API_KEY', '...' );
+ *   define( 'CONCOURIO_MAILCHIMP_API_KEY', '...' );
  */
-class MD_Concours_Settings {
+class Concourio_Settings {
 
-	const OPTION = 'mdc_settings';
+	const OPTION = 'concourio_settings';
 
 	public static function defaults() {
 		return array(
@@ -82,8 +82,8 @@ class MD_Concours_Settings {
 				$out[ $k ] = $old[ $k ];
 			}
 		}
-		delete_transient( 'mdc_lists_brevo' );
-		delete_transient( 'mdc_lists_mailchimp' );
+		delete_transient( 'concourio_lists_brevo' );
+		delete_transient( 'concourio_lists_mailchimp' );
 		return $out;
 	}
 }

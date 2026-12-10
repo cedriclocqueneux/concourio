@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: MD Concours\n"
+"Project-Id-Version: Concourio\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -11,986 +11,1001 @@ msgstr ""
 "PO-Revision-Date: 2026-12-09T18:48:29+00:00\n"
 "Language: fr_FR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Domain: md-concours\n"
-
-#. Plugin Name of the plugin
-#: md-concours.php
-msgid "MD Concours"
-msgstr "MD Concours"
-
-#. Description of the plugin
-#: md-concours.php
-msgid "Giveaways and prize draws with bonus actions: social networks, referrals, questions, polls and newsletter sign-up (Brevo, Mailchimp), advent calendar, country restriction. Takes over the display of old RafflePress giveaways."
-msgstr "Concours et tirages au sort avec actions bonus : réseaux sociaux, parrainage, questions, sondages et inscription à la newsletter (Brevo, Mailchimp), calendrier de l’Avent, restriction par pays. Reprend l’affichage des anciens concours RafflePress."
+"X-Domain: concourio\n"
 
 #. Author of the plugin
-#: md-concours.php
+#: concourio.php
 msgid "Maison et Domotique"
 msgstr "Maison et Domotique"
 
-#: includes/class-mdc-actions.php:26
+#: includes/class-concourio-actions.php:26
 msgid "Visit a Facebook page"
 msgstr "Visiter une page Facebook"
 
-#: includes/class-mdc-actions.php:26
+#: includes/class-concourio-actions.php:26
 msgid "Visit the page"
 msgstr "Visiter la page"
 
-#: includes/class-mdc-actions.php:26
+#: includes/class-concourio-actions.php:26
 msgid "Visit our Facebook page"
 msgstr "Visitez notre page Facebook"
 
-#: includes/class-mdc-actions.php:27
+#: includes/class-concourio-actions.php:27
 msgid "Like a Facebook page"
 msgstr "Liker une page Facebook"
 
-#: includes/class-mdc-actions.php:27 includes/class-mdc-actions.php:42
+#: includes/class-concourio-actions.php:27
+#: includes/class-concourio-actions.php:42
 msgid "Open the page"
 msgstr "Ouvrir la page"
 
-#: includes/class-mdc-actions.php:27
+#: includes/class-concourio-actions.php:27
 msgid "Like our Facebook page"
 msgstr "Likez notre page Facebook"
 
-#: includes/class-mdc-actions.php:28
+#: includes/class-concourio-actions.php:28
 msgid "View a Facebook post"
 msgstr "Voir un post Facebook"
 
-#: includes/class-mdc-actions.php:28 includes/class-mdc-actions.php:33
+#: includes/class-concourio-actions.php:28
+#: includes/class-concourio-actions.php:33
 msgid "View the post"
 msgstr "Voir la publication"
 
-#: includes/class-mdc-actions.php:28
+#: includes/class-concourio-actions.php:28
 msgid "Check out our Facebook post"
 msgstr "Découvrez notre publication Facebook"
 
-#: includes/class-mdc-actions.php:29
+#: includes/class-concourio-actions.php:29
 msgid "Share on Facebook"
 msgstr "Partager sur Facebook"
 
-#: includes/class-mdc-actions.php:29
+#: includes/class-concourio-actions.php:29
 msgid "Share the giveaway on Facebook"
 msgstr "Partagez le concours sur Facebook"
 
-#: includes/class-mdc-actions.php:30
+#: includes/class-concourio-actions.php:30
 msgid "Follow us on X"
 msgstr "Suivez-nous sur X"
 
-#: includes/class-mdc-actions.php:30
+#: includes/class-concourio-actions.php:30
 msgid "Open our X account"
 msgstr "Ouvrir notre compte X"
 
-#: includes/class-mdc-actions.php:31
+#: includes/class-concourio-actions.php:31
 msgid "Post a message on X"
 msgstr "Publier un message sur X"
 
-#: includes/class-mdc-actions.php:31
+#: includes/class-concourio-actions.php:31
 msgid "Post on X"
 msgstr "Publier sur X"
 
-#: includes/class-mdc-actions.php:31
+#: includes/class-concourio-actions.php:31
 msgid "Tell your followers about the giveaway on X"
 msgstr "Parlez du concours sur X"
 
-#: includes/class-mdc-actions.php:32
+#: includes/class-concourio-actions.php:32
 msgid "Visit our Instagram page"
 msgstr "Visiter notre page Instagram"
 
-#: includes/class-mdc-actions.php:32
+#: includes/class-concourio-actions.php:32
 msgid "Open Instagram"
 msgstr "Ouvrir Instagram"
 
-#: includes/class-mdc-actions.php:32
+#: includes/class-concourio-actions.php:32
 msgid "Visit our Instagram account"
 msgstr "Visitez notre compte Instagram"
 
-#: includes/class-mdc-actions.php:33
+#: includes/class-concourio-actions.php:33
 msgid "View an Instagram post"
 msgstr "Voir un post Instagram"
 
-#: includes/class-mdc-actions.php:33
+#: includes/class-concourio-actions.php:33
 msgid "Check out our Instagram post"
 msgstr "Découvrez notre publication Instagram"
 
-#: includes/class-mdc-actions.php:34
+#: includes/class-concourio-actions.php:34
 msgid "Visit our YouTube channel"
 msgstr "Visitez notre chaîne YouTube"
 
-#: includes/class-mdc-actions.php:34
+#: includes/class-concourio-actions.php:34
 msgid "Open the channel"
 msgstr "Ouvrir la chaîne"
 
-#: includes/class-mdc-actions.php:35
+#: includes/class-concourio-actions.php:35
 msgid "Watch a YouTube video"
 msgstr "Regarder une vidéo YouTube"
 
-#: includes/class-mdc-actions.php:35
+#: includes/class-concourio-actions.php:35
 msgid "Play the video"
 msgstr "Lancer la vidéo"
 
-#: includes/class-mdc-actions.php:35
+#: includes/class-concourio-actions.php:35
 msgid "Watch our video"
 msgstr "Regardez notre vidéo"
 
-#: includes/class-mdc-actions.php:36
+#: includes/class-concourio-actions.php:36
 msgid "Follow us on TikTok"
 msgstr "Suivez-nous sur TikTok"
 
-#: includes/class-mdc-actions.php:36
+#: includes/class-concourio-actions.php:36
 msgid "Open TikTok"
 msgstr "Ouvrir TikTok"
 
-#: includes/class-mdc-actions.php:37
+#: includes/class-concourio-actions.php:37
 msgid "Watch a TikTok video"
 msgstr "Regarder une vidéo TikTok"
 
-#: includes/class-mdc-actions.php:37
+#: includes/class-concourio-actions.php:37
 msgid "Watch the video"
 msgstr "Voir la vidéo"
 
-#: includes/class-mdc-actions.php:37
+#: includes/class-concourio-actions.php:37
 msgid "Watch our TikTok video"
 msgstr "Regardez notre vidéo TikTok"
 
-#: includes/class-mdc-actions.php:38
+#: includes/class-concourio-actions.php:38
 msgid "Follow us on Pinterest"
 msgstr "Suivez-nous sur Pinterest"
 
-#: includes/class-mdc-actions.php:38
+#: includes/class-concourio-actions.php:38
 msgid "Open Pinterest"
 msgstr "Ouvrir Pinterest"
 
-#: includes/class-mdc-actions.php:39
+#: includes/class-concourio-actions.php:39
 msgid "Follow us on LinkedIn"
 msgstr "Suivez-nous sur LinkedIn"
 
-#: includes/class-mdc-actions.php:39
+#: includes/class-concourio-actions.php:39
 msgid "Open LinkedIn"
 msgstr "Ouvrir LinkedIn"
 
-#: includes/class-mdc-actions.php:40
+#: includes/class-concourio-actions.php:40
 msgid "Share on LinkedIn"
 msgstr "Partager sur LinkedIn"
 
-#: includes/class-mdc-actions.php:40
+#: includes/class-concourio-actions.php:40
 msgid "Share the giveaway on LinkedIn"
 msgstr "Partagez le concours sur LinkedIn"
 
-#: includes/class-mdc-actions.php:41
+#: includes/class-concourio-actions.php:41
 msgid "Leave a review on Trustpilot"
 msgstr "Laisser un avis sur Trustpilot"
 
-#: includes/class-mdc-actions.php:41
+#: includes/class-concourio-actions.php:41
 msgid "Open Trustpilot"
 msgstr "Ouvrir Trustpilot"
 
-#: includes/class-mdc-actions.php:41
+#: includes/class-concourio-actions.php:41
 msgid "Review us on Trustpilot"
 msgstr "Donnez votre avis sur Trustpilot"
 
-#: includes/class-mdc-actions.php:42
+#: includes/class-concourio-actions.php:42
 msgid "Visit a page"
 msgstr "Visiter une page"
 
-#: includes/class-mdc-actions.php:42
+#: includes/class-concourio-actions.php:42
 msgid "Visit this page"
 msgstr "Visitez cette page"
 
-#: includes/class-mdc-actions.php:43
+#: includes/class-concourio-actions.php:43
 msgid "Invite a friend (referral)"
 msgstr "Envoyer à un ami (parrainage)"
 
-#: includes/class-mdc-actions.php:43
+#: includes/class-concourio-actions.php:43
 msgid "Invite your friends"
 msgstr "Invitez vos amis"
 
-#: includes/class-mdc-actions.php:44
+#: includes/class-concourio-actions.php:44
 msgid "Answer a question"
 msgstr "Répondre à une question"
 
-#: includes/class-mdc-actions.php:44
+#: includes/class-concourio-actions.php:44
 msgid "Submit my answer"
 msgstr "Valider ma réponse"
 
-#: includes/class-mdc-actions.php:44
+#: includes/class-concourio-actions.php:44
 msgid "Answer the question"
 msgstr "Répondez à la question"
 
-#: includes/class-mdc-actions.php:45
+#: includes/class-concourio-actions.php:45
 msgid "Poll"
 msgstr "Sondage"
 
-#: includes/class-mdc-actions.php:45
+#: includes/class-concourio-actions.php:45
 msgid "Submit"
 msgstr "Valider"
 
-#: includes/class-mdc-actions.php:45
+#: includes/class-concourio-actions.php:45
 msgid "Give us your opinion"
 msgstr "Donnez votre avis"
 
-#: includes/class-mdc-actions.php:46
+#: includes/class-concourio-actions.php:46
 msgid "Newsletter sign-up (Brevo or Mailchimp)"
 msgstr "Inscription à la newsletter (Brevo ou Mailchimp)"
 
-#: includes/class-mdc-actions.php:46
+#: includes/class-concourio-actions.php:46
 msgid "Sign me up"
 msgstr "Je m’inscris"
 
-#: includes/class-mdc-actions.php:46
+#: includes/class-concourio-actions.php:46
 msgid "Subscribe to our newsletter"
 msgstr "Inscrivez-vous à notre newsletter"
 
 #. translators: %s: site name.
-#: includes/class-mdc-actions.php:81
+#: includes/class-concourio-actions.php:81
 #, php-format
 msgid "I agree to receive the %s newsletter. I can unsubscribe at any time."
 msgstr "J’accepte de recevoir la newsletter de %s. Je peux me désinscrire à tout moment."
 
-#: includes/class-mdc-admin.php:31
+#: includes/class-concourio-admin.php:31
 msgctxt "post type general name"
 msgid "Giveaways"
 msgstr "Concours"
 
-#: includes/class-mdc-admin.php:32
+#: includes/class-concourio-admin.php:32
 msgctxt "post type singular name"
 msgid "Giveaway"
 msgstr "Concours"
 
-#: includes/class-mdc-admin.php:33
+#: includes/class-concourio-admin.php:33
 msgctxt "admin menu"
 msgid "Giveaways"
 msgstr "Concours"
 
-#: includes/class-mdc-admin.php:34 includes/class-mdc-admin.php:35
-#: includes/class-mdc-admin.php:37
+#: includes/class-concourio-admin.php:34
+#: includes/class-concourio-admin.php:35
+#: includes/class-concourio-admin.php:37
 msgid "New giveaway"
 msgstr "Nouveau concours"
 
-#: includes/class-mdc-admin.php:36
+#: includes/class-concourio-admin.php:36
 msgid "Edit giveaway"
 msgstr "Modifier le concours"
 
-#: includes/class-mdc-admin.php:38
+#: includes/class-concourio-admin.php:38
 msgid "View giveaway"
 msgstr "Voir le concours"
 
-#: includes/class-mdc-admin.php:39
+#: includes/class-concourio-admin.php:39
 msgid "Search giveaways"
 msgstr "Rechercher un concours"
 
-#: includes/class-mdc-admin.php:40
+#: includes/class-concourio-admin.php:40
 msgid "No giveaways"
 msgstr "Aucun concours"
 
-#: includes/class-mdc-admin.php:41
+#: includes/class-concourio-admin.php:41
 msgid "No giveaways in the trash"
 msgstr "Aucun concours dans la corbeille"
 
-#: includes/class-mdc-admin.php:42
+#: includes/class-concourio-admin.php:42
 msgid "All giveaways"
 msgstr "Tous les concours"
 
-#: includes/class-mdc-admin.php:64 includes/class-mdc-admin.php:469
-#: includes/class-mdc-admin.php:514 includes/class-mdc-admin.php:544
-#: includes/class-mdc-admin.php:566 includes/class-mdc-admin.php:1041
+#: includes/class-concourio-admin.php:64
+#: includes/class-concourio-admin.php:469
+#: includes/class-concourio-admin.php:514
+#: includes/class-concourio-admin.php:544
+#: includes/class-concourio-admin.php:566
+#: includes/class-concourio-admin.php:1041
 msgid "Participants"
 msgstr "Participants"
 
-#: includes/class-mdc-admin.php:65 includes/class-mdc-admin.php:1597
+#: includes/class-concourio-admin.php:65
+#: includes/class-concourio-admin.php:1597
 msgid "General giveaway settings"
 msgstr "Réglages des concours"
 
-#: includes/class-mdc-admin.php:65
+#: includes/class-concourio-admin.php:65
 msgid "Settings"
 msgstr "Réglages"
 
-#: includes/class-mdc-admin.php:119
+#: includes/class-concourio-admin.php:119
 msgid "Link address"
 msgstr "Adresse du lien"
 
-#: includes/class-mdc-admin.php:120
+#: includes/class-concourio-admin.php:120
 msgid "Delay before it can be confirmed (seconds)"
 msgstr "Délai avant de pouvoir valider (secondes)"
 
-#: includes/class-mdc-admin.php:121
+#: includes/class-concourio-admin.php:121
 msgid "YouTube video address"
 msgstr "Adresse de la vidéo YouTube"
 
-#: includes/class-mdc-admin.php:122
+#: includes/class-concourio-admin.php:122
 msgid "Minimum viewing time (seconds)"
 msgstr "Durée minimale de visionnage (secondes)"
 
-#: includes/class-mdc-admin.php:123
+#: includes/class-concourio-admin.php:123
 msgid "Address to share"
 msgstr "Adresse à partager"
 
-#: includes/class-mdc-admin.php:124
+#: includes/class-concourio-admin.php:124
 msgid "Empty = giveaway page, with the participant’s referral link."
 msgstr "Vide = page du concours, avec le lien de parrainage du participant."
 
-#: includes/class-mdc-admin.php:125
+#: includes/class-concourio-admin.php:125
 msgid "Suggested text"
 msgstr "Texte proposé"
 
-#: includes/class-mdc-admin.php:126
+#: includes/class-concourio-admin.php:126
 msgid "Maximum number of friends counted"
 msgstr "Nombre maximum d’amis comptabilisés"
 
-#: includes/class-mdc-admin.php:127
+#: includes/class-concourio-admin.php:127
 msgid "Question"
 msgstr "Question"
 
-#: includes/class-mdc-admin.php:128
+#: includes/class-concourio-admin.php:128
 msgid "Minimum answer length (characters)"
 msgstr "Longueur minimale de la réponse (caractères)"
 
-#: includes/class-mdc-admin.php:129
+#: includes/class-concourio-admin.php:129
 msgid "Possible answers (one per line)"
 msgstr "Réponses possibles (une par ligne)"
 
-#: includes/class-mdc-admin.php:130
+#: includes/class-concourio-admin.php:130
 msgid "Several answers allowed"
 msgstr "Plusieurs réponses possibles"
 
-#: includes/class-mdc-admin.php:131
+#: includes/class-concourio-admin.php:131
 msgid "Service"
 msgstr "Service"
 
-#: includes/class-mdc-admin.php:132
+#: includes/class-concourio-admin.php:132
 msgid "List / audience"
 msgstr "Liste / audience"
 
-#: includes/class-mdc-admin.php:133
+#: includes/class-concourio-admin.php:133
 msgid "Consent text (box unchecked by default)"
 msgstr "Texte de consentement (case non cochée par défaut)"
 
-#: includes/class-mdc-admin.php:134
+#: includes/class-concourio-admin.php:134
 msgid "Double opt-in: the service sends a confirmation e-mail"
 msgstr "Double opt-in : le service envoie un e-mail de confirmation"
 
-#: includes/class-mdc-admin.php:135
+#: includes/class-concourio-admin.php:135
 msgid "Brevo double opt-in template ID"
 msgstr "ID du modèle Brevo de double opt-in"
 
-#: includes/class-mdc-admin.php:136
+#: includes/class-concourio-admin.php:136
 msgid "Empty = template set in the settings."
 msgstr "Vide = modèle défini dans les réglages."
 
-#: includes/class-mdc-admin.php:137
+#: includes/class-concourio-admin.php:137
 msgid "Page shown after confirmation"
 msgstr "Page affichée après confirmation"
 
-#: includes/class-mdc-admin.php:138
+#: includes/class-concourio-admin.php:138
 msgid "Empty = giveaway page."
 msgstr "Vide = page du concours."
 
-#: includes/class-mdc-admin.php:139
+#: includes/class-concourio-admin.php:139
 msgid "The giveaway already has a referral action."
 msgstr "Le concours a déjà une action de parrainage."
 
-#: includes/class-mdc-admin.php:140
+#: includes/class-concourio-admin.php:140
 msgid "(API key missing)"
 msgstr "(clé API manquante)"
 
-#: includes/class-mdc-admin.php:141
+#: includes/class-concourio-admin.php:141
 msgid "Choose a list…"
 msgstr "Choisir une liste…"
 
-#: includes/class-mdc-admin.php:142
+#: includes/class-concourio-admin.php:142
 msgid "Audience ID (e.g. a1b2c3d4e5)"
 msgstr "ID de l’audience (ex. a1b2c3d4e5)"
 
-#: includes/class-mdc-admin.php:143
+#: includes/class-concourio-admin.php:143
 msgid "List ID (e.g. 12)"
 msgstr "ID de la liste (ex. 12)"
 
-#: includes/class-mdc-admin.php:144
+#: includes/class-concourio-admin.php:144
 msgid "per friend"
 msgstr "par ami"
 
-#: includes/class-mdc-admin.php:145 includes/class-mdc-admin.php:1017
-#: includes/class-mdc-admin.php:1121
+#: includes/class-concourio-admin.php:145
+#: includes/class-concourio-admin.php:1017
+#: includes/class-concourio-admin.php:1121
 msgid "required"
 msgstr "obligatoire"
 
-#: includes/class-mdc-admin.php:146
+#: includes/class-concourio-admin.php:146
 msgid "Move up"
 msgstr "Monter"
 
-#: includes/class-mdc-admin.php:147
+#: includes/class-concourio-admin.php:147
 msgid "Move down"
 msgstr "Descendre"
 
-#: includes/class-mdc-admin.php:148 includes/class-mdc-admin.php:630
+#: includes/class-concourio-admin.php:148
+#: includes/class-concourio-admin.php:630
 msgid "Delete"
 msgstr "Supprimer"
 
-#: includes/class-mdc-admin.php:149
+#: includes/class-concourio-admin.php:149
 msgid "Delete this action? Entries already earned with it still count."
 msgstr "Supprimer cette action ? Les participations déjà gagnées avec elle restent comptées."
 
-#: includes/class-mdc-admin.php:150
+#: includes/class-concourio-admin.php:150
 msgid "Displayed title"
 msgstr "Titre affiché"
 
-#: includes/class-mdc-admin.php:151
+#: includes/class-concourio-admin.php:151
 msgid "Explanation text (optional)"
 msgstr "Texte d’explication (facultatif)"
 
-#: includes/class-mdc-admin.php:152
+#: includes/class-concourio-admin.php:152
 msgid "Entries earned per friend who signs up"
 msgstr "Participations gagnées par ami inscrit"
 
-#: includes/class-mdc-admin.php:153 includes/class-mdc-admin.php:994
+#: includes/class-concourio-admin.php:153
+#: includes/class-concourio-admin.php:994
 msgid "Entries earned"
 msgstr "Participations gagnées"
 
-#: includes/class-mdc-admin.php:154
+#: includes/class-concourio-admin.php:154
 msgid "Action required to be drawn"
 msgstr "Action obligatoire pour être tiré au sort"
 
-#: includes/class-mdc-admin.php:155
+#: includes/class-concourio-admin.php:155
 msgid "GDPR: newsletter sign-up remains a bonus, it cannot be required."
 msgstr "RGPD : l’inscription à la newsletter reste un bonus, elle ne peut pas être obligatoire."
 
-#: includes/class-mdc-admin.php:156
+#: includes/class-concourio-admin.php:156
 msgid "No actions yet. Participants will only be able to sign up."
 msgstr "Aucune action pour l’instant. Les participants pourront seulement s’inscrire."
 
-#: includes/class-mdc-admin.php:157
+#: includes/class-concourio-admin.php:157
 msgid "Replace the current rules text with the template?"
 msgstr "Remplacer le texte actuel du règlement par le modèle ?"
 
-#: includes/class-mdc-admin.php:158
+#: includes/class-concourio-admin.php:158
 msgid "Giveaway rules (PDF)"
 msgstr "Règlement du concours (PDF)"
 
-#: includes/class-mdc-admin.php:159
+#: includes/class-concourio-admin.php:159
 msgid "Use this file"
 msgstr "Utiliser ce fichier"
 
 #. translators: %s: country.
-#: includes/class-mdc-admin.php:161 includes/class-mdc-admin.php:281
+#: includes/class-concourio-admin.php:161
+#: includes/class-concourio-admin.php:281
 #, php-format
 msgid "Remove %s"
 msgstr "Retirer %s"
 
-#: includes/class-mdc-admin.php:168
+#: includes/class-concourio-admin.php:168
 msgid "Giveaway settings"
 msgstr "Paramètres du concours"
 
-#: includes/class-mdc-admin.php:169
+#: includes/class-concourio-admin.php:169
 msgid "Giveaway rules"
 msgstr "Règlement du concours"
 
-#: includes/class-mdc-admin.php:170
+#: includes/class-concourio-admin.php:170
 msgid "Actions to earn extra chances"
 msgstr "Actions pour gagner des chances supplémentaires"
 
-#: includes/class-mdc-admin.php:171
+#: includes/class-concourio-admin.php:171
 msgid "Embedding"
 msgstr "Intégration"
 
-#: includes/class-mdc-admin.php:191
+#: includes/class-concourio-admin.php:191
 msgid "The title is the prize name and the main text its description. The featured image (right-hand column) is shown under the title of the giveaway."
 msgstr "Le titre est le nom du lot et le texte principal sa description. L’image mise en avant (colonne de droite) s’affiche sous le titre du concours."
 
-#: includes/class-mdc-admin.php:194
+#: includes/class-concourio-admin.php:194
 msgid "Giveaway type"
 msgstr "Type de concours"
 
-#: includes/class-mdc-admin.php:197
+#: includes/class-concourio-admin.php:197
 msgid "Classic: one prize draw at the end"
 msgstr "Classique : un tirage au sort à la fin"
 
-#: includes/class-mdc-admin.php:198
+#: includes/class-concourio-admin.php:198
 msgid "Calendar: a prize to win every day"
 msgstr "Calendrier : un lot à gagner chaque jour"
 
-#: includes/class-mdc-admin.php:200
+#: includes/class-concourio-admin.php:200
 msgid "Each day between the start and the end becomes a box. Participants open the box of the day to take part in that day’s draw. Bonus actions count for every day on which they opened a box."
 msgstr "Chaque jour entre le début et la fin devient une case. Les participants ouvrent la case du jour pour participer au tirage de ce jour. Les actions bonus comptent pour tous les jours où ils ont ouvert une case."
 
-#: includes/class-mdc-admin.php:204
+#: includes/class-concourio-admin.php:204
 msgid "Start"
 msgstr "Début"
 
-#: includes/class-mdc-admin.php:208
+#: includes/class-concourio-admin.php:208
 msgid "End"
 msgstr "Fin"
 
 #. translators: %s: site time zone.
-#: includes/class-mdc-admin.php:210
+#: includes/class-concourio-admin.php:210
 #, php-format
 msgid "Site time zone: %s. In calendar mode, set for example December 1 at 00:00 and December 25 at 00:00 for 24 boxes."
 msgstr "Fuseau horaire du site : %s. En mode calendrier, mettez par exemple le 1er décembre à 00:00 et le 25 décembre à 00:00 pour 24 cases."
 
-#: includes/class-mdc-admin.php:213
+#: includes/class-concourio-admin.php:213
 msgid "Calendar prizes"
 msgstr "Lots du calendrier"
 
-#: includes/class-mdc-admin.php:214
+#: includes/class-concourio-admin.php:214
 msgid "Day 1: …"
 msgstr "Jour 1 : …"
 
-#: includes/class-mdc-admin.php:214
+#: includes/class-concourio-admin.php:214
 msgid "Day 2: …"
 msgstr "Jour 2 : …"
 
-#: includes/class-mdc-admin.php:215
+#: includes/class-concourio-admin.php:215
 msgid "One prize per line, in the order of the days. Line 1 is the first day."
 msgstr "Un lot par ligne, dans l’ordre des jours. La ligne 1 correspond au premier jour."
 
-#: includes/class-mdc-admin.php:218 includes/class-mdc-rules.php:52
+#: includes/class-concourio-admin.php:218
+#: includes/class-concourio-rules.php:52
 msgid "Prize value"
 msgstr "Valeur du lot"
 
-#: includes/class-mdc-admin.php:219
+#: includes/class-concourio-admin.php:219
 msgid "Value: $199"
 msgstr "Valeur : 199 €"
 
-#: includes/class-mdc-admin.php:220
+#: includes/class-concourio-admin.php:220
 msgid "Shown under the title, next to the dates (🎁). In calendar mode, empty = “8 prizes to win, one per day”."
 msgstr "Affichée sous le titre, à côté des dates (🎁). En mode calendrier, vide = « 8 cadeaux à gagner, un par jour »."
 
-#: includes/class-mdc-admin.php:223
+#: includes/class-concourio-admin.php:223
 msgid "Winners per draw"
 msgstr "Gagnants par tirage"
 
-#: includes/class-mdc-admin.php:225
+#: includes/class-concourio-admin.php:225
 msgid "A person can only win once"
 msgstr "Une personne ne peut gagner qu’une fois"
 
-#: includes/class-mdc-admin.php:228
+#: includes/class-concourio-admin.php:228
 msgid "Entries on sign-up"
 msgstr "Participations à l’inscription"
 
-#: includes/class-mdc-admin.php:230
+#: includes/class-concourio-admin.php:230
 msgid "In calendar mode: entries earned for each box opened."
 msgstr "En mode calendrier : participations obtenues pour chaque case ouverte."
 
-#: includes/class-mdc-admin.php:233
+#: includes/class-concourio-admin.php:233
 msgid "Form"
 msgstr "Formulaire"
 
-#: includes/class-mdc-admin.php:235
+#: includes/class-concourio-admin.php:235
 msgid "Ask for the last name"
 msgstr "Demander le nom de famille"
 
-#: includes/class-mdc-admin.php:236
+#: includes/class-concourio-admin.php:236
 msgid "Require e-mail address confirmation (recommended against cheating)"
 msgstr "Exiger la confirmation de l’adresse e-mail (recommandé contre la triche)"
 
-#: includes/class-mdc-admin.php:240
+#: includes/class-concourio-admin.php:240
 msgid "Countries"
 msgstr "Pays"
 
-#: includes/class-mdc-admin.php:253
+#: includes/class-concourio-admin.php:253
 msgid "Checkbox"
 msgstr "Case à cocher"
 
-#: includes/class-mdc-admin.php:257
+#: includes/class-concourio-admin.php:257
 msgid "Display"
 msgstr "Affichage"
 
-#: includes/class-mdc-admin.php:259
+#: includes/class-concourio-admin.php:259
 msgid "Show the total number of entries"
 msgstr "Afficher le nombre total de participations"
 
-#: includes/class-mdc-admin.php:260
+#: includes/class-concourio-admin.php:260
 msgid "Show the winners (first name and last name initial)"
 msgstr "Afficher les gagnants (prénom et initiale du nom)"
 
-#: includes/class-mdc-admin.php:264 includes/class-mdc-rules.php:50
+#: includes/class-concourio-admin.php:264
+#: includes/class-concourio-rules.php:50
 msgid "Giveaway page"
 msgstr "Page du concours"
 
-#: includes/class-mdc-admin.php:266
+#: includes/class-concourio-admin.php:266
 msgid "Address used for shares, referrals and links sent by e-mail. Empty: the page where the giveaway is displayed."
 msgstr "Adresse utilisée pour les partages, le parrainage et les liens envoyés par e-mail. Vide : la page où le concours est affiché."
 
-#: includes/class-mdc-admin.php:276
+#: includes/class-concourio-admin.php:276
 msgid "Restrict the giveaway to certain countries"
 msgstr "Réserver le concours à certains pays"
 
-#: includes/class-mdc-admin.php:284
+#: includes/class-concourio-admin.php:284
 msgid "Add a country…"
 msgstr "Ajouter un pays…"
 
-#: includes/class-mdc-admin.php:288
+#: includes/class-concourio-admin.php:288
 msgid "+ French overseas departments and territories"
 msgstr "+ départements et collectivités d’outre-mer"
 
-#: includes/class-mdc-admin.php:289
+#: includes/class-concourio-admin.php:289
 msgid "Message to visitors located elsewhere (optional):"
 msgstr "Message aux visiteurs situés ailleurs (facultatif) :"
 
-#: includes/class-mdc-admin.php:291
+#: includes/class-concourio-admin.php:291
 msgid "The country is guessed from the IP address. A visitor who seems to connect from another country sees a clearly visible warning, but can still enter (VPN, travelling…). The guessed country of each participant is shown in the list of participants."
 msgstr "Le pays est deviné à partir de l’adresse IP. Un visiteur qui semble se connecter depuis un autre pays voit un avertissement bien visible, mais peut quand même participer (VPN, déplacement…). Le pays supposé de chaque participant s’affiche dans la liste des participants."
 
-#: includes/class-mdc-admin.php:291
+#: includes/class-concourio-admin.php:291
 msgid "Tag:"
 msgstr "Balise :"
 
 #. translators: %s: link to the settings.
-#: includes/class-mdc-admin.php:296
+#: includes/class-concourio-admin.php:296
 #, php-format
 msgid "No geolocation source is available yet: %s in the settings."
 msgstr "Aucune source de géolocalisation n’est disponible pour l’instant : %s dans les réglages."
 
 #. translators: %s: link to the settings.
-#: includes/class-mdc-admin.php:296
+#: includes/class-concourio-admin.php:296
 msgid "download the country database"
 msgstr "téléchargez la base des pays"
 
-#: includes/class-mdc-admin.php:309
+#: includes/class-concourio-admin.php:309
 msgid "None"
 msgstr "Aucun"
 
-#: includes/class-mdc-admin.php:310
+#: includes/class-concourio-admin.php:310
 msgid "Text (shown in a dialog)"
 msgstr "Texte (affiché dans une fenêtre)"
 
-#: includes/class-mdc-admin.php:311
+#: includes/class-concourio-admin.php:311
 msgid "PDF file"
 msgstr "Fichier PDF"
 
-#: includes/class-mdc-admin.php:312
+#: includes/class-concourio-admin.php:312
 msgid "Link to a page"
 msgstr "Lien vers une page"
 
-#: includes/class-mdc-admin.php:321
+#: includes/class-concourio-admin.php:321
 msgid "Insert the rules template"
 msgstr "Insérer le modèle de règlement"
 
-#: includes/class-mdc-admin.php:322
+#: includes/class-concourio-admin.php:322
 msgid "Replaces the current text with a template to review and adapt (age, area, deadlines…). This template does not replace legal advice."
 msgstr "Remplace le texte actuel par un modèle à relire et adapter (âge, zone géographique, délais…). Ce modèle ne remplace pas l’avis d’un juriste."
 
-#: includes/class-mdc-admin.php:337
+#: includes/class-concourio-admin.php:337
 msgid "Tags replaced on display:"
 msgstr "Balises remplacées à l’affichage :"
 
-#: includes/class-mdc-admin.php:337
+#: includes/class-concourio-admin.php:337
 msgid "Organizer, address and contact e-mail are set in Giveaways → Settings."
 msgstr "Organisateur, adresse et e-mail de contact se règlent dans Concours → Réglages."
 
-#: includes/class-mdc-admin.php:342
+#: includes/class-concourio-admin.php:342
 msgid "Choose or upload a PDF"
 msgstr "Choisir ou téléverser un PDF"
 
-#: includes/class-mdc-admin.php:344 includes/class-mdc-admin.php:762
+#: includes/class-concourio-admin.php:344
+#: includes/class-concourio-admin.php:762
 msgid "Remove"
 msgstr "Retirer"
 
-#: includes/class-mdc-admin.php:345
+#: includes/class-concourio-admin.php:345
 msgid "The PDF opens in a dialog on computers and in a new tab on mobile."
 msgstr "Le PDF s’ouvre dans une fenêtre sur ordinateur, dans un nouvel onglet sur mobile."
 
-#: includes/class-mdc-admin.php:349
+#: includes/class-concourio-admin.php:349
 msgid "https://…/giveaway-rules/"
 msgstr "https://…/reglement-concours/"
 
-#: includes/class-mdc-admin.php:355
+#: includes/class-concourio-admin.php:355
 msgid "Each action gives extra entries. Actions on social networks cannot be verified: participants confirm them themselves after opening the link."
 msgstr "Chaque action rapporte des participations en plus. Les actions sur les réseaux sociaux ne peuvent pas être vérifiées : le participant valide lui-même après avoir ouvert le lien."
 
-#: includes/class-mdc-admin.php:359
+#: includes/class-concourio-admin.php:359
 msgid "Add the action"
 msgstr "Ajouter l’action"
 
-#: includes/class-mdc-admin.php:367
+#: includes/class-concourio-admin.php:367
 msgid "Save the giveaway to get its embed code."
 msgstr "Enregistrez le concours pour obtenir son code d’intégration."
 
-#: includes/class-mdc-admin.php:371
+#: includes/class-concourio-admin.php:371
 msgid "Paste this code into a post or a page (“Shortcode” block):"
 msgstr "Collez ce code dans un article ou une page (bloc « Code court ») :"
 
 #. translators: 1: number of participants, 2: number of entries.
-#: includes/class-mdc-admin.php:376
+#: includes/class-concourio-admin.php:376
 #, php-format
 msgid "%1$s participant(s), %2$s entry(ies)"
 msgstr "%1$s participant(s), %2$s participation(s)"
 
-#: includes/class-mdc-admin.php:377
+#: includes/class-concourio-admin.php:377
 msgid "Participants and prize draw"
 msgstr "Participants et tirage au sort"
 
-#: includes/class-mdc-admin.php:382
+#: includes/class-concourio-admin.php:382
 msgid "Replace a RafflePress giveaway"
 msgstr "Remplacer un concours RafflePress"
 
-#: includes/class-mdc-admin.php:384
+#: includes/class-concourio-admin.php:384
 msgid "— None —"
 msgstr "— Aucun —"
 
 #. translators: %s: RafflePress shortcode.
-#: includes/class-mdc-admin.php:393
+#: includes/class-concourio-admin.php:393
 #, php-format
 msgid "Posts that contain this RafflePress giveaway (%s shortcode or RafflePress block) will show this giveaway instead, once it is published. No need to edit the posts."
 msgstr "Les articles qui contiennent ce concours RafflePress (code court %s ou bloc RafflePress) afficheront ce concours à la place, une fois publié. Inutile de modifier les articles."
 
-#: includes/class-mdc-admin.php:467 includes/class-mdc-admin.php:565
+#: includes/class-concourio-admin.php:467
+#: includes/class-concourio-admin.php:565
 msgid "Status"
 msgstr "Statut"
 
-#: includes/class-mdc-admin.php:468
+#: includes/class-concourio-admin.php:468
 msgid "Dates"
 msgstr "Dates"
 
-#: includes/class-mdc-admin.php:470
+#: includes/class-concourio-admin.php:470
 msgid "Code"
 msgstr "Code"
 
-#: includes/class-mdc-admin.php:479
+#: includes/class-concourio-admin.php:479
 msgid "Draft"
 msgstr "Brouillon"
 
-#: includes/class-mdc-admin.php:480
+#: includes/class-concourio-admin.php:480
 msgid "Upcoming"
 msgstr "À venir"
 
-#: includes/class-mdc-admin.php:481
+#: includes/class-concourio-admin.php:481
 msgid "Running"
 msgstr "En cours"
 
-#: includes/class-mdc-admin.php:482 includes/class-mdc-front.php:100
+#: includes/class-concourio-admin.php:482
+#: includes/class-concourio-front.php:100
 msgid "Ended"
 msgstr "Terminé"
 
-#: includes/class-mdc-admin.php:495
+#: includes/class-concourio-admin.php:495
 msgid "Calendar"
 msgstr "Calendrier"
 
-#: includes/class-mdc-admin.php:547
+#: includes/class-concourio-admin.php:547
 msgid "Choose a giveaway…"
 msgstr "Choisir un concours…"
 
-#: includes/class-mdc-admin.php:551
+#: includes/class-concourio-admin.php:551
 msgid "Show"
 msgstr "Afficher"
 
-#: includes/class-mdc-admin.php:554
+#: includes/class-concourio-admin.php:554
 msgid "Choose a giveaway from the list."
 msgstr "Choisissez un concours dans la liste."
 
-#: includes/class-mdc-admin.php:567 includes/class-mdc-admin.php:612
-#: includes/class-mdc-admin.php:1364
+#: includes/class-concourio-admin.php:567
+#: includes/class-concourio-admin.php:612
+#: includes/class-concourio-admin.php:1364
 msgid "Entries"
 msgstr "Participations"
 
-#: includes/class-mdc-admin.php:569
+#: includes/class-concourio-admin.php:569
 msgid "Eligible for the draw"
 msgstr "Éligibles au tirage"
 
-#: includes/class-mdc-admin.php:578 includes/class-mdc-contest.php:155
+#: includes/class-concourio-admin.php:578
+#: includes/class-concourio-contest.php:163
 msgid "Prize draw"
 msgstr "Tirage au sort"
 
-#: includes/class-mdc-admin.php:580
+#: includes/class-concourio-admin.php:580
 msgid "The giveaway is not over: a draw now will not take future entries into account."
 msgstr "Le concours n’est pas terminé : un tirage maintenant ne tiendra pas compte des participations à venir."
 
-#: includes/class-mdc-admin.php:582
+#: includes/class-concourio-admin.php:582
 msgid "The draw suggests a random participant: accept or refuse them. Only accepted winners appear on the giveaway."
 msgstr "Le tirage propose un participant au hasard : acceptez-le ou refusez-le. Seuls les gagnants acceptés apparaissent sur le concours."
 
-#: includes/class-mdc-admin.php:583
+#: includes/class-concourio-admin.php:583
 msgid "(Public display of winners is turned off in the giveaway settings.)"
 msgstr "(L’affichage public des gagnants est désactivé dans les paramètres du concours.)"
 
-#: includes/class-mdc-admin.php:583
+#: includes/class-concourio-admin.php:583
 msgid "You can also choose a winner yourself."
 msgstr "Vous pouvez aussi désigner vous-même un gagnant."
 
-#: includes/class-mdc-admin.php:584
+#: includes/class-concourio-admin.php:584
 msgid "Draw"
 msgstr "Tirage"
 
-#: includes/class-mdc-admin.php:584 includes/class-mdc-admin.php:1364
+#: includes/class-concourio-admin.php:584
+#: includes/class-concourio-admin.php:1364
 msgid "Eligible"
 msgstr "Éligibles"
 
-#: includes/class-mdc-admin.php:584
+#: includes/class-concourio-admin.php:584
 msgid "Winner(s)"
 msgstr "Gagnant(s)"
 
-#: includes/class-mdc-admin.php:584
+#: includes/class-concourio-admin.php:584
 msgid "Draw or choose"
 msgstr "Tirer ou choisir"
 
-#: includes/class-mdc-admin.php:592
+#: includes/class-concourio-admin.php:592
 msgid "Clear all winners of this giveaway?"
 msgstr "Effacer tous les gagnants de ce concours ?"
 
-#: includes/class-mdc-admin.php:592
+#: includes/class-concourio-admin.php:592
 msgid "Clear all winners"
 msgstr "Effacer tous les gagnants"
 
-#: includes/class-mdc-admin.php:594
+#: includes/class-concourio-admin.php:594
 msgid "Each entry counts as one ticket: the more entries a participant has, the higher their chances of being drawn. Required actions and e-mail confirmation (if required) are taken into account."
 msgstr "Chaque participation compte comme un ticket : plus un participant a de participations, plus il a de chances d’être tiré au sort. Les actions obligatoires et la confirmation d’e-mail (si elle est exigée) sont prises en compte."
 
-#: includes/class-mdc-admin.php:601
+#: includes/class-concourio-admin.php:601
 msgid "List of participants"
 msgstr "Liste des participants"
 
-#: includes/class-mdc-admin.php:602
+#: includes/class-concourio-admin.php:602
 msgid "Export to CSV (Excel)"
 msgstr "Exporter en CSV (Excel)"
 
-#: includes/class-mdc-admin.php:610
+#: includes/class-concourio-admin.php:610
 msgid "Name or e-mail"
 msgstr "Nom ou e-mail"
 
-#: includes/class-mdc-admin.php:610
+#: includes/class-concourio-admin.php:610
 msgid "Search"
 msgstr "Rechercher"
 
-#: includes/class-mdc-admin.php:612
+#: includes/class-concourio-admin.php:612
 msgid "Participant"
 msgstr "Participant"
 
-#: includes/class-mdc-admin.php:612 includes/class-mdc-admin.php:1364
+#: includes/class-concourio-admin.php:612
+#: includes/class-concourio-admin.php:1364
 msgid "E-mail"
 msgstr "E-mail"
 
-#: includes/class-mdc-admin.php:612 includes/class-mdc-admin.php:1364
+#: includes/class-concourio-admin.php:612
+#: includes/class-concourio-admin.php:1364
 msgid "Guessed country"
 msgstr "Pays supposé"
 
-#: includes/class-mdc-admin.php:612 includes/class-mdc-admin.php:984
-#: includes/class-mdc-admin.php:1364
+#: includes/class-concourio-admin.php:612
+#: includes/class-concourio-admin.php:984
+#: includes/class-concourio-admin.php:1364
 msgid "E-mail confirmed"
 msgstr "E-mail confirmé"
 
-#: includes/class-mdc-admin.php:612 includes/class-mdc-admin.php:985
-#: includes/class-mdc-admin.php:1364
+#: includes/class-concourio-admin.php:612
+#: includes/class-concourio-admin.php:985
+#: includes/class-concourio-admin.php:1364
 msgid "Newsletter"
 msgstr "Newsletter"
 
-#: includes/class-mdc-admin.php:612
+#: includes/class-concourio-admin.php:612
 msgid "Referred"
 msgstr "Parrainé"
 
-#: includes/class-mdc-admin.php:612 includes/class-mdc-admin.php:1364
+#: includes/class-concourio-admin.php:612
+#: includes/class-concourio-admin.php:1364
 msgid "Signed up"
 msgstr "Inscription"
 
-#: includes/class-mdc-admin.php:614
+#: includes/class-concourio-admin.php:614
 msgid "No participants."
 msgstr "Aucun participant."
 
-#: includes/class-mdc-admin.php:626 includes/class-mdc-admin.php:627
-#: includes/class-mdc-admin.php:628
+#: includes/class-concourio-admin.php:626
+#: includes/class-concourio-admin.php:627
+#: includes/class-concourio-admin.php:628
 msgid "Yes"
 msgstr "Oui"
 
-#: includes/class-mdc-admin.php:626
+#: includes/class-concourio-admin.php:626
 msgid "No"
 msgstr "Non"
 
-#: includes/class-mdc-admin.php:630
+#: includes/class-concourio-admin.php:630
 msgid "Delete this participant and all their entries?"
 msgstr "Supprimer ce participant et toutes ses participations ?"
 
-#: includes/class-mdc-admin.php:666
+#: includes/class-concourio-admin.php:666
 msgid "Outside the giveaway area (or VPN, travelling…)"
 msgstr "Hors de la zone du concours (ou VPN, déplacement…)"
 
-#: includes/class-mdc-admin.php:666
+#: includes/class-concourio-admin.php:666
 msgid "outside area"
 msgstr "hors zone"
 
 #. translators: 1: accepted winners, 2: winners per draw.
-#: includes/class-mdc-admin.php:749
+#: includes/class-concourio-admin.php:749
 #, php-format
 msgid "%1$d / %2$d winner(s) accepted"
 msgstr "%1$d / %2$d gagnant(s) accepté(s)"
 
 #. translators: %s: date and time.
-#: includes/class-mdc-admin.php:760
+#: includes/class-concourio-admin.php:760
 #, php-format
 msgid "drawn, accepted on %s"
 msgstr "tiré au sort, accepté le %s"
 
 #. translators: %s: date and time.
-#: includes/class-mdc-admin.php:760
+#: includes/class-concourio-admin.php:760
 #, php-format
 msgid "chosen, accepted on %s"
 msgstr "choisi, accepté le %s"
 
-#: includes/class-mdc-admin.php:762
+#: includes/class-concourio-admin.php:762
 msgid "Remove this winner? They can no longer be drawn for this draw."
 msgstr "Retirer ce gagnant ? Il ne pourra plus être tiré au sort pour ce tirage."
 
-#: includes/class-mdc-admin.php:770
+#: includes/class-concourio-admin.php:770
 msgid "Suggested by the draw:"
 msgstr "Proposé par le tirage :"
 
 #. translators: 1: number of entries, 2: chance in percent.
-#: includes/class-mdc-admin.php:772
+#: includes/class-concourio-admin.php:772
 #, php-format
 msgid "%1$d entry(ies), %2$s%% chance"
 msgstr "%1$d participation(s), %2$s %% de chances"
 
 #. translators: 1: number of entries, 2: chance in percent.
-#: includes/class-mdc-admin.php:772
+#: includes/class-concourio-admin.php:772
 msgid "e-mail confirmed"
 msgstr "e-mail confirmé"
 
 #. translators: 1: number of entries, 2: chance in percent.
-#: includes/class-mdc-admin.php:772
+#: includes/class-concourio-admin.php:772
 msgid "e-mail not confirmed"
 msgstr "e-mail non confirmé"
 
-#: includes/class-mdc-admin.php:779
+#: includes/class-concourio-admin.php:779
 msgid "Accept"
 msgstr "Accepter"
 
-#: includes/class-mdc-admin.php:780
+#: includes/class-concourio-admin.php:780
 msgid "Refuse this participant? They will no longer be suggested for this draw."
 msgstr "Refuser ce participant ? Il ne sera plus proposé pour ce tirage."
 
-#: includes/class-mdc-admin.php:780
+#: includes/class-concourio-admin.php:780
 msgid "Refuse"
 msgstr "Refuser"
 
-#: includes/class-mdc-admin.php:785
+#: includes/class-concourio-admin.php:785
 msgid "Accept or refuse the suggestion before a new draw."
 msgstr "Acceptez ou refusez la proposition avant un nouveau tirage."
 
-#: includes/class-mdc-admin.php:796
+#: includes/class-concourio-admin.php:796
 msgid "Suggest an extra winner"
 msgstr "Proposer un gagnant supplémentaire"
 
-#: includes/class-mdc-admin.php:796
+#: includes/class-concourio-admin.php:796
 msgid "Suggest a random winner"
 msgstr "Proposer un gagnant au hasard"
 
 #. translators: %d: number of participants.
-#: includes/class-mdc-admin.php:799
+#: includes/class-concourio-admin.php:799
 #, php-format
 msgid "%d possible participant(s)"
 msgstr "%d participant(s) possible(s)"
 
 #. translators: %d: number of participants.
-#: includes/class-mdc-admin.php:799
+#: includes/class-concourio-admin.php:799
 msgid "No more participants to suggest"
 msgstr "Plus aucun participant à proposer"
 
-#: includes/class-mdc-admin.php:809
+#: includes/class-concourio-admin.php:809
 msgid "Participant’s e-mail"
 msgstr "E-mail du participant"
 
-#: includes/class-mdc-admin.php:810
+#: includes/class-concourio-admin.php:810
 msgid "Choose as winner"
 msgstr "Choisir comme gagnant"
 
 #. translators: %d: number of answers.
-#: includes/class-mdc-admin.php:922
+#: includes/class-concourio-admin.php:922
 #, php-format
 msgid "%d answer"
 msgid_plural "%d answers"
@@ -998,758 +1013,780 @@ msgstr[0] "%d réponse"
 msgstr[1] "%d réponses"
 
 #. translators: %d: number of answers.
-#: includes/class-mdc-admin.php:931
+#: includes/class-concourio-admin.php:931
 #, php-format
 msgid "%d answer, all in the CSV export"
 msgid_plural "%d answers, all in the CSV export"
 msgstr[0] "%d réponse, dans l’export CSV"
 msgstr[1] "%d réponses, toutes dans l’export CSV"
 
-#: includes/class-mdc-admin.php:939
+#: includes/class-concourio-admin.php:939
 msgid "Questions and polls"
 msgstr "Questions et sondages"
 
-#: includes/class-mdc-admin.php:1175 includes/class-mdc-admin.php:1316
-#: includes/class-mdc-admin.php:1327 includes/class-mdc-admin.php:1346
-#: includes/class-mdc-admin.php:1440 includes/class-mdc-admin.php:1458
-#: includes/class-mdc-admin.php:1558
+#: includes/class-concourio-admin.php:1175
+#: includes/class-concourio-admin.php:1316
+#: includes/class-concourio-admin.php:1327
+#: includes/class-concourio-admin.php:1346
+#: includes/class-concourio-admin.php:1440
+#: includes/class-concourio-admin.php:1458
+#: includes/class-concourio-admin.php:1558
 msgid "Access denied."
 msgstr "Accès refusé."
 
-#: includes/class-mdc-admin.php:1354 includes/class-mdc-admin.php:1365
+#: includes/class-concourio-admin.php:1354
+#: includes/class-concourio-admin.php:1365
 msgid "yes"
 msgstr "oui"
 
-#: includes/class-mdc-admin.php:1355
+#: includes/class-concourio-admin.php:1355
 msgid "(suggested, not accepted)"
 msgstr "(proposé, non validé)"
 
-#: includes/class-mdc-admin.php:1360
+#: includes/class-concourio-admin.php:1360
 msgctxt "export file name"
 msgid "giveaway"
 msgstr "concours"
 
-#: includes/class-mdc-admin.php:1364 includes/class-mdc-admin.php:1657
-#: includes/class-mdc-admin.php:1670 includes/class-mdc-front.php:136
+#: includes/class-concourio-admin.php:1364
+#: includes/class-concourio-admin.php:1657
+#: includes/class-concourio-admin.php:1670
+#: includes/class-concourio-front.php:136
 msgid "First name"
 msgstr "Prénom"
 
-#: includes/class-mdc-admin.php:1364 includes/class-mdc-admin.php:1658
-#: includes/class-mdc-admin.php:1671 includes/class-mdc-front.php:137
+#: includes/class-concourio-admin.php:1364
+#: includes/class-concourio-admin.php:1658
+#: includes/class-concourio-admin.php:1671
+#: includes/class-concourio-front.php:137
 msgid "Last name"
 msgstr "Nom"
 
-#: includes/class-mdc-admin.php:1364
+#: includes/class-concourio-admin.php:1364
 msgid "Winner"
 msgstr "Gagnant"
 
-#: includes/class-mdc-admin.php:1364
+#: includes/class-concourio-admin.php:1364
 msgid "Referred by (ID)"
 msgstr "Parrainé par (ID)"
 
-#: includes/class-mdc-admin.php:1364
+#: includes/class-concourio-admin.php:1364
 msgid "Friends referred"
 msgstr "Amis parrainés"
 
-#: includes/class-mdc-admin.php:1366
+#: includes/class-concourio-admin.php:1366
 msgid "no"
 msgstr "non"
 
 #. translators: %d: day number.
-#: includes/class-mdc-admin.php:1369
+#: includes/class-concourio-admin.php:1369
 #, php-format
 msgid "Day %d"
 msgstr "Jour %d"
 
-#: includes/class-mdc-admin.php:1401
+#: includes/class-concourio-admin.php:1401
 msgid "(outside area)"
 msgstr "(hors zone)"
 
-#: includes/class-mdc-admin.php:1474
+#: includes/class-concourio-admin.php:1474
 msgid "Geolocation (giveaways restricted to certain countries)"
 msgstr "Géolocalisation (concours réservés à certains pays)"
 
-#: includes/class-mdc-admin.php:1475
+#: includes/class-concourio-admin.php:1475
 msgid "Source used"
 msgstr "Source utilisée"
 
-#: includes/class-mdc-admin.php:1478
+#: includes/class-concourio-admin.php:1478
 msgid "your site runs through Cloudflare, which gives the country of each visitor. Nothing else to do."
 msgstr "votre site passe par Cloudflare, qui indique le pays de chaque visiteur. Rien d’autre à faire."
 
-#: includes/class-mdc-admin.php:1480
+#: includes/class-concourio-admin.php:1480
 msgid "your server gives the country of each visitor."
 msgstr "votre serveur indique le pays de chaque visiteur."
 
 #. translators: 1: database version (YYYY-MM), 2: update date.
-#: includes/class-mdc-admin.php:1483
+#: includes/class-concourio-admin.php:1483
 msgid "Local DB-IP database"
 msgstr "Base locale DB-IP"
 
 #. translators: 1: database version (YYYY-MM), 2: update date.
-#: includes/class-mdc-admin.php:1483
+#: includes/class-concourio-admin.php:1483
 #, php-format
 msgid "version %1$s, updated on %2$s. It updates itself every month."
 msgstr "version %1$s, mise à jour le %2$s. Elle se met à jour toute seule chaque mois."
 
-#: includes/class-mdc-admin.php:1485
+#: includes/class-concourio-admin.php:1485
 msgid "No source yet: the participants’ country will remain unknown and no warning will be shown."
 msgstr "Aucune source pour l’instant : le pays des participants restera inconnu et aucun avertissement ne sera affiché."
 
 #. translators: %s: IP address.
-#: includes/class-mdc-admin.php:1490
+#: includes/class-concourio-admin.php:1490
 msgid "Your current connection:"
 msgstr "Votre connexion actuelle :"
 
 #. translators: %s: IP address.
-#: includes/class-mdc-admin.php:1490
+#: includes/class-concourio-admin.php:1490
 msgid "unknown country"
 msgstr "pays inconnu"
 
 #. translators: %s: IP address.
-#: includes/class-mdc-admin.php:1490
+#: includes/class-concourio-admin.php:1490
 #, php-format
 msgid "(local or private IP address: %s)"
 msgstr "(adresse IP locale ou privée : %s)"
 
-#: includes/class-mdc-admin.php:1491
+#: includes/class-concourio-admin.php:1491
 msgid "Country database"
 msgstr "Base des pays"
 
-#: includes/class-mdc-admin.php:1493
+#: includes/class-concourio-admin.php:1493
 msgid "Update now"
 msgstr "Mettre à jour maintenant"
 
-#: includes/class-mdc-admin.php:1493
+#: includes/class-concourio-admin.php:1493
 msgid "Delete the database"
 msgstr "Supprimer la base"
 
-#: includes/class-mdc-admin.php:1495
+#: includes/class-concourio-admin.php:1495
 msgid "Download the country database"
 msgstr "Télécharger la base des pays"
 
-#: includes/class-mdc-admin.php:1498
+#: includes/class-concourio-admin.php:1498
 msgid "Last error:"
 msgstr "Dernière erreur :"
 
 #. translators: 1: DB-IP link, 2: folder.
-#: includes/class-mdc-admin.php:1501
+#: includes/class-concourio-admin.php:1501
 #, php-format
 msgid "Free “IP to Country Lite” database by %1$s (CC BY 4.0 licence), a few megabytes, stored in %2$s. Lookups happen on your server: visitors’ IP addresses are sent to no one. Not needed if your site runs through Cloudflare, except for connections that bypass it."
 msgstr "Base gratuite « IP to Country Lite » de %1$s (licence CC BY 4.0), de quelques mégaoctets, enregistrée dans %2$s. La recherche se fait sur votre serveur : les adresses IP des visiteurs ne sont envoyées à personne. Inutile si votre site passe par Cloudflare, sauf pour les connexions qui ne passent pas par lui."
 
-#: includes/class-mdc-admin.php:1513
+#: includes/class-concourio-admin.php:1513
 msgid "A participant has been drawn: accept or refuse them."
 msgstr "Un participant a été tiré au sort : acceptez-le ou refusez-le."
 
-#: includes/class-mdc-admin.php:1514
+#: includes/class-concourio-admin.php:1514
 msgid "A suggestion is already waiting for your decision for this draw."
 msgstr "Une proposition attend déjà votre décision pour ce tirage."
 
-#: includes/class-mdc-admin.php:1515
+#: includes/class-concourio-admin.php:1515
 msgid "No more eligible participants to suggest for this draw."
 msgstr "Plus aucun participant éligible à proposer pour ce tirage."
 
-#: includes/class-mdc-admin.php:1516
+#: includes/class-concourio-admin.php:1516
 msgid "Winner accepted."
 msgstr "Gagnant accepté."
 
-#: includes/class-mdc-admin.php:1517
+#: includes/class-concourio-admin.php:1517
 msgid "Suggestion refused. You can suggest another winner."
 msgstr "Proposition refusée. Vous pouvez proposer un autre gagnant."
 
-#: includes/class-mdc-admin.php:1518
+#: includes/class-concourio-admin.php:1518
 msgid "Winner chosen and accepted."
 msgstr "Gagnant choisi et validé."
 
-#: includes/class-mdc-admin.php:1519
+#: includes/class-concourio-admin.php:1519
 msgid "Winner chosen and accepted. Warning: this participant did not meet all the draw conditions (required actions, confirmed e-mail or box of the day)."
 msgstr "Gagnant choisi et validé. Attention : ce participant ne remplissait pas toutes les conditions du tirage (actions obligatoires, e-mail confirmé ou case du jour)."
 
-#: includes/class-mdc-admin.php:1520
+#: includes/class-concourio-admin.php:1520
 msgid "No participant in this giveaway with this e-mail address."
 msgstr "Aucun participant de ce concours avec cette adresse e-mail."
 
-#: includes/class-mdc-admin.php:1521
+#: includes/class-concourio-admin.php:1521
 msgid "This participant is already a winner of this draw."
 msgstr "Ce participant est déjà gagnant de ce tirage."
 
-#: includes/class-mdc-admin.php:1522
+#: includes/class-concourio-admin.php:1522
 msgid "Winner removed. You can run a new draw."
 msgstr "Gagnant retiré. Vous pouvez relancer un tirage."
 
-#: includes/class-mdc-admin.php:1523
+#: includes/class-concourio-admin.php:1523
 msgid "All winners have been cleared."
 msgstr "Tous les gagnants ont été effacés."
 
-#: includes/class-mdc-admin.php:1524
+#: includes/class-concourio-admin.php:1524
 msgid "Participant deleted."
 msgstr "Participant supprimé."
 
-#: includes/class-mdc-admin.php:1525
+#: includes/class-concourio-admin.php:1525
 msgid "Unknown draw."
 msgstr "Tirage inconnu."
 
-#: includes/class-mdc-admin.php:1526
+#: includes/class-concourio-admin.php:1526
 msgid "Country database downloaded."
 msgstr "Base des pays téléchargée."
 
-#: includes/class-mdc-admin.php:1527
+#: includes/class-concourio-admin.php:1527
 msgid "Downloading the country database failed (details in the Geolocation section)."
 msgstr "Le téléchargement de la base des pays a échoué (détail dans la section Géolocalisation)."
 
-#: includes/class-mdc-admin.php:1528
+#: includes/class-concourio-admin.php:1528
 msgid "Country database deleted."
 msgstr "Base des pays supprimée."
 
 #. translators: 1: wp-config.php, 2: constant name.
-#: includes/class-mdc-admin.php:1572
+#: includes/class-concourio-admin.php:1572
 #, php-format
 msgid "Key defined in %1$s (%2$s)."
 msgstr "Clé définie dans %1$s (%2$s)."
 
 #. translators: %s: masked key, e.g. ••••••••abcde.
-#: includes/class-mdc-admin.php:1576
+#: includes/class-concourio-admin.php:1576
 #, php-format
 msgid "Key saved: %s"
 msgstr "Clé enregistrée : %s"
 
-#: includes/class-mdc-admin.php:1578
+#: includes/class-concourio-admin.php:1578
 msgid "Paste a new key to replace it"
 msgstr "Collez une nouvelle clé pour la remplacer"
 
-#: includes/class-mdc-admin.php:1580
+#: includes/class-concourio-admin.php:1580
 msgid "Clear the key"
 msgstr "Effacer la clé"
 
-#: includes/class-mdc-admin.php:1586
+#: includes/class-concourio-admin.php:1586
 msgid "Test the connection"
 msgstr "Tester la connexion"
 
 #. translators: 1: service name, 2: number of lists.
-#: includes/class-mdc-admin.php:1605
+#: includes/class-concourio-admin.php:1605
 #, php-format
 msgid "Connected to %1$s: %2$d list(s) found."
 msgstr "Connexion à %1$s réussie : %2$d liste(s) trouvée(s)."
 
 #. translators: %s: service name.
-#: includes/class-mdc-admin.php:1608
+#: includes/class-concourio-admin.php:1608
 #, php-format
 msgid "Cannot connect to %s, or no lists. See the log at the bottom of the page."
 msgstr "Connexion à %s impossible, ou aucune liste. Voir le journal en bas de page."
 
-#: includes/class-mdc-admin.php:1615
+#: includes/class-concourio-admin.php:1615
 msgid "Appearance"
 msgstr "Apparence"
 
-#: includes/class-mdc-admin.php:1617
+#: includes/class-concourio-admin.php:1617
 msgid "Main color"
 msgstr "Couleur principale"
 
-#: includes/class-mdc-admin.php:1619
+#: includes/class-concourio-admin.php:1619
 msgid "Buttons and highlighted elements of the widget. Everything else uses the theme’s font and colors."
 msgstr "Boutons et éléments mis en avant du widget. Le reste reprend la police et les couleurs du thème."
 
-#: includes/class-mdc-admin.php:1622
+#: includes/class-concourio-admin.php:1622
 msgid "Organizer"
 msgstr "Organisateur"
 
-#: includes/class-mdc-admin.php:1623
+#: includes/class-concourio-admin.php:1623
 msgid "Used in the rules, with the tags {organizer}, {address}, {company_id} and {contact_email}."
 msgstr "Utilisé dans les règlements, avec les balises {organisateur}, {adresse}, {identifiant} et {email_contact}."
 
-#: includes/class-mdc-admin.php:1625
+#: includes/class-concourio-admin.php:1625
 msgid "Name"
 msgstr "Nom"
 
-#: includes/class-mdc-admin.php:1627
+#: includes/class-concourio-admin.php:1627
 msgid "Legal status and company number"
 msgstr "Statut et identifiant"
 
-#: includes/class-mdc-admin.php:1628
+#: includes/class-concourio-admin.php:1628
 msgid "Ltd, company number …"
 msgstr "SAS au capital de … €, RCS … / SIRET …"
 
-#: includes/class-mdc-admin.php:1629
+#: includes/class-concourio-admin.php:1629
 msgid "For an individual or a non-profit, enter for example “non-profit association”, or leave the sentence to adapt in the rules."
 msgstr "Pour un particulier ou une association, indiquez par exemple « association loi 1901 » ou laissez la phrase à adapter dans le règlement."
 
-#: includes/class-mdc-admin.php:1630
+#: includes/class-concourio-admin.php:1630
 msgid "Address"
 msgstr "Adresse"
 
-#: includes/class-mdc-admin.php:1632
+#: includes/class-concourio-admin.php:1632
 msgid "Contact e-mail"
 msgstr "E-mail de contact"
 
-#: includes/class-mdc-admin.php:1634
+#: includes/class-concourio-admin.php:1634
 msgid "For complaints and personal data requests."
 msgstr "Pour les réclamations et les demandes liées aux données personnelles."
 
-#: includes/class-mdc-admin.php:1655 includes/class-mdc-admin.php:1668
+#: includes/class-concourio-admin.php:1655
+#: includes/class-concourio-admin.php:1668
 msgid "API key"
 msgstr "Clé API"
 
-#: includes/class-mdc-admin.php:1655
+#: includes/class-concourio-admin.php:1655
 msgid "Brevo → Settings → SMTP & API → API keys. You can also define it in wp-config.php:"
 msgstr "Brevo → Paramètres → SMTP & API → Clés API. Vous pouvez aussi la définir dans wp-config.php :"
 
-#: includes/class-mdc-admin.php:1656
+#: includes/class-concourio-admin.php:1656
 msgid "Attributes"
 msgstr "Attributs"
 
-#: includes/class-mdc-admin.php:1659
+#: includes/class-concourio-admin.php:1659
 msgid "Names of the contact attributes in Brevo (FIRSTNAME / LASTNAME, or PRENOM / NOM on a French account). Empty = not sent."
 msgstr "Noms des attributs de contact dans Brevo (PRENOM / NOM sur un compte en français, FIRSTNAME / LASTNAME sinon). Vide = non envoyé."
 
-#: includes/class-mdc-admin.php:1661
+#: includes/class-concourio-admin.php:1661
 msgid "Double opt-in template"
 msgstr "Modèle de double opt-in"
 
 #. translators: %s: Brevo link tag.
-#: includes/class-mdc-admin.php:1663
+#: includes/class-concourio-admin.php:1663
 #, php-format
 msgid "ID of the Brevo template used by default when a newsletter action uses double opt-in. The template must contain the %s link."
 msgstr "ID du modèle Brevo utilisé par défaut quand une action newsletter est en double opt-in. Le modèle doit contenir le lien %s."
 
-#: includes/class-mdc-admin.php:1668
+#: includes/class-concourio-admin.php:1668
 msgid "Mailchimp → Profile → Extras → API keys. The key ends with the data center (-us21…). Or in wp-config.php:"
 msgstr "Mailchimp → Profil → Extras → API keys. La clé se termine par le centre de données (-us21…). Ou dans wp-config.php :"
 
-#: includes/class-mdc-admin.php:1669
+#: includes/class-concourio-admin.php:1669
 msgid "Merge fields"
 msgstr "Champs de fusion"
 
-#: includes/class-mdc-admin.php:1672
+#: includes/class-concourio-admin.php:1672
 msgid "FNAME / LNAME by default. With double opt-in, Mailchimp sends the audience’s confirmation e-mail."
 msgstr "Par défaut FNAME / LNAME. En double opt-in, c’est Mailchimp qui envoie l’e-mail de confirmation de l’audience."
 
-#: includes/class-mdc-admin.php:1676
+#: includes/class-concourio-admin.php:1676
 msgid "Anti-cheating"
 msgstr "Anti-triche"
 
-#: includes/class-mdc-admin.php:1678
+#: includes/class-concourio-admin.php:1678
 msgid "Sign-ups per connection"
 msgstr "Inscriptions par connexion"
 
-#: includes/class-mdc-admin.php:1679
+#: includes/class-concourio-admin.php:1679
 msgid "per hour and per giveaway (0 = no limit)"
 msgstr "par heure et par concours (0 = pas de limite)"
 
-#: includes/class-mdc-admin.php:1680
+#: includes/class-concourio-admin.php:1680
 msgid "IP addresses are never stored in clear text."
 msgstr "Les adresses IP ne sont jamais enregistrées en clair."
 
-#: includes/class-mdc-admin.php:1681
+#: includes/class-concourio-admin.php:1681
 msgid "Disposable e-mails"
 msgstr "E-mails jetables"
 
-#: includes/class-mdc-admin.php:1682
+#: includes/class-concourio-admin.php:1682
 msgid "Refuse temporary addresses (Yopmail, Mailinator, 10 Minute Mail…)"
 msgstr "Refuser les adresses temporaires (Yopmail, Jetable, Mailinator…)"
 
-#: includes/class-mdc-admin.php:1688
+#: includes/class-concourio-admin.php:1688
 msgid "Personal data"
 msgstr "Données personnelles"
 
-#: includes/class-mdc-admin.php:1690
+#: includes/class-concourio-admin.php:1690
 msgid "Retention"
 msgstr "Conservation"
 
-#: includes/class-mdc-admin.php:1691
+#: includes/class-concourio-admin.php:1691
 msgid "months after the end of the giveaway (0 = keep)"
 msgstr "mois après la fin du concours (0 = garder)"
 
-#: includes/class-mdc-admin.php:1692
+#: includes/class-concourio-admin.php:1692
 msgid "Participants are then deleted automatically. Newsletter subscribers stay in Brevo or Mailchimp."
 msgstr "Les participants sont ensuite supprimés automatiquement. Les inscrits à la newsletter restent dans Brevo ou Mailchimp."
 
-#: includes/class-mdc-admin.php:1693
+#: includes/class-concourio-admin.php:1693
 msgid "Uninstall"
 msgstr "Désinstallation"
 
-#: includes/class-mdc-admin.php:1694
+#: includes/class-concourio-admin.php:1694
 msgid "Delete giveaways, participants and settings when the plugin is deleted"
 msgstr "Supprimer concours, participants et réglages quand l’extension est supprimée"
 
-#: includes/class-mdc-admin.php:1704
+#: includes/class-concourio-admin.php:1704
 msgid "Newsletter error log"
 msgstr "Journal des erreurs newsletter"
 
-#: includes/class-mdc-admin.php:1710
+#: includes/class-concourio-admin.php:1710
 msgid "Clear the log"
 msgstr "Vider le journal"
 
-#: includes/class-mdc-contest.php:29
+#: includes/class-concourio-contest.php:29
 msgid "I accept the giveaway rules."
 msgstr "J’accepte le règlement du concours."
 
 #. translators: 1: day number, 2: date.
-#: includes/class-mdc-contest.php:160
+#: includes/class-concourio-contest.php:168
 #, php-format
 msgid "Day %1$d – %2$s"
 msgstr "Jour %1$d – %2$s"
 
 #. translators: 1: day number, 2: date.
-#: includes/class-mdc-contest.php:160
+#: includes/class-concourio-contest.php:168
 msgctxt "calendar day format"
 msgid "F j"
 msgstr "j F"
 
 #. translators: 1: start date and time, 2: end date and time.
-#: includes/class-mdc-front.php:48
+#: includes/class-concourio-front.php:48
 #, php-format
 msgid "From %1$s to %2$s"
 msgstr "Du %1$s au %2$s"
 
 #. translators: %s: end date and time.
-#: includes/class-mdc-front.php:52
+#: includes/class-concourio-front.php:52
 #, php-format
 msgid "Until %s"
 msgstr "Jusqu’au %s"
 
 #. translators: %s: start date and time.
-#: includes/class-mdc-front.php:56
+#: includes/class-concourio-front.php:56
 #, php-format
 msgid "Starting %s"
 msgstr "À partir du %s"
 
 #. translators: %d: number of days / prizes.
-#: includes/class-mdc-front.php:71
+#: includes/class-concourio-front.php:71
 #, php-format
 msgid "%d prize to win, one per day"
 msgid_plural "%d prizes to win, one per day"
 msgstr[0] "%d cadeau à gagner, un par jour"
 msgstr[1] "%d cadeaux à gagner, un par jour"
 
-#: includes/class-mdc-front.php:85
+#: includes/class-concourio-front.php:85
 msgid "Something went wrong. Please try again."
 msgstr "Une erreur est survenue. Réessayez."
 
-#: includes/class-mdc-front.php:86
+#: includes/class-concourio-front.php:86
 msgid "Cannot connect. Check your Internet connection."
 msgstr "Connexion impossible. Vérifiez votre connexion Internet."
 
 #. translators: 1: days, 2: hours, 3: minutes (countdown).
-#: includes/class-mdc-front.php:88
+#: includes/class-concourio-front.php:88
 #, php-format
 msgid "%1$s d %2$s h %3$s min"
 msgstr "%1$s j %2$s h %3$s min"
 
 #. translators: 1: days, 2: hours (short countdown on small screens).
-#: includes/class-mdc-front.php:90
+#: includes/class-concourio-front.php:90
 #, php-format
 msgid "%1$s d %2$s h"
 msgstr "%1$s j %2$s h"
 
-#: includes/class-mdc-front.php:91
+#: includes/class-concourio-front.php:91
 msgid "Thank you, your e-mail address is confirmed!"
 msgstr "Merci, votre adresse e-mail est confirmée !"
 
-#: includes/class-mdc-front.php:92
+#: includes/class-concourio-front.php:92
 msgid "Welcome back! Here are your entries."
 msgstr "Bon retour ! Vous retrouvez ici vos participations."
 
-#: includes/class-mdc-front.php:93 templates/widget.php:73
+#: includes/class-concourio-front.php:93
+#: templates/widget.php:73
 #: templates/widget.php:76
 msgid "Contest rules"
 msgstr "Règlement du concours"
 
-#: includes/class-mdc-front.php:94
+#: includes/class-concourio-front.php:94
 msgid "Open the PDF"
 msgstr "Ouvrir le PDF"
 
-#: includes/class-mdc-front.php:95
+#: includes/class-concourio-front.php:95
 msgid "Close"
 msgstr "Fermer"
 
-#: includes/class-mdc-front.php:96
+#: includes/class-concourio-front.php:96
 msgid "Until the start"
 msgstr "Avant le début"
 
-#: includes/class-mdc-front.php:97 templates/widget.php:51
+#: includes/class-concourio-front.php:97
+#: templates/widget.php:51
 msgid "Time left"
 msgstr "Temps restant"
 
-#: includes/class-mdc-front.php:98
+#: includes/class-concourio-front.php:98
 msgid "Open"
 msgstr "Ouvert"
 
-#: includes/class-mdc-front.php:99 includes/class-mdc-promo-widget.php:55
-#: includes/class-mdc-promo.php:84 includes/class-mdc-promo.php:306
-#: includes/class-mdc-rest.php:347 templates/widget.php:27
+#: includes/class-concourio-front.php:99
+#: includes/class-concourio-promo-widget.php:55
+#: includes/class-concourio-promo.php:84
+#: includes/class-concourio-promo.php:306
+#: includes/class-concourio-rest.php:370
+#: templates/widget.php:27
 msgid "Giveaway"
 msgstr "Concours"
 
-#: includes/class-mdc-front.php:101
+#: includes/class-concourio-front.php:101
 msgid "This giveaway is not published yet: entries are disabled."
 msgstr "Ce concours n’est pas encore publié : la participation est désactivée."
 
-#: includes/class-mdc-front.php:102
+#: includes/class-concourio-front.php:102
 msgid "The giveaway has not started yet. Come back soon!"
 msgstr "Le concours n’a pas encore commencé. Revenez bientôt !"
 
 #. translators: %s: allowed countries.
-#: includes/class-mdc-front.php:104
+#: includes/class-concourio-front.php:104
 #, php-format
 msgid "⚠️ Restricted giveaway: %s"
 msgstr "⚠️ Concours réservé : %s"
 
 #. translators: %s: visitor's apparent country.
-#: includes/class-mdc-front.php:106
+#: includes/class-concourio-front.php:106
 #, php-format
 msgid "Your connection seems to come from this country: %s. If you do live in the giveaway area (VPN, travelling abroad…), you can enter as usual."
 msgstr "Votre connexion semble provenir de ce pays : %s. Si vous résidez bien dans la zone du concours (VPN, déplacement à l’étranger…), vous pouvez participer normalement."
 
-#: includes/class-mdc-front.php:107 includes/class-mdc-promo.php:334
+#: includes/class-concourio-front.php:107
+#: includes/class-concourio-promo.php:334
 msgid "The giveaway is over. Thank you to all participants!"
 msgstr "Le concours est terminé. Merci à tous les participants !"
 
 #. translators: %s: first name.
-#: includes/class-mdc-front.php:109
+#: includes/class-concourio-front.php:109
 #, php-format
 msgid "Congratulations %s, you are one of the winners! We will contact you by e-mail."
 msgstr "Félicitations %s, vous faites partie des gagnants ! Nous vous contactons par e-mail."
 
 #. translators: %s: number of entries, e.g. "3 entries".
-#: includes/class-mdc-front.php:111
+#: includes/class-concourio-front.php:111
 #, php-format
 msgid "You had %s."
 msgstr "Vous aviez %s."
 
-#: includes/class-mdc-front.php:112
+#: includes/class-concourio-front.php:112
 msgid "The winners"
 msgstr "Les gagnants"
 
-#: includes/class-mdc-front.php:113
+#: includes/class-concourio-front.php:113
 msgid "The winner"
 msgstr "Le gagnant"
 
 #. translators: %s: first name.
-#: includes/class-mdc-front.php:115
+#: includes/class-concourio-front.php:115
 #, php-format
 msgid "Hello %s, you are in!"
 msgstr "Bonjour %s, vous participez !"
 
 #. translators: %s: number of entries, e.g. "3 entries".
-#: includes/class-mdc-front.php:117
+#: includes/class-concourio-front.php:117
 #, php-format
 msgid "You have %s."
 msgstr "Vous avez %s."
 
-#: includes/class-mdc-front.php:118
+#: includes/class-concourio-front.php:118
 msgid "Come back every day to open the box of the day, and earn extra chances with the actions below."
 msgstr "Revenez chaque jour ouvrir la case du jour, et gagnez des chances supplémentaires avec les actions ci-dessous."
 
-#: includes/class-mdc-front.php:119
+#: includes/class-concourio-front.php:119
 msgid "Earn extra chances with the actions below."
 msgstr "Gagnez des chances supplémentaires avec les actions ci-dessous."
 
-#: includes/class-mdc-front.php:120
+#: includes/class-concourio-front.php:120
 msgid "Confirm your e-mail address with the link we just sent you: without confirmation, you cannot be drawn as a winner."
 msgstr "Confirmez votre adresse e-mail grâce au lien que nous venons de vous envoyer : sans confirmation, vous ne pourrez pas être tiré(e) au sort."
 
-#: includes/class-mdc-front.php:121
+#: includes/class-concourio-front.php:121
 msgid "You still have required actions to complete to take part in the draw."
 msgstr "Il vous reste des actions obligatoires à faire pour participer au tirage au sort."
 
-#: includes/class-mdc-front.php:122
+#: includes/class-concourio-front.php:122
 msgid "Not you?"
 msgstr "Ce n’est pas vous ?"
 
-#: includes/class-mdc-front.php:123
+#: includes/class-concourio-front.php:123
 msgid "Change participant"
 msgstr "Changer de participant"
 
-#: includes/class-mdc-front.php:124
+#: includes/class-concourio-front.php:124
 msgid "Enter"
 msgstr "Je participe"
 
-#: includes/class-mdc-front.php:125
+#: includes/class-concourio-front.php:125
 msgid "Read the rules"
 msgstr "Lire le règlement"
 
-#: includes/class-mdc-front.php:126
+#: includes/class-concourio-front.php:126
 msgid "Sign up to open the box of the day, then come back every day to try your luck."
 msgstr "Inscrivez-vous pour ouvrir la case du jour, puis revenez chaque jour tenter votre chance."
 
 #. translators: %s: number of entries, e.g. "1 entry".
-#: includes/class-mdc-front.php:128
+#: includes/class-concourio-front.php:128
 #, php-format
 msgid "Sign up to get %s, then earn extra chances."
 msgstr "Inscrivez-vous pour obtenir %s, puis gagnez des chances supplémentaires."
 
-#: includes/class-mdc-front.php:129 includes/class-mdc-rest.php:159
+#: includes/class-concourio-front.php:129
+#: includes/class-concourio-rest.php:182
 msgid "Enter your first name."
 msgstr "Indiquez votre prénom."
 
-#: includes/class-mdc-front.php:130 includes/class-mdc-rest.php:162
+#: includes/class-concourio-front.php:130
+#: includes/class-concourio-rest.php:185
 msgid "Enter your last name."
 msgstr "Indiquez votre nom."
 
-#: includes/class-mdc-front.php:131 includes/class-mdc-rest.php:165
+#: includes/class-concourio-front.php:131
+#: includes/class-concourio-rest.php:188
 msgid "Invalid e-mail address."
 msgstr "Adresse e-mail invalide."
 
-#: includes/class-mdc-front.php:132 includes/class-mdc-rest.php:168
+#: includes/class-concourio-front.php:132
+#: includes/class-concourio-rest.php:191
 msgid "You must accept the rules to enter."
 msgstr "Vous devez accepter le règlement pour participer."
 
-#: includes/class-mdc-front.php:133
+#: includes/class-concourio-front.php:133
 msgid "Sending…"
 msgstr "Envoi…"
 
-#: includes/class-mdc-front.php:134
+#: includes/class-concourio-front.php:134
 msgid "Entry saved! Check your inbox to confirm it."
 msgstr "Participation enregistrée ! Vérifiez votre boîte e-mail pour la confirmer."
 
-#: includes/class-mdc-front.php:135
+#: includes/class-concourio-front.php:135
 msgid "Entry saved! Now earn extra chances."
 msgstr "Participation enregistrée ! Gagnez maintenant des chances supplémentaires."
 
-#: includes/class-mdc-front.php:138
+#: includes/class-concourio-front.php:138
 msgid "E-mail address"
 msgstr "Adresse e-mail"
 
-#: includes/class-mdc-front.php:139
+#: includes/class-concourio-front.php:139
 msgid "Do not fill in"
 msgstr "Ne pas remplir"
 
-#: includes/class-mdc-front.php:140
+#: includes/class-concourio-front.php:140
 msgid "🔒 Surprise"
 msgstr "🔒 Surprise"
 
-#: includes/class-mdc-front.php:141
+#: includes/class-concourio-front.php:141
 msgid "✓ You are in"
 msgstr "✓ Vous participez"
 
-#: includes/class-mdc-front.php:142
+#: includes/class-concourio-front.php:142
 msgid "Open the box"
 msgstr "Ouvrir la case"
 
-#: includes/class-mdc-front.php:143
+#: includes/class-concourio-front.php:143
 msgid "Box opened: you are in today’s draw!"
 msgstr "Case ouverte : vous participez au tirage du jour !"
 
-#: includes/class-mdc-front.php:144
+#: includes/class-concourio-front.php:144
 msgid "Sign up to open"
 msgstr "Inscrivez-vous pour ouvrir"
 
-#: includes/class-mdc-front.php:145
+#: includes/class-concourio-front.php:145
 msgid "The calendar"
 msgstr "Le calendrier"
 
-#: includes/class-mdc-front.php:146
+#: includes/class-concourio-front.php:146
 msgid "Today"
 msgstr "Aujourd’hui"
 
 #. translators: 1: boxes opened, 2: total boxes.
-#: includes/class-mdc-front.php:148
+#: includes/class-concourio-front.php:148
 #, php-format
 msgid "%1$d / %2$d boxes opened"
 msgstr "%1$d / %2$d cases ouvertes"
 
-#: includes/class-mdc-front.php:149
+#: includes/class-concourio-front.php:149
 msgid "Earn extra chances"
 msgstr "Gagnez des chances supplémentaires"
 
-#: includes/class-mdc-front.php:150
+#: includes/class-concourio-front.php:150
 msgid "Extra chances after signing up"
 msgstr "Chances supplémentaires après inscription"
 
 #. translators: %d: entries per referred friend.
-#: includes/class-mdc-front.php:152
+#: includes/class-concourio-front.php:152
 #, php-format
 msgid "+%d / friend"
 msgstr "+%d / ami"
 
-#: includes/class-mdc-front.php:153
+#: includes/class-concourio-front.php:153
 msgid "Required"
 msgstr "Obligatoire"
 
 #. translators: %s: number of entries, e.g. "+2 entries".
-#: includes/class-mdc-front.php:155
+#: includes/class-concourio-front.php:155
 #, php-format
 msgid "+%s: thank you!"
 msgstr "+%s : merci !"
 
-#: includes/class-mdc-front.php:156
+#: includes/class-concourio-front.php:156
 msgid "Confirm"
 msgstr "Valider"
 
 #. translators: %d: seconds left.
-#: includes/class-mdc-front.php:158
+#: includes/class-concourio-front.php:158
 #, php-format
 msgid "Confirm (%d s)"
 msgstr "Valider (%d s)"
 
-#: includes/class-mdc-front.php:159
+#: includes/class-concourio-front.php:159
 msgid "Play the video to be able to confirm."
 msgstr "Lancez la vidéo pour pouvoir valider."
 
-#: includes/class-mdc-front.php:160
+#: includes/class-concourio-front.php:160
 msgid "Open the link to be able to confirm."
 msgstr "Ouvrez le lien pour pouvoir valider."
 
-#: includes/class-mdc-front.php:161
+#: includes/class-concourio-front.php:161
 msgid "I watched the video"
 msgstr "J’ai regardé la vidéo"
 
-#: includes/class-mdc-front.php:162
+#: includes/class-concourio-front.php:162
 msgid "Done!"
 msgstr "C’est fait !"
 
 #. translators: 1: giveaway title, 2: referral link.
-#: includes/class-mdc-front.php:164
+#: includes/class-concourio-front.php:164
 #, php-format
 msgid "I entered the “%1$s” giveaway. Try your luck too: %2$s"
 msgstr "Je participe au concours « %1$s ». Tente ta chance toi aussi : %2$s"
 
-#: includes/class-mdc-front.php:165
+#: includes/class-concourio-front.php:165
 msgid "Copy the link"
 msgstr "Copier le lien"
 
-#: includes/class-mdc-front.php:166
+#: includes/class-concourio-front.php:166
 msgid "Link copied ✓"
 msgstr "Lien copié ✓"
 
-#. translators: 1: number of entries, e.g. "3 entries", 2: maximum number of
-#. friends.
-#: includes/class-mdc-front.php:168
+#. translators: 1: number of entries, e.g. "3 entries", 2: maximum number of friends.
+#: includes/class-concourio-front.php:168
 #, php-format
 msgid "Share your personal link: you earn %1$s for each friend who enters (up to %2$d friends)."
 msgstr "Partagez votre lien personnel : vous gagnez %1$s pour chaque ami qui participe (jusqu’à %2$d amis)."
 
 #. translators: %s: giveaway title.
-#: includes/class-mdc-front.php:170 templates/widget.php:21
+#: includes/class-concourio-front.php:170
+#: templates/widget.php:21
 #, php-format
 msgid "Giveaway: %s"
 msgstr "Concours : %s"
 
-#: includes/class-mdc-front.php:171
+#: includes/class-concourio-front.php:171
 msgid "Send by e-mail"
 msgstr "Envoyer par e-mail"
 
 #. translators: 1: friends signed up, 2: maximum.
-#: includes/class-mdc-front.php:173
+#: includes/class-concourio-front.php:173
 #, php-format
 msgid "Friends signed up: %1$d / %2$d"
 msgstr "Amis inscrits : %1$d / %2$d"
 
-#: includes/class-mdc-front.php:174 includes/class-mdc-rest.php:275
+#: includes/class-concourio-front.php:174
+#: includes/class-concourio-rest.php:298
 msgid "Your answer is too short."
 msgstr "Votre réponse est trop courte."
 
-#: includes/class-mdc-front.php:175 includes/class-mdc-rest.php:291
+#: includes/class-concourio-front.php:175
+#: includes/class-concourio-rest.php:314
 msgid "Choose an answer."
 msgstr "Choisissez une réponse."
 
-#: includes/class-mdc-front.php:176 includes/class-mdc-rest.php:301
+#: includes/class-concourio-front.php:176
+#: includes/class-concourio-rest.php:324
 msgid "Tick the box to confirm your sign-up."
 msgstr "Cochez la case pour confirmer votre inscription."
 
 #. translators: %s: number of entries.
-#: includes/class-mdc-front.php:178
+#: includes/class-concourio-front.php:178
 #, php-format
 msgid "%s entry"
 msgid_plural "%s entries"
@@ -1757,574 +1794,577 @@ msgstr[0] "%s participation"
 msgstr[1] "%s participations"
 
 #. translators: %d: contest ID.
-#: includes/class-mdc-front.php:188
+#: includes/class-concourio-front.php:188
 #, php-format
 msgid "giveaway not found (ID %d)."
 msgstr "concours introuvable (id %d)."
 
 #. translators: 1: comma-separated countries, 2: last country.
-#: includes/class-mdc-geo.php:73
+#: includes/class-concourio-geo.php:73
 #, php-format
 msgid "%1$s and %2$s"
 msgstr "%1$s et %2$s"
 
-#: includes/class-mdc-geo.php:176 includes/class-mdc-geo.php:179
+#: includes/class-concourio-geo.php:176
+#: includes/class-concourio-geo.php:179
 msgid "Download failed."
 msgstr "Téléchargement impossible."
 
 #. translators: %s: folder path.
-#: includes/class-mdc-geo.php:186
+#: includes/class-concourio-geo.php:186
 #, php-format
 msgid "Cannot create the folder %s."
 msgstr "Impossible de créer le dossier %s."
 
 #. translators: %s: folder path.
-#: includes/class-mdc-geo.php:196
+#: includes/class-concourio-geo.php:196
 #, php-format
 msgid "Cannot write the database to %s."
 msgstr "Impossible d’écrire la base dans %s."
 
 #. translators: %s: month (YYYY-MM).
-#: includes/class-mdc-geo.php:208
+#: includes/class-concourio-geo.php:208
 #, php-format
 msgid "The downloaded file (%s) is not a valid database."
 msgstr "Le fichier téléchargé (%s) n’est pas une base valide."
 
-#: includes/class-mdc-geo.php:212
+#: includes/class-concourio-geo.php:212
 msgid "Cannot replace the old database."
 msgstr "Impossible de remplacer l’ancienne base."
 
-#: includes/class-mdc-geo.php:233
-msgid "mdc_pre_country filter"
-msgstr "filtre mdc_pre_country"
-
-#: includes/class-mdc-geo.php:239
+#: includes/class-concourio-geo.php:239
 msgid "server header"
 msgstr "en-tête du serveur"
 
-#: includes/class-mdc-geo.php:242
+#: includes/class-concourio-geo.php:242
 msgid "DB-IP database"
 msgstr "base DB-IP"
 
-#: includes/class-mdc-geo.php:249
+#: includes/class-concourio-geo.php:249
 msgid "This giveaway is open only to people living in one of these countries: {countries}. Prizes are only shipped to an address in one of these countries."
 msgstr "Ce concours est réservé aux personnes qui résident dans l’un de ces pays : {pays}. Les lots ne sont envoyés qu’à une adresse dans l’un de ces pays."
 
-#: includes/class-mdc-geo.php:251
+#: includes/class-concourio-geo.php:251
 msgid "This giveaway is open only to people living in this country: {countries}. Prizes are only shipped to an address in this country."
 msgstr "Ce concours est réservé aux personnes qui résident dans ce pays : {pays}. Les lots ne sont envoyés qu’à une adresse dans ce pays."
 
 #. translators: PHP date format for short dates with time in admin tables.
-#: includes/class-mdc-i18n.php:73
+#: includes/class-concourio-i18n.php:46
 msgctxt "short date and time format"
 msgid "Y-m-d H:i"
 msgstr "d/m/Y H:i"
 
 #. translators: 1: date, 2: time.
-#: includes/class-mdc-i18n.php:79
+#: includes/class-concourio-i18n.php:52
 #, php-format
 msgid "%1$s at %2$s"
 msgstr "%1$s à %2$s"
 
 #. translators: %s: contest title.
-#: includes/class-mdc-mail.php:42
+#: includes/class-concourio-mail.php:42
 #, php-format
 msgid "Confirm your entry to the “%s” giveaway"
 msgstr "Confirmez votre participation au concours « %s »"
 
-#: includes/class-mdc-mail.php:43
+#: includes/class-concourio-mail.php:43
 msgid "Thank you for entering! Click the button below to confirm your e-mail address. Without confirmation, you cannot be drawn as a winner."
 msgstr "Merci pour votre participation ! Cliquez sur le bouton ci-dessous pour confirmer votre adresse e-mail. Sans confirmation, vous ne pourrez pas être tiré(e) au sort."
 
-#: includes/class-mdc-mail.php:44
+#: includes/class-concourio-mail.php:44
 msgid "Confirm my entry"
 msgstr "Confirmer ma participation"
 
 #. translators: %s: contest title.
-#: includes/class-mdc-mail.php:47
+#: includes/class-concourio-mail.php:47
 #, php-format
 msgid "Get back to your entry in the “%s” giveaway"
 msgstr "Retrouvez votre participation au concours « %s »"
 
-#: includes/class-mdc-mail.php:48
+#: includes/class-concourio-mail.php:48
 msgid "Here is your personal link to get back to your entries and earn extra chances."
 msgstr "Voici votre lien personnel pour retrouver vos participations et gagner des chances supplémentaires."
 
-#: includes/class-mdc-mail.php:49
+#: includes/class-concourio-mail.php:49
 msgid "Get back to my entry"
 msgstr "Retrouver ma participation"
 
 #. translators: %s: participant's first name.
-#: includes/class-mdc-mail.php:60
+#: includes/class-concourio-mail.php:60
 #, php-format
 msgid "Hello %s,"
 msgstr "Bonjour %s,"
 
-#: includes/class-mdc-mail.php:63
+#: includes/class-concourio-mail.php:63
 msgid "If the button does not work, copy this link into your browser:"
 msgstr "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :"
 
-#: includes/class-mdc-mail.php:64
+#: includes/class-concourio-mail.php:64
 msgid "Did not request this? Simply ignore this message."
 msgstr "Vous n’êtes pas à l’origine de cette demande ? Ignorez simplement ce message."
 
-#: includes/class-mdc-newsletter.php:55
+#: includes/class-concourio-newsletter.php:55
 msgid "API key missing in the settings."
 msgstr "Clé API manquante dans les réglages."
 
 #. translators: %s: action title.
-#: includes/class-mdc-newsletter.php:58
+#: includes/class-concourio-newsletter.php:58
 #, php-format
 msgid "No list chosen in the “%s” action."
 msgstr "Aucune liste choisie dans l’action « %s »."
 
-#: includes/class-mdc-newsletter.php:65
+#: includes/class-concourio-newsletter.php:65
 msgid "Unknown service."
 msgstr "Service inconnu."
 
 #. translators: %s: error message.
-#: includes/class-mdc-newsletter.php:125
+#: includes/class-concourio-newsletter.php:125
 #, php-format
 msgid "Reading lists: %s"
 msgstr "Lecture des listes : %s"
 
-#: includes/class-mdc-newsletter.php:165
+#: includes/class-concourio-newsletter.php:165
 msgid "Double opt-in: no Brevo template set."
 msgstr "Double opt-in : aucun modèle Brevo indiqué."
 
-#: includes/class-mdc-newsletter.php:204
+#: includes/class-concourio-newsletter.php:204
 msgid "Invalid Mailchimp key (it must end with -us1, -us21…)."
 msgstr "Clé Mailchimp invalide (elle doit se terminer par -us1, -us21…)."
 
 #. translators: 1: service name, 2: error message.
-#: includes/class-mdc-newsletter.php:247
+#: includes/class-concourio-newsletter.php:247
 #, php-format
 msgid "%1$s unreachable: %2$s"
 msgstr "%1$s injoignable : %2$s"
 
-#: includes/class-mdc-newsletter.php:258
+#: includes/class-concourio-newsletter.php:258
 msgid "unknown error"
 msgstr "erreur inconnue"
 
-#: includes/class-mdc-promo-widget.php:12
-msgid "MD Concours – giveaway promotion"
-msgstr "MD Concours – mise en avant"
-
-#: includes/class-mdc-promo-widget.php:14
+#: includes/class-concourio-promo-widget.php:14
 msgid "Makes people want to enter a giveaway: image, prize, countdown and button to the giveaway page."
 msgstr "Donne envie de participer à un concours : image, lot, compte à rebours et bouton vers la page du concours."
 
-#: includes/class-mdc-promo-widget.php:51
+#: includes/class-concourio-promo-widget.php:51
 msgid "Widget title (optional)"
 msgstr "Titre du widget (facultatif)"
 
-#: includes/class-mdc-promo-widget.php:63 includes/class-mdc-promo.php:85
+#: includes/class-concourio-promo-widget.php:63
+#: includes/class-concourio-promo.php:85
 msgid "Format"
 msgstr "Format"
 
-#: includes/class-mdc-promo-widget.php:65 includes/class-mdc-promo.php:87
+#: includes/class-concourio-promo-widget.php:65
+#: includes/class-concourio-promo.php:87
 msgid "Card (sidebar)"
 msgstr "Carte (barre latérale)"
 
-#: includes/class-mdc-promo-widget.php:66 includes/class-mdc-promo.php:86
+#: includes/class-concourio-promo-widget.php:66
+#: includes/class-concourio-promo.php:86
 msgid "Wide banner (home page)"
 msgstr "Grand bandeau (page d’accueil)"
 
-#: includes/class-mdc-promo-widget.php:70 includes/class-mdc-promo.php:88
+#: includes/class-concourio-promo-widget.php:70
+#: includes/class-concourio-promo.php:88
 msgid "Button text (optional)"
 msgstr "Texte du bouton (facultatif)"
 
-#: includes/class-mdc-promo-widget.php:73
+#: includes/class-concourio-promo-widget.php:73
 msgid "With “Automatic”, the widget shows the giveaway currently running and disappears when there is none."
 msgstr "En « Automatique », le widget affiche le concours en cours et disparaît quand il n’y en a pas."
 
-#: includes/class-mdc-promo.php:82
+#: includes/class-concourio-promo.php:82
 msgid "Giveaway promotion"
 msgstr "Mise en avant d’un concours"
 
-#: includes/class-mdc-promo.php:83
+#: includes/class-concourio-promo.php:83
 msgid "A card that makes people want to enter a giveaway: image, prize, countdown and button to the giveaway page."
 msgstr "Une carte qui donne envie de participer : image, lot, compte à rebours et bouton vers la page du concours."
 
-#: includes/class-mdc-promo.php:89 includes/class-mdc-promo.php:105
+#: includes/class-concourio-promo.php:89
+#: includes/class-concourio-promo.php:105
 msgid "No giveaway running at the moment: the block will stay invisible until one starts."
 msgstr "Aucun concours en cours pour l’instant : le bloc restera invisible jusqu’au prochain."
 
-#: includes/class-mdc-promo.php:117
+#: includes/class-concourio-promo.php:117
 msgid "Automatic: the giveaway currently running"
 msgstr "Automatique : le concours en cours"
 
-#: includes/class-mdc-promo.php:253
+#: includes/class-concourio-promo.php:253
 msgid "Giveaway promotion: set the “Giveaway page” in the giveaway settings, or add the giveaway to a published post."
 msgstr "Mise en avant : indiquez la « Page du concours » dans ses paramètres, ou ajoutez le concours dans un article publié."
 
-#: includes/class-mdc-promo.php:271
+#: includes/class-concourio-promo.php:271
 msgid "See the results"
 msgstr "Voir les résultats"
 
-#: includes/class-mdc-promo.php:275
+#: includes/class-concourio-promo.php:275
 msgid "Open today’s box"
 msgstr "Ouvrir la case du jour"
 
-#: includes/class-mdc-promo.php:277
+#: includes/class-concourio-promo.php:277
 msgid "Enter now"
 msgstr "Je participe"
 
-#: includes/class-mdc-promo.php:282
+#: includes/class-concourio-promo.php:282
 msgid "Starts in"
 msgstr "Début dans"
 
-#: includes/class-mdc-promo.php:285
+#: includes/class-concourio-promo.php:285
 msgid "Ends in"
 msgstr "Fin du concours dans"
 
-#: includes/class-mdc-promo.php:302
+#: includes/class-concourio-promo.php:302
 msgid "To win"
 msgstr "À gagner"
 
-#: includes/class-mdc-promo.php:306 templates/widget.php:27
+#: includes/class-concourio-promo.php:306
+#: templates/widget.php:27
 msgid "Giveaway calendar"
 msgstr "Calendrier concours"
 
 #. translators: 1: day number, 2: prize.
-#: includes/class-mdc-promo.php:312
+#: includes/class-concourio-promo.php:312
 #, php-format
 msgid "Today (day %1$d): %2$s"
 msgstr "Aujourd’hui (jour %1$d) : %2$s"
 
 #. translators: %s: number of participants.
-#: includes/class-mdc-promo.php:319
+#: includes/class-concourio-promo.php:319
 #, php-format
 msgid "%s participant"
 msgid_plural "%s participants"
 msgstr[0] "%s participant"
 msgstr[1] "%s participants"
 
-#: includes/class-mdc-promo.php:324
+#: includes/class-concourio-promo.php:324
 msgid "Giveaway over"
 msgstr "Concours terminé"
 
-#: includes/class-mdc-promo.php:327
+#: includes/class-concourio-promo.php:327
 msgctxt "countdown"
 msgid "days"
 msgstr "jours"
 
-#: includes/class-mdc-promo.php:328
+#: includes/class-concourio-promo.php:328
 msgctxt "countdown"
 msgid "hrs"
 msgstr "h"
 
-#: includes/class-mdc-promo.php:329
+#: includes/class-concourio-promo.php:329
 msgctxt "countdown"
 msgid "min"
 msgstr "min"
 
-#: includes/class-mdc-promo.php:330
+#: includes/class-concourio-promo.php:330
 msgctxt "countdown"
 msgid "sec"
 msgstr "s"
 
 #. translators: %s: end date.
-#: includes/class-mdc-rafflepress.php:36
+#: includes/class-concourio-rafflepress.php:36
 #, php-format
 msgid "(ends %s)"
 msgstr "(fin %s)"
 
 #. translators: %s: end date.
-#: includes/class-mdc-rafflepress.php:36
+#: includes/class-concourio-rafflepress.php:36
 msgctxt "short date format"
 msgid "Y-m-d"
 msgstr "d/m/Y"
 
-#: includes/class-mdc-rest.php:60
+#: includes/class-concourio-rest.php:83
 msgid "The giveaway has not started yet."
 msgstr "Le concours n’a pas encore commencé."
 
-#: includes/class-mdc-rest.php:63
+#: includes/class-concourio-rest.php:86
 msgid "The giveaway is over."
 msgstr "Le concours est terminé."
 
-#: includes/class-mdc-rest.php:65
+#: includes/class-concourio-rest.php:88
 msgid "This giveaway is not open."
 msgstr "Ce concours n’est pas ouvert."
 
-#: includes/class-mdc-rest.php:128 includes/class-mdc-rest.php:139
-#: includes/class-mdc-rest.php:249 includes/class-mdc-rest.php:322
+#: includes/class-concourio-rest.php:61
+#: includes/class-concourio-rest.php:151
+#: includes/class-concourio-rest.php:162
+#: includes/class-concourio-rest.php:272
+#: includes/class-concourio-rest.php:345
 msgid "Giveaway not found."
 msgstr "Concours introuvable."
 
-#: includes/class-mdc-rest.php:147
+#: includes/class-concourio-rest.php:170
 msgid "Entry refused."
 msgstr "Participation refusée."
 
-#: includes/class-mdc-rest.php:150
+#: includes/class-concourio-rest.php:173
 msgid "Please wait a few seconds before entering."
 msgstr "Merci de patienter quelques secondes avant de participer."
 
-#: includes/class-mdc-rest.php:171
+#: includes/class-concourio-rest.php:194
 msgid "Temporary e-mail addresses are not accepted."
 msgstr "Les adresses e-mail temporaires ne sont pas acceptées."
 
-#: includes/class-mdc-rest.php:180
+#: includes/class-concourio-rest.php:203
 msgid "You have already entered this giveaway. We just sent you an e-mail with a link to get back to your entries."
 msgstr "Vous participez déjà à ce concours. Nous venons de vous envoyer un e-mail avec un lien pour retrouver vos participations."
 
-#: includes/class-mdc-rest.php:186
+#: includes/class-concourio-rest.php:209
 msgid "Too many entries from this connection. Please try again later."
 msgstr "Trop de participations depuis cette connexion. Réessayez plus tard."
 
-#: includes/class-mdc-rest.php:215
+#: includes/class-concourio-rest.php:238
 msgid "Your entry could not be saved. Please try again."
 msgstr "Impossible d’enregistrer votre participation. Réessayez."
 
-#: includes/class-mdc-rest.php:257 includes/class-mdc-rest.php:330
+#: includes/class-concourio-rest.php:280
+#: includes/class-concourio-rest.php:353
 msgid "Session expired: reload the page."
 msgstr "Session expirée : rechargez la page."
 
-#: includes/class-mdc-rest.php:261
+#: includes/class-concourio-rest.php:284
 msgid "Unknown action."
 msgstr "Action inconnue."
 
-#: includes/class-mdc-rest.php:270
+#: includes/class-concourio-rest.php:293
 msgid "This action is confirmed automatically when your friends enter."
 msgstr "Cette action se valide automatiquement quand vos amis participent."
 
-#: includes/class-mdc-rest.php:305
+#: includes/class-concourio-rest.php:328
 msgid "The newsletter sign-up did not work. Please try again in a few minutes."
 msgstr "L’inscription à la newsletter n’a pas fonctionné. Réessayez dans quelques minutes."
 
-#: includes/class-mdc-rest.php:334
+#: includes/class-concourio-rest.php:357
 msgid "No box to open today."
 msgstr "Aucune case à ouvrir aujourd’hui."
 
-#: includes/class-mdc-rest.php:347
+#: includes/class-concourio-rest.php:370
 msgid "This link is not valid."
 msgstr "Ce lien n’est pas valide."
 
-#: includes/class-mdc-rules.php:44
+#: includes/class-concourio-rules.php:44
 msgid "Organizer’s name (Settings)"
 msgstr "Nom de l’organisateur (Réglages)"
 
-#: includes/class-mdc-rules.php:45
+#: includes/class-concourio-rules.php:45
 msgid "Organizer’s address (Settings)"
 msgstr "Adresse de l’organisateur (Réglages)"
 
-#: includes/class-mdc-rules.php:46
+#: includes/class-concourio-rules.php:46
 msgid "Company number or legal status (Settings)"
 msgstr "SIRET, RCS ou statut (Réglages)"
 
-#: includes/class-mdc-rules.php:47
+#: includes/class-concourio-rules.php:47
 msgid "Contact e-mail (Settings)"
 msgstr "E-mail de contact (Réglages)"
 
-#: includes/class-mdc-rules.php:48
+#: includes/class-concourio-rules.php:48
 msgid "Site name"
 msgstr "Nom du site"
 
-#: includes/class-mdc-rules.php:49
+#: includes/class-concourio-rules.php:49
 msgid "Site address"
 msgstr "Adresse du site"
 
-#: includes/class-mdc-rules.php:51
+#: includes/class-concourio-rules.php:51
 msgid "Giveaway title"
 msgstr "Titre du concours"
 
-#: includes/class-mdc-rules.php:53
+#: includes/class-concourio-rules.php:53
 msgid "List of calendar prizes"
 msgstr "Liste des lots du calendrier"
 
-#: includes/class-mdc-rules.php:54
+#: includes/class-concourio-rules.php:54
 msgid "Start date and time"
 msgstr "Date et heure de début"
 
-#: includes/class-mdc-rules.php:55
+#: includes/class-concourio-rules.php:55
 msgid "End date and time"
 msgstr "Date et heure de fin"
 
-#: includes/class-mdc-rules.php:56
+#: includes/class-concourio-rules.php:56
 msgid "Number of winners per draw"
 msgstr "Nombre de gagnants par tirage"
 
-#: includes/class-mdc-rules.php:57
+#: includes/class-concourio-rules.php:57
 msgid "Allowed countries (“Countries” setting)"
 msgstr "Pays autorisés (paramètre « Pays »)"
 
-#: includes/class-mdc-rules.php:58
+#: includes/class-concourio-rules.php:58
 msgid "Residence condition: “living in France”…"
 msgstr "Condition de résidence : « résidant en France »…"
 
-#: includes/class-mdc-rules.php:139
+#: includes/class-concourio-rules.php:139
 msgid "regardless of their country of residence"
 msgstr "quel que soit son pays de résidence"
 
-#: includes/class-mdc-rules.php:142
+#: includes/class-concourio-rules.php:142
 msgid "living in France"
 msgstr "résidant en France"
 
 #. translators: %s: country.
-#: includes/class-mdc-rules.php:146
+#: includes/class-concourio-rules.php:146
 #, php-format
 msgid "living in the following country: %s"
 msgstr "résidant dans le pays suivant : %s"
 
 #. translators: %s: list of countries.
-#: includes/class-mdc-rules.php:149
+#: includes/class-concourio-rules.php:149
 #, php-format
 msgid "living in one of the following countries: %s"
 msgstr "résidant dans l’un des pays suivants : %s"
 
 #. translators: 1: date, 2: prize.
-#: includes/class-mdc-rules.php:161
+#: includes/class-concourio-rules.php:161
 #, php-format
 msgid "%1$s: %2$s"
 msgstr "%1$s : %2$s"
 
 #. translators: 1: date, 2: prize.
-#: includes/class-mdc-rules.php:161
+#: includes/class-concourio-rules.php:161
 msgid "surprise prize"
 msgstr "lot surprise"
 
-#: includes/class-mdc-rules.php:169
+#: includes/class-concourio-rules.php:169
 msgid "[organizer’s address]"
 msgstr "[adresse de l’organisateur]"
 
-#: includes/class-mdc-rules.php:170
+#: includes/class-concourio-rules.php:170
 msgid "[company number or legal status]"
 msgstr "[SIRET / RCS ou statut]"
 
-#: includes/class-mdc-rules.php:171
+#: includes/class-concourio-rules.php:171
 msgid "[contact e-mail]"
 msgstr "[e-mail de contact]"
 
-#: includes/class-mdc-rules.php:176
+#: includes/class-concourio-rules.php:176
 msgid "[prize value]"
 msgstr "[valeur du lot]"
 
-#: includes/class-mdc-rules.php:181
+#: includes/class-concourio-rules.php:181
 msgid "all countries"
 msgstr "tous pays"
 
-#: includes/class-mdc-rules.php:230
+#: includes/class-concourio-rules.php:230
 msgid "Article 1 – Organizer"
 msgstr "Article 1 – Organisateur"
 
-#: includes/class-mdc-rules.php:231
+#: includes/class-concourio-rules.php:231
 msgid "{organizer}, {company_id}, whose registered office is located at {address} (hereinafter “the Organizer”), is organizing on the {site} website ({site_url}) a free giveaway with no purchase necessary entitled “{prize}” (hereinafter “the Giveaway”), from {start_date} to {end_date}."
 msgstr "{organisateur}, {identifiant}, dont le siège est situé {adresse} (ci-après « l’Organisateur »), organise sur le site {site} ({url_site}) un jeu-concours gratuit et sans obligation d’achat intitulé « {lot} » (ci-après « le Jeu »), du {date_debut} au {date_fin} (heure de Paris)."
 
-#: includes/class-mdc-rules.php:232
+#: includes/class-concourio-rules.php:232
 msgid "This Giveaway is in no way organized, sponsored or managed by Facebook, Instagram, X, YouTube, TikTok, Pinterest, LinkedIn or Trustpilot, which cannot be held responsible for it. The information provided by participants is intended for the Organizer and not for these platforms."
 msgstr "Ce Jeu n’est ni organisé, ni parrainé, ni géré par Facebook, Instagram, X, YouTube, TikTok, Pinterest, LinkedIn ou Trustpilot, qui ne sauraient être tenus responsables de son déroulement. Les informations fournies par les participants sont destinées à l’Organisateur et non à ces plateformes."
 
-#: includes/class-mdc-rules.php:234
+#: includes/class-concourio-rules.php:234
 msgid "Article 2 – Eligibility"
 msgstr "Article 2 – Conditions de participation"
 
-#: includes/class-mdc-rules.php:235
+#: includes/class-concourio-rules.php:235
 msgid "The Giveaway is open to any adult individual {area}, with the exception of the employees of the Organizer and of the Giveaway’s partner companies, and their family members."
 msgstr "Le Jeu est ouvert à toute personne physique majeure {zone}, à l’exception des membres du personnel de l’Organisateur et des sociétés partenaires du Jeu, ainsi que des membres de leur famille."
 
-#: includes/class-mdc-rules.php:236
+#: includes/class-concourio-rules.php:236
 msgid "Entry is limited to one registration per person (same name, same e-mail address). Using several e-mail addresses, temporary addresses or any automated means leads to the participant’s exclusion."
 msgstr "La participation est limitée à une inscription par personne (même nom, même adresse e-mail). L’utilisation de plusieurs adresses e-mail, d’adresses temporaires ou de tout moyen automatisé entraîne l’exclusion du participant."
 
-#: includes/class-mdc-rules.php:238
+#: includes/class-concourio-rules.php:238
 msgid "Article 3 – How to enter"
 msgstr "Article 3 – Modalités de participation"
 
-#: includes/class-mdc-rules.php:240
+#: includes/class-concourio-rules.php:240
 msgid "The Giveaway takes the form of a calendar: each day of the Giveaway period has its own separate draw. To take part in a day’s draw, the participant must, on that day, sign up or open the box of the day on the Giveaway page ({contest_url}), giving their first name, last name and e-mail address, and accept these rules."
 msgstr "Le Jeu prend la forme d’un calendrier : chaque jour de la période du Jeu donne lieu à un tirage au sort distinct. Pour participer au tirage d’un jour, le participant doit, ce jour-là, s’inscrire ou ouvrir la case du jour depuis la page du Jeu ({url_concours}), en indiquant son prénom, son nom et son adresse e-mail, et accepter le présent règlement."
 
-#: includes/class-mdc-rules.php:242
+#: includes/class-concourio-rules.php:242
 msgid "To enter, simply fill in the form on the Giveaway page ({contest_url}) with your first name, last name and e-mail address, and accept these rules. Signing up gives one entry into the draw."
 msgstr "Pour participer, il suffit de remplir le formulaire présent sur la page du Jeu ({url_concours}) en indiquant son prénom, son nom et son adresse e-mail, et d’accepter le présent règlement. L’inscription donne droit à une participation au tirage au sort."
 
-#: includes/class-mdc-rules.php:244
+#: includes/class-concourio-rules.php:244
 msgid "Participants may, if they wish, complete optional actions (visit a page, follow an account, answer a question, invite friends, etc.) that give them extra entries and increase their chances of being drawn. Signing up to the newsletter is always optional and is never a condition of entry."
 msgstr "Le participant peut, s’il le souhaite, réaliser des actions facultatives (visiter une page, suivre un compte, répondre à une question, inviter des amis, etc.) qui lui rapportent des participations supplémentaires et augmentent ses chances d’être tiré au sort. L’inscription à la newsletter est toujours facultative et n’est jamais une condition de participation."
 
-#: includes/class-mdc-rules.php:245
+#: includes/class-concourio-rules.php:245
 msgid "Incomplete, incorrect or late entries are not taken into account."
 msgstr "Les participations incomplètes, erronées ou réalisées après la date de fin ne sont pas prises en compte."
 
-#: includes/class-mdc-rules.php:247
+#: includes/class-concourio-rules.php:247
 msgid "Article 4 – Prizes"
 msgstr "Article 4 – Dotation"
 
-#: includes/class-mdc-rules.php:249
+#: includes/class-concourio-rules.php:249
 msgid "One prize is up for grabs each day:"
 msgstr "Un lot est mis en jeu chaque jour :"
 
-#: includes/class-mdc-rules.php:252
+#: includes/class-concourio-rules.php:252
 msgid "The Giveaway prize is: {prize} ({value}), awarded to {winners_count} winner(s)."
 msgstr "Le Jeu est doté du lot suivant : {lot} ({valeur}), attribué à {nb_gagnants} gagnant(s)."
 
-#: includes/class-mdc-rules.php:254
+#: includes/class-concourio-rules.php:254
 msgid "Prizes cannot be exchanged, refunded or converted into cash. If a prize is unavailable, the Organizer reserves the right to replace it with a prize of equal or greater value."
 msgstr "Les lots ne peuvent être ni échangés, ni remboursés, ni convertis en argent. En cas d’indisponibilité, l’Organisateur se réserve le droit de remplacer un lot par un lot de valeur équivalente ou supérieure."
 
-#: includes/class-mdc-rules.php:256
+#: includes/class-concourio-rules.php:256
 msgid "Article 5 – Selection of winners"
 msgstr "Article 5 – Désignation des gagnants"
 
-#: includes/class-mdc-rules.php:258
+#: includes/class-concourio-rules.php:258
 msgid "Each day, a draw takes place among the participants who opened the box of the day. Each entry counts as one ticket: the more entries a participant has, the higher their chances of being drawn. A participant can only win one prize over the whole Giveaway."
 msgstr "Chaque jour, un tirage au sort est effectué parmi les participants ayant ouvert la case du jour. Chaque participation équivaut à un ticket : plus un participant cumule de participations, plus ses chances d’être tiré au sort sont élevées. Un même participant ne peut gagner qu’un seul lot sur l’ensemble du Jeu."
 
-#: includes/class-mdc-rules.php:260
+#: includes/class-concourio-rules.php:260
 msgid "A draw takes place after the end date of the Giveaway among valid entries. Each entry counts as one ticket: the more entries a participant has, the higher their chances of being drawn."
 msgstr "Un tirage au sort est effectué après la date de fin du Jeu parmi les participations valides. Chaque participation équivaut à un ticket : plus un participant cumule de participations, plus ses chances d’être tiré au sort sont élevées."
 
-#: includes/class-mdc-rules.php:262
+#: includes/class-concourio-rules.php:262
 msgid "The Organizer checks that each winner’s entry is valid before confirming their prize."
 msgstr "L’Organisateur vérifie la validité de la participation de chaque gagnant avant de confirmer son gain."
 
-#: includes/class-mdc-rules.php:265
+#: includes/class-concourio-rules.php:265
 msgid "Article 6 – Notification of winners and delivery of prizes"
 msgstr "Article 6 – Information des gagnants et remise des lots"
 
-#: includes/class-mdc-rules.php:266
+#: includes/class-concourio-rules.php:266
 msgid "Winners are notified by e-mail at the address given when signing up. It is up to participants to check their inbox, including their spam folder."
 msgstr "Les gagnants sont prévenus par e-mail, à l’adresse indiquée lors de l’inscription. Il appartient aux participants de surveiller leur boîte de réception, dossier des courriers indésirables compris."
 
-#: includes/class-mdc-rules.php:270
+#: includes/class-concourio-rules.php:270
 msgid "Prizes are sent by post, by the Organizer or directly by the partner brand, to the address given by the winner, which must be within the area defined in Article 2. When the partner brand sends the prize, the winner’s details are passed on to it for this sole purpose."
 msgstr "Les lots sont envoyés par voie postale, par l’Organisateur ou directement par la marque partenaire, à l’adresse indiquée par le gagnant, qui doit se trouver dans la zone définie à l’article 2. Lorsque la marque partenaire envoie le lot, les coordonnées du gagnant lui sont transmises dans ce seul but."
 
-#: includes/class-mdc-rules.php:271
+#: includes/class-concourio-rules.php:271
 msgid "The first name and initial of the winners’ last name may be published on the Giveaway page."
 msgstr "Le prénom et l’initiale du nom des gagnants peuvent être publiés sur la page du Jeu."
 
-#: includes/class-mdc-rules.php:273
+#: includes/class-concourio-rules.php:273
 msgid "Article 7 – Personal data"
 msgstr "Article 7 – Données personnelles"
 
-#: includes/class-mdc-rules.php:274
+#: includes/class-concourio-rules.php:274
 msgid "The data collected (first name, last name, e-mail address, answers to questions) are processed by the Organizer solely to run the Giveaway, select the winners and deliver their prizes. They are kept for no more than 12 months after the end of the Giveaway, then deleted. They are only used to send the newsletter with the participant’s express consent."
 msgstr "Les données collectées (prénom, nom, adresse e-mail, réponses aux questions) sont traitées par l’Organisateur dans le seul but de gérer le Jeu, de désigner les gagnants et de leur remettre leur lot. Elles sont conservées au plus 12 mois après la fin du Jeu, puis supprimées. Elles ne sont utilisées pour l’envoi de la newsletter qu’avec l’accord exprès du participant."
 
-#: includes/class-mdc-rules.php:275
+#: includes/class-concourio-rules.php:275
 msgid "In accordance with the General Data Protection Regulation (GDPR), each participant has the right to access, rectify, erase and object to the processing of their data, by writing to {contact_email}. They may also lodge a complaint with their data protection authority."
 msgstr "Conformément au Règlement général sur la protection des données (RGPD) et à la loi « Informatique et Libertés » du 6 janvier 1978 modifiée, chaque participant dispose d’un droit d’accès, de rectification, d’effacement et d’opposition, qu’il peut exercer en écrivant à {email_contact}. Il peut également introduire une réclamation auprès de la CNIL."
 
-#: includes/class-mdc-rules.php:277
+#: includes/class-concourio-rules.php:277
 msgid "Article 8 – Liability"
 msgstr "Article 8 – Responsabilité"
 
-#: includes/class-mdc-rules.php:278
+#: includes/class-concourio-rules.php:278
 msgid "The Organizer cannot be held responsible for any malfunction of the Internet, technical problem, or loss or delay of prizes by postal services. It reserves the right to shorten, extend, modify or cancel the Giveaway if circumstances so require, without incurring any liability."
 msgstr "L’Organisateur ne saurait être tenu responsable en cas de dysfonctionnement du réseau Internet, de problème technique, de perte ou de retard d’acheminement des lots par les services postaux. Il se réserve le droit d’écourter, de prolonger, de modifier ou d’annuler le Jeu si les circonstances l’exigent, sans que sa responsabilité puisse être engagée."
 
-#: includes/class-mdc-rules.php:279
+#: includes/class-concourio-rules.php:279
 msgid "Any fraud or attempted fraud leads to the cancellation of the entry and, where applicable, of the prize."
 msgstr "Toute fraude ou tentative de fraude entraîne l’annulation de la participation et, le cas échéant, du gain."
 
-#: includes/class-mdc-rules.php:281
+#: includes/class-concourio-rules.php:281
 msgid "Article 9 – Rules and disputes"
 msgstr "Article 9 – Règlement et litiges"
 
-#: includes/class-mdc-rules.php:282
+#: includes/class-concourio-rules.php:282
 msgid "Taking part in the Giveaway implies full acceptance of these rules, which can be consulted free of charge on the Giveaway page. These rules are governed by the law of the Organizer’s country. Any complaint must be sent in writing to the Organizer ({contact_email}) no later than 30 days after the end of the Giveaway. Failing an amicable agreement, the dispute will be submitted to the competent courts."
 msgstr "La participation au Jeu implique l’acceptation pleine et entière du présent règlement, consultable gratuitement sur la page du Jeu. Le présent règlement est soumis au droit français. Toute réclamation doit être adressée par écrit à l’Organisateur ({email_contact}) au plus tard 30 jours après la fin du Jeu. À défaut d’accord amiable, le litige sera soumis aux tribunaux compétents."
 
@@ -2354,56 +2394,56 @@ msgstr "Activez JavaScript pour participer à ce concours."
 msgid "Giveaway open to residents of: %s."
 msgstr "Concours réservé aux résidents de : %s."
 
-#: includes/class-mdc-admin.php:1637
+#: includes/class-concourio-admin.php:1637
 msgid "Winners"
 msgstr "Gagnants"
 
-#: includes/class-mdc-admin.php:1638
+#: includes/class-concourio-admin.php:1638
 msgid "Used in the rules, with the tags {reply_delay} and {politeness} (already included in the rules template). Changes apply at once to every giveaway whose rules use these tags."
 msgstr "Utilisé dans les règlements, avec les balises {delai_reponse} et {politesse} (déjà présentes dans le modèle de règlement). Une modification s’applique aussitôt à tous les concours dont le règlement contient ces balises."
 
-#: includes/class-mdc-admin.php:1640
+#: includes/class-concourio-admin.php:1640
 msgid "Time to reply"
 msgstr "Délai de réponse"
 
-#: includes/class-mdc-admin.php:1642
+#: includes/class-concourio-admin.php:1642
 msgid "Unit"
 msgstr "Unité"
 
-#: includes/class-mdc-admin.php:1644
+#: includes/class-concourio-admin.php:1644
 msgid "hours"
 msgstr "heures"
 
-#: includes/class-mdc-admin.php:1646
+#: includes/class-concourio-admin.php:1646
 msgid "Time the winner has to reply to the e-mail announcing their win and give their postal address. After that, another participant is drawn. A few days is common; avoid less than 48 hours, as many people do not check their e-mail every day."
 msgstr "Temps laissé au gagnant pour répondre à l’e-mail qui lui annonce son gain et donner son adresse postale. Passé ce délai, un autre participant est tiré au sort. Quelques jours, c’est l’usage. Évitez de descendre sous 48 heures : beaucoup de gens ne consultent pas leurs e-mails tous les jours."
 
-#: includes/class-mdc-admin.php:1647
+#: includes/class-concourio-admin.php:1647
 msgid "Politeness clause"
 msgstr "Clause de politesse"
 
-#: includes/class-mdc-admin.php:1648
+#: includes/class-concourio-admin.php:1648
 msgid "Require a hello and a thank you in the winner’s reply"
 msgstr "Exiger un bonjour et un merci dans la réponse du gagnant"
 
-#: includes/class-mdc-admin.php:1649
+#: includes/class-concourio-admin.php:1649
 msgid "Some participants enter dozens of giveaways a day and reply with nothing but their address, sometimes copied and pasted. With this option, the rules state that the winner’s reply must include a greeting and a word of thanks, otherwise the prize goes to another participant. It rewards those who are genuinely happy to win, and reminds everyone that a giveaway takes time (and often money) to organize. The criterion is simple and easy to check: there is a hello and a thank you, or there is not. You do not have to judge the tone."
 msgstr "Certains participants jouent à des dizaines de concours par jour et répondent avec leur adresse pour seul message, parfois en copier-coller. Avec cette option, le règlement précise que la réponse du gagnant doit contenir une formule de salutation et un remerciement, faute de quoi le lot revient à un autre participant. Vous récompensez ceux qui sont vraiment contents de gagner, et vous rappelez au passage qu’un concours demande du temps (et souvent de l’argent) à organiser. Le critère est simple à vérifier : il y a un bonjour et un merci, ou il n’y en a pas. Vous n’avez pas à juger le ton."
 
-#: includes/class-mdc-admin.php:1650
+#: includes/class-concourio-admin.php:1650
 msgid "Tip: in your e-mail to the winner, add a link to the rules and ask them to reply “as set out in the rules”."
 msgstr "Conseil : dans votre e-mail au gagnant, ajoutez le lien vers le règlement et demandez-lui de répondre « selon les modalités du règlement »."
 
-#: includes/class-mdc-rules.php:59
+#: includes/class-concourio-rules.php:59
 msgid "Time the winner has to reply (Settings)"
 msgstr "Délai de réponse du gagnant (Réglages)"
 
-#: includes/class-mdc-rules.php:60
+#: includes/class-concourio-rules.php:60
 msgid "Politeness clause, if enabled in Settings (on its own line)"
 msgstr "Clause de politesse, si elle est activée dans les Réglages (seule sur sa ligne)"
 
 #. translators: %d: number of hours.
-#: includes/class-mdc-rules.php:103
+#: includes/class-concourio-rules.php:103
 #, php-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -2411,96 +2451,91 @@ msgstr[0] "%d heure"
 msgstr[1] "%d heures"
 
 #. translators: %d: number of days.
-#: includes/class-mdc-rules.php:106
+#: includes/class-concourio-rules.php:106
 #, php-format
 msgid "%d day"
 msgid_plural "%d days"
 msgstr[0] "%d jour"
 msgstr[1] "%d jours"
 
-#: includes/class-mdc-rules.php:114
+#: includes/class-concourio-rules.php:114
 msgid "The reply must also include a greeting (for example “Hello”) and a word of thanks (for example “Thank you”). A reply without them is treated as incomplete."
 msgstr "La réponse doit aussi contenir une formule de salutation (par exemple « Bonjour ») et une formule de remerciement (par exemple « Merci »). Sans elles, la réponse est considérée comme incomplète."
 
-#: includes/class-mdc-rules.php:115
+#: includes/class-concourio-rules.php:115
 msgid "Why ask for a hello and a thank you? Behind every giveaway, there are prizes to find, discussions with partners, winners to follow up and sometimes shipping paid by the Organizer. A friendly word in return is all we ask!"
 msgstr "Pourquoi un bonjour et un merci ? Derrière chaque concours, il y a des lots à trouver, des échanges avec les partenaires, le suivi des gagnants, et parfois l’envoi du colis aux frais de l’Organisateur. Un petit mot sympa en retour, c’est tout ce qu’on vous demande !"
 
-#: includes/class-mdc-rules.php:267
+#: includes/class-concourio-rules.php:267
 msgid "To claim their prize, the winner must reply to this e-mail within {reply_delay} of it being sent, giving their first name, last name and full postal address."
 msgstr "Pour valider son lot, le gagnant doit répondre à cet e-mail dans un délai de {delai_reponse} à compter de son envoi, en indiquant ses nom, prénom et adresse postale complète."
 
-#: includes/class-mdc-rules.php:269
+#: includes/class-concourio-rules.php:269
 msgid "If no reply is received within this period, or if the reply is incomplete, the prize is considered unclaimed. The winner then loses their prize, without any compensation, and a new draw takes place among the other participants in the same draw, under the same conditions. After three draws without a valid reply, the Organizer may keep the prize or put it back into play in a later giveaway."
 msgstr "Sans réponse dans ce délai, ou si la réponse est incomplète, le lot est considéré comme non réclamé. Le gagnant perd alors son gain, sans aucune contrepartie, et un nouveau tirage au sort a lieu parmi les autres participants du même tirage, aux mêmes conditions. Après trois tirages sans réponse valable, l’Organisateur peut conserver le lot ou le remettre en jeu lors d’un prochain concours."
 
-#: includes/class-mdc-admin.php:1643
+#: includes/class-concourio-admin.php:1643
 msgid "days"
 msgstr "jours"
 
-#. Plugin URI of the plugin
-#: md-concours.php
-msgid "https://github.com/cedriclocqueneux/md-concours"
-msgstr ""
-
 #. Author URI of the plugin
-#: md-concours.php
+#: concourio.php
 msgid "https://www.maison-et-domotique.com/"
 msgstr ""
 
-#: includes/class-mdc-admin.php:621
+#: includes/class-concourio-admin.php:621
 msgid "See what this participant did"
 msgstr "Voir ce que ce participant a fait"
 
-#: includes/class-mdc-admin.php:981
+#: includes/class-concourio-admin.php:981
 msgid "Statistics"
 msgstr "Statistiques"
 
-#: includes/class-mdc-admin.php:986
+#: includes/class-concourio-admin.php:986
 msgid "Came through a friend"
 msgstr "Venus par un ami"
 
-#: includes/class-mdc-admin.php:991
+#: includes/class-concourio-admin.php:991
 msgid "Entries per participant"
 msgstr "Participations par participant"
 
-#: includes/class-mdc-admin.php:994
+#: includes/class-concourio-admin.php:994
 msgid "Action"
 msgstr "Action"
 
-#: includes/class-mdc-admin.php:994
+#: includes/class-concourio-admin.php:994
 msgid "Participants who did it"
 msgstr "Participants qui l’ont faite"
 
 #. translators: %s: average number of boxes opened.
-#: includes/class-mdc-admin.php:997
+#: includes/class-concourio-admin.php:997
 #, php-format
 msgid "average %s boxes"
 msgstr "en moyenne %s cases"
 
-#: includes/class-mdc-admin.php:998
+#: includes/class-concourio-admin.php:998
 msgid "Opened at least one box"
 msgstr "Ont ouvert au moins une case"
 
 #. translators: %d: number of friends.
-#: includes/class-mdc-admin.php:1009
+#: includes/class-concourio-admin.php:1009
 #, php-format
 msgid "%d friend signed up"
 msgid_plural "%d friends signed up"
 msgstr[0] "%d ami inscrit"
 msgstr[1] "%d amis inscrits"
 
-#: includes/class-mdc-admin.php:1088
+#: includes/class-concourio-admin.php:1088
 msgid "Sign-up"
 msgstr "Inscription"
 
-#: includes/class-mdc-admin.php:1093
+#: includes/class-concourio-admin.php:1093
 msgctxt "short day format"
 msgid "M j"
 msgstr "j M"
 
 #. translators: 1: number of boxes, 2: list of days.
-#: includes/class-mdc-admin.php:1098
+#: includes/class-concourio-admin.php:1098
 #, php-format
 msgid "%1$d box opened: %2$s"
 msgid_plural "%1$d boxes opened: %2$s"
@@ -2508,41 +2543,42 @@ msgstr[0] "%1$d case ouverte : %2$s"
 msgstr[1] "%1$d cases ouvertes : %2$s"
 
 #. translators: %s: list of friends.
-#: includes/class-mdc-admin.php:1113
+#: includes/class-concourio-admin.php:1113
 #, php-format
 msgid "friends: %s"
 msgstr "amis : %s"
 
-#: includes/class-mdc-admin.php:1146
+#: includes/class-concourio-admin.php:1146
 msgid "Signed up from:"
 msgstr "Inscrit depuis :"
 
-#: includes/class-mdc-admin.php:1151
+#: includes/class-concourio-admin.php:1151
 msgid "Invited by:"
 msgstr "Invité par :"
 
 #. translators: %s: list of actions done.
-#: includes/class-mdc-admin.php:1157
+#: includes/class-concourio-admin.php:1157
 #, php-format
 msgid "Done: %s"
 msgstr "Fait : %s"
 
 #. translators: %s: list of actions done.
-#: includes/class-mdc-admin.php:1157
+#: includes/class-concourio-admin.php:1157
 msgid "No bonus action yet"
 msgstr "Aucune action bonus pour l’instant"
 
-#: includes/class-mdc-admin.php:612 includes/class-mdc-admin.php:1041
-#: includes/class-mdc-admin.php:1364
+#: includes/class-concourio-admin.php:612
+#: includes/class-concourio-admin.php:1041
+#: includes/class-concourio-admin.php:1364
 msgid "Origin"
 msgstr "Origine"
 
-#: includes/class-mdc-admin.php:682
+#: includes/class-concourio-admin.php:682
 msgid "Came from a giveaway listing site (see Settings → Giveaway sites)."
 msgstr "Venu d’un site de concours (voir Réglages → Sites de concours)."
 
 #. translators: %d: number of other giveaways.
-#: includes/class-mdc-admin.php:699
+#: includes/class-concourio-admin.php:699
 #, php-format
 msgid "Entered %d other giveaway"
 msgid_plural "Entered %d other giveaways"
@@ -2550,7 +2586,7 @@ msgstr[0] "A participé à %d autre concours"
 msgstr[1] "A participé à %d autres concours"
 
 #. translators: %d: number of comments.
-#: includes/class-mdc-admin.php:703
+#: includes/class-concourio-admin.php:703
 #, php-format
 msgid "%d comment on the site"
 msgid_plural "%d comments on the site"
@@ -2558,127 +2594,154 @@ msgstr[0] "%d commentaire sur le site"
 msgstr[1] "%d commentaires sur le site"
 
 #. translators: %s: date.
-#: includes/class-mdc-admin.php:710
+#: includes/class-concourio-admin.php:710
 #, php-format
 msgid "Newsletter subscriber since %s"
 msgstr "Abonné à la newsletter depuis le %s"
 
-#: includes/class-mdc-admin.php:714
+#: includes/class-concourio-admin.php:714
 msgid "Invited by a participant"
 msgstr "Invité par un participant"
 
-#: includes/class-mdc-admin.php:717
+#: includes/class-concourio-admin.php:717
 msgid "No sign of loyalty yet"
 msgstr "Aucun signe de fidélité pour l’instant"
 
-#: includes/class-mdc-admin.php:1036
+#: includes/class-concourio-admin.php:1036
 msgid "Where participants come from"
 msgstr "D’où viennent les participants"
 
 #. translators: 1: number of participants, 2: percentage.
-#: includes/class-mdc-admin.php:1039
+#: includes/class-concourio-admin.php:1039
 #, php-format
 msgid "%1$d from giveaway sites (%2$d %%)"
 msgstr "%1$d venus de sites de concours (%2$d %%)"
 
-#: includes/class-mdc-admin.php:1043
+#: includes/class-concourio-admin.php:1043
 msgid "Not recorded (before version 1.7)"
 msgstr "Non enregistrée (avant la version 1.7)"
 
-#: includes/class-mdc-admin.php:1047
+#: includes/class-concourio-admin.php:1047
 msgid "The origin is the site visitors came from before arriving on the giveaway page, or the utm_source of a tracked link (e.g. ?utm_source=newsletter). Some sites and apps hide it: those visitors count as “Direct / unknown”."
 msgstr "L’origine est le site d’où vient le visiteur avant d’arriver sur la page du concours, ou le utm_source d’un lien suivi (par exemple ?utm_source=newsletter). Certains sites et applications la masquent : ces visiteurs sont comptés en « Direct / inconnue »."
 
-#: includes/class-mdc-admin.php:1143
+#: includes/class-concourio-admin.php:1143
 msgid "Origin:"
 msgstr "Origine :"
 
-#: includes/class-mdc-admin.php:1402
+#: includes/class-concourio-admin.php:1402
 msgid "(giveaway site)"
 msgstr "(site de concours)"
 
-#: includes/class-mdc-admin.php:1683
+#: includes/class-concourio-admin.php:1683
 msgid "Giveaway sites"
 msgstr "Sites de concours"
 
-#: includes/class-mdc-admin.php:1685
+#: includes/class-concourio-admin.php:1685
 msgid "Words that identify giveaway listing sites in the participants’ origin, separated by commas (e.g. concours, reflexemedia). Matching origins are shown in red in the list of participants. This is only information: every participant still takes part in the draw."
 msgstr "Mots qui identifient les sites de concours dans l’origine des participants, séparés par des virgules (par exemple concours, reflexemedia). Les origines correspondantes s’affichent en rouge dans la liste des participants. C’est une simple information : tous les participants restent dans le tirage."
 
-#: includes/class-mdc-participants.php:67
+#: includes/class-concourio-participants.php:67
 msgid "Direct / unknown"
 msgstr "Direct / inconnue"
 
 #. translators: %s: campaign source, e.g. newsletter.
-#: includes/class-mdc-participants.php:71
+#: includes/class-concourio-participants.php:71
 #, php-format
 msgid "%s (tracked link)"
 msgstr "%s (lien suivi)"
 
-#: includes/class-mdc-admin.php:244
+#: includes/class-concourio-admin.php:244
 msgid "Excluded from the draw"
 msgstr "Exclus du tirage"
 
-#: includes/class-mdc-admin.php:246
+#: includes/class-concourio-admin.php:246
 msgid "Participants who came from a giveaway listing site"
 msgstr "Les participants venus d’un site de concours"
 
-#: includes/class-mdc-admin.php:247
+#: includes/class-concourio-admin.php:247
 msgid "Participants whose connection is outside the giveaway countries"
 msgstr "Les participants dont la connexion est hors des pays du concours"
 
-#: includes/class-mdc-admin.php:248
+#: includes/class-concourio-admin.php:248
 msgid "These participants can still enter, but the draw will not suggest them. Giveaway sites are the keywords set in Settings; the country only applies if the giveaway is restricted to certain countries, and participants whose country is unknown are kept. You can change these options again when drawing."
 msgstr "Ces participants peuvent toujours s’inscrire, mais le tirage ne les proposera pas. Les sites de concours sont ceux des mots-clés des Réglages ; le pays ne compte que si le concours est réservé à certains pays, et les participants dont le pays est inconnu sont gardés. Vous pourrez encore changer ces options au moment du tirage."
 
 #. translators: %s: rules tag.
-#: includes/class-mdc-admin.php:249
+#: includes/class-concourio-admin.php:249
 #, php-format
 msgid "Announce it in the rules: the %s tag adds the matching clause (it is in the rules template)."
 msgstr "Annoncez-le dans le règlement : la balise %s ajoute la clause correspondante (elle est dans le modèle de règlement)."
 
 #. translators: %s: exclusions applied, e.g. "giveaway sites excluded".
-#: includes/class-mdc-admin.php:777
+#: includes/class-concourio-admin.php:777
 #, php-format
 msgid "Draw made with: %s."
 msgstr "Tirage effectué avec : %s."
 
-#: includes/class-mdc-admin.php:791
+#: includes/class-concourio-admin.php:791
 msgid "Exclude giveaway sites"
 msgstr "Exclure les sites de concours"
 
-#: includes/class-mdc-admin.php:793
+#: includes/class-concourio-admin.php:793
 msgid "Exclude participants outside the area"
 msgstr "Exclure les participants hors zone"
 
 #. translators: %d: number of participants excluded by the giveaway settings.
-#: includes/class-mdc-admin.php:802
+#: includes/class-concourio-admin.php:802
 #, php-format
 msgid "(%d excluded by the giveaway settings)"
 msgid_plural "(%d excluded by the giveaway settings)"
 msgstr[0] "(%d exclu par les paramètres du concours)"
 msgstr[1] "(%d exclus par les paramètres du concours)"
 
-#: includes/class-mdc-admin.php:883
+#: includes/class-concourio-admin.php:883
 msgid "giveaway sites excluded"
 msgstr "sites de concours exclus"
 
-#: includes/class-mdc-admin.php:886
+#: includes/class-concourio-admin.php:886
 msgid "outside the area excluded"
 msgstr "hors zone exclus"
 
-#: includes/class-mdc-rules.php:61
+#: includes/class-concourio-rules.php:61
 msgid "Draw exclusions, if enabled in the giveaway settings (on its own line)"
 msgstr "Exclusions du tirage, si elles sont activées dans les paramètres du concours (seule sur sa ligne)"
 
 #. translators: %s: site name.
-#: includes/class-mdc-rules.php:123
+#: includes/class-concourio-rules.php:123
 #, php-format
 msgid "Entries coming from websites, forums or newsletters that list giveaways are not taken into account in the draw: the Organizer wishes to reward the readers of %s."
 msgstr "Les participations provenant de sites, forums ou lettres d’information recensant des jeux-concours ne sont pas prises en compte pour le tirage au sort : l’Organisateur souhaite récompenser les lecteurs de %s."
 
 #. translators: %s: allowed countries.
-#: includes/class-mdc-rules.php:127
+#: includes/class-concourio-rules.php:127
 #, php-format
 msgid "Only entries made from a connection located in the Giveaway area (%s), as determined from the IP address, are taken into account in the draw."
 msgstr "Seules les participations effectuées depuis une connexion située dans la zone du Jeu (%s), déterminée d’après l’adresse IP, sont prises en compte pour le tirage au sort."
+
+#. Plugin Name of the plugin
+#: concourio.php
+msgid "Concourio"
+msgstr "Concourio"
+
+#. Plugin URI of the plugin
+#: concourio.php
+msgid "https://github.com/cedriclocqueneux/concourio"
+msgstr ""
+
+#. Description of the plugin
+#: concourio.php
+msgid "Giveaways, prize draws and advent calendars on your own site: bonus actions (social networks, referrals, questions, polls), newsletter sign-up (Brevo, Mailchimp), manual draw, rules template, country warning. Can take over old RafflePress giveaway shortcodes."
+msgstr "Concours, tirages au sort et calendriers de l’Avent sur votre propre site : actions bonus (réseaux sociaux, parrainage, questions, sondages), inscription à la newsletter (Brevo, Mailchimp), tirage manuel, modèle de règlement, avertissement de pays. Peut reprendre les codes courts des anciens concours RafflePress."
+
+#: includes/class-concourio-geo.php:233
+msgid "concourio_pre_country filter"
+msgstr "filtre concourio_pre_country"
+
+#: includes/class-concourio-migrate.php:55
+msgid "Concourio replaces MD Concours, its former name. Deactivate and delete MD Concours: your giveaways, participants and settings are then taken over by Concourio."
+msgstr "Concourio remplace MD Concours, son ancien nom. Désactivez puis supprimez MD Concours : vos concours, participants et réglages sont alors repris par Concourio."
+
+#: includes/class-concourio-promo-widget.php:12
+msgid "Concourio – giveaway promotion"
+msgstr "Concourio – mise en avant d’un concours"

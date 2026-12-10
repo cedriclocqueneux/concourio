@@ -1,8 +1,8 @@
-/* MD Concours – widget public. Aucune dépendance. */
+/* Concourio – widget public. Aucune dépendance. */
 (function () {
 	'use strict';
 
-	var CONF = window.MDC_FRONT || {};
+	var CONF = window.CONCOURIO_FRONT || {};
 	var API = String(CONF.api || '').replace(/\/$/, '');
 	var enc = encodeURIComponent;
 

@@ -2,23 +2,23 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Widget « MD Concours – mise en avant » (Apparence › Widgets), pour la barre latérale.
+ * Widget « Concourio – mise en avant » (Apparence › Widgets), pour la barre latérale.
  */
-class MD_Concours_Promo_Widget extends WP_Widget {
+class Concourio_Promo_Widget extends WP_Widget {
 
 	public function __construct() {
 		parent::__construct(
-			'mdc_promo',
-			__( 'MD Concours – giveaway promotion', 'md-concours' ),
+			'concourio_promo',
+			__( 'Concourio – giveaway promotion', 'concourio' ),
 			array(
-				'description'                 => __( 'Makes people want to enter a giveaway: image, prize, countdown and button to the giveaway page.', 'md-concours' ),
+				'description'                 => __( 'Makes people want to enter a giveaway: image, prize, countdown and button to the giveaway page.', 'concourio' ),
 				'customize_selective_refresh' => true,
 			)
 		);
 	}
 
 	public function widget( $args, $instance ) {
-		$html = MD_Concours_Promo::render(
+		$html = Concourio_Promo::render(
 			array(
 				'id'     => isset( $instance['contest'] ) ? $instance['contest'] : 'auto',
 				'layout' => isset( $instance['layout'] ) ? $instance['layout'] : 'card',
@@ -48,29 +48,29 @@ class MD_Concours_Promo_Widget extends WP_Widget {
 		);
 		?>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Widget title (optional)', 'md-concours' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Widget title (optional)', 'concourio' ); ?></label>
 			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $instance['title'] ); ?>">
 		</p>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'contest' ) ); ?>"><?php esc_html_e( 'Giveaway', 'md-concours' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'contest' ) ); ?>"><?php esc_html_e( 'Giveaway', 'concourio' ); ?></label>
 			<select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'contest' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'contest' ) ); ?>">
-				<?php foreach ( MD_Concours_Promo::choices() as $c ) : ?>
+				<?php foreach ( Concourio_Promo::choices() as $c ) : ?>
 					<option value="<?php echo esc_attr( $c['value'] ); ?>" <?php selected( (string) $instance['contest'], $c['value'] ); ?>><?php echo esc_html( $c['label'] ); ?></option>
 				<?php endforeach; ?>
 			</select>
 		</p>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'layout' ) ); ?>"><?php esc_html_e( 'Format', 'md-concours' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'layout' ) ); ?>"><?php esc_html_e( 'Format', 'concourio' ); ?></label>
 			<select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'layout' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'layout' ) ); ?>">
-				<option value="card" <?php selected( $instance['layout'], 'card' ); ?>><?php esc_html_e( 'Card (sidebar)', 'md-concours' ); ?></option>
-				<option value="banner" <?php selected( $instance['layout'], 'banner' ); ?>><?php esc_html_e( 'Wide banner (home page)', 'md-concours' ); ?></option>
+				<option value="card" <?php selected( $instance['layout'], 'card' ); ?>><?php esc_html_e( 'Card (sidebar)', 'concourio' ); ?></option>
+				<option value="banner" <?php selected( $instance['layout'], 'banner' ); ?>><?php esc_html_e( 'Wide banner (home page)', 'concourio' ); ?></option>
 			</select>
 		</p>
 		<p>
-			<label for="<?php echo esc_attr( $this->get_field_id( 'button' ) ); ?>"><?php esc_html_e( 'Button text (optional)', 'md-concours' ); ?></label>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'button' ) ); ?>"><?php esc_html_e( 'Button text (optional)', 'concourio' ); ?></label>
 			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'button' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'button' ) ); ?>" type="text" value="<?php echo esc_attr( $instance['button'] ); ?>">
 		</p>
-		<p class="description"><?php esc_html_e( 'With “Automatic”, the widget shows the giveaway currently running and disappears when there is none.', 'md-concours' ); ?></p>
+		<p class="description"><?php esc_html_e( 'With “Automatic”, the widget shows the giveaway currently running and disappears when there is none.', 'concourio' ); ?></p>
 		<?php
 	}
 

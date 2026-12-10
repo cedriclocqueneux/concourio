@@ -1,16 +1,16 @@
-/* MD Concours – bloc « Mise en avant d'un concours » (éditeur). Sans compilation. */
+/* Concourio – bloc « Mise en avant d'un concours » (éditeur). Sans compilation. */
 (function (wp) {
 	'use strict';
 	if (!wp || !wp.blocks) { return; }
 	var el = wp.element.createElement;
-	var D = window.MDC_PROMO_BLOCK || { contests: [], i18n: {} };
+	var D = window.CONCOURIO_PROMO_BLOCK || { contests: [], i18n: {} };
 	var T = D.i18n || {};
 	var Inspector = wp.blockEditor.InspectorControls;
 	var useBlockProps = wp.blockEditor.useBlockProps;
 	var C = wp.components;
 	var SSR = wp.serverSideRender;
 
-	wp.blocks.registerBlockType('md-concours/promo', {
+	wp.blocks.registerBlockType('concourio/promo', {
 		apiVersion: 2,
 		title: T.title || 'Giveaway promotion',
 		description: T.description || '',
@@ -33,7 +33,7 @@
 						el(C.TextControl, { key: 'b', label: T.button, value: a.button, onChange: function (v) { set({ button: v }); } })
 					])
 				),
-				el(C.Disabled, { key: 'p' }, el(SSR, { block: 'md-concours/promo', attributes: a }))
+				el(C.Disabled, { key: 'p' }, el(SSR, { block: 'concourio/promo', attributes: a }))
 			]);
 		},
 		save: function () { return null; }

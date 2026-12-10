@@ -1,13 +1,15 @@
-# MD Concours
+# Concourio (anciennement MD Concours)
+
+**Passage de MD Concours à Concourio (2.0) :** installer Concourio puis l’activer. MD Concours est désactivée automatiquement et ses données (concours, participants, réglages, widgets, codes courts `[md_concours]` des articles, bloc de mise en avant) sont reprises au chargement suivant. On peut ensuite supprimer MD Concours. Les constantes `MD_CONCOURS_BREVO_API_KEY` / `MD_CONCOURS_MAILCHIMP_API_KEY` du `wp-config.php` restent reconnues (nouveaux noms : `CONCOURIO_…`). Les crochets (hooks) s’appellent désormais `concourio_*`.
 
 Extension WordPress de concours et tirages au sort, utilisable sur n’importe quel site. Elle remplace RafflePress.
 
 ## Installation
 
-1. Extensions → Ajouter → Téléverser `md-concours.zip`, puis activer.
+1. Extensions → Ajouter → Téléverser `concourio.zip`, puis activer.
 2. Concours → Réglages : couleur principale, organisateur, délai de réponse du gagnant et clause de politesse, clés API Brevo et/ou Mailchimp, anti-triche, durée de conservation des données.
 3. Concours → Nouveau concours : titre (le lot), description, image mise en avant, dates, actions bonus.
-4. Copier le code court affiché à droite (`[md_concours id="123"]`) dans un article ou une page, avec le bloc « Code court ».
+4. Copier le code court affiché à droite (`[concourio id="123"]`) dans un article ou une page, avec le bloc « Code court ».
 
 Plusieurs concours peuvent tourner en même temps, et sur une même page.
 
@@ -71,15 +73,15 @@ Dans les paramètres du concours, « Réserver le concours à certains pays » p
 - le pied du concours indique toujours « Concours réservé aux résidents de : … » ;
 - le pays supposé de chaque participant est enregistré à l’inscription et affiché dans la liste des participants, les tirages et l’export, avec la mention « hors zone » si besoin.
 
-Sources du pays, dans l’ordre : filtre `md_concours_pre_country`, en-tête du CDN ou du serveur (Cloudflare `CF-IPCountry`, CloudFront, mod_geoip…), puis base locale gratuite « IP to Country Lite » de DB-IP.com (licence CC BY 4.0) à télécharger dans Concours → Réglages → Géolocalisation, mise à jour automatique chaque mois. Aucune adresse IP n’est envoyée à un service extérieur. Ce n’est qu’une indication : un en-tête peut être falsifié et un VPN change le pays apparent.
+Sources du pays, dans l’ordre : filtre `concourio_pre_country`, en-tête du CDN ou du serveur (Cloudflare `CF-IPCountry`, CloudFront, mod_geoip…), puis base locale gratuite « IP to Country Lite » de DB-IP.com (licence CC BY 4.0) à télécharger dans Concours → Réglages → Géolocalisation, mise à jour automatique chaque mois. Aucune adresse IP n’est envoyée à un service extérieur. Ce n’est qu’une indication : un en-tête peut être falsifié et un VPN change le pays apparent.
 
 ## Mettre un concours en avant (accueil, barre latérale)
 
 Une carte sombre qui donne envie de participer : image mise en avant, titre, lot (ou « Aujourd’hui (jour 4) : … » pour un calendrier), nombre de participants, compte à rebours en direct et gros bouton « Je participe » vers la page du concours. Deux formats : grand bandeau (page d’accueil) ou carte (barre latérale).
 
 - **Bloc** « Mise en avant d’un concours » dans l’éditeur (catégorie Widgets).
-- **Widget** « MD Concours – mise en avant » dans Apparence → Widgets.
-- **Code court** `[md_concours_promo id="auto" layout="banner"]` (`layout="card"` pour la carte, `button="…"` pour changer le texte du bouton).
+- **Widget** « Concourio – mise en avant » dans Apparence → Widgets.
+- **Code court** `[concourio_promo id="auto" layout="banner"]` (`layout="card"` pour la carte, `button="…"` pour changer le texte du bouton).
 
 Avec « Automatique » (`id="auto"`), la carte affiche le concours en cours qui se termine le plus tôt, et disparaît quand il n’y en a aucun : on peut la laisser en place en permanence. Le lien mène à la « Page du concours » des paramètres, ou à défaut au dernier contenu publié qui contient le concours. Concours terminé : bouton « Voir les résultats ».
 
@@ -95,9 +97,9 @@ refus des e-mails jetables, détection des doublons Gmail (points et `+alias`), 
 
 ## Langues
 
-L’extension est traduisible (domaine `md-concours`). Les textes sources sont en anglais ; la traduction française est fournie dans `languages/` et sert aussi pour fr_BE, fr_CA, fr_CH… Sur un site dans une autre langue, l’extension s’affiche en anglais.
+L’extension est traduisible (domaine `concourio`). Les textes sources sont en anglais. Une fois l’extension publiée sur WordPress.org, les traductions arrivent de translate.wordpress.org. En attendant, la traduction française se trouve dans `languages/concourio-fr_FR.mo` (dans le dépôt, pas dans le zip) : la copier dans `wp-content/languages/plugins/`.
 
-- Ajouter une langue : traduire `languages/md-concours.pot` avec Loco Translate ou Poedit, puis placer `md-concours-{locale}.mo` dans `wp-content/languages/plugins/` (prioritaire, conservé lors des mises à jour).
+- Ajouter une langue : traduire `languages/concourio.pot` avec Loco Translate ou Poedit, puis placer `concourio-{locale}.mo` dans `wp-content/languages/plugins/` (conservé lors des mises à jour).
 - Les noms de pays suivent la langue du site (extension PHP intl ; à défaut, listes française et anglaise incluses).
 - Sites multilingues (Polylang, WPML, TranslatePress) : le widget, les messages d’erreur et les e-mails envoyés au participant sont dans la langue de la page où le concours est affiché. Le contenu du concours (titre, description, titres des actions, règlement) est celui que vous saisissez : pour plusieurs langues, créez un concours par langue, ou un concours unique rédigé dans une langue.
 - Les concours, actions et règlements déjà enregistrés gardent leur texte : seuls les textes de l’interface changent de langue.
@@ -105,9 +107,9 @@ L’extension est traduisible (domaine `md-concours`). Les textes sources sont e
 ## Compatibilité
 
 - Fonctionne avec le cache de page (WP Rocket, Cloudflare…) : rien ne dépend des cookies ni des nonces. Les CSS et JS ne sont chargés que sur les pages qui contiennent un concours.
-- **WP Rocket** : si « Retarder l’exécution du JavaScript » est activé, ajouter `md-concours/assets/js/front.js` aux exclusions.
-- Derrière Cloudflare, transmettre la vraie IP avec le filtre `md_concours_client_ip` (pour l’anti-triche ; le pays est lu dans l’en-tête de Cloudflare).
-- Apparence : couleur principale dans les réglages ; variables CSS `--mdc-accent`, `--mdc-radius`… ; gabarit surchargeable dans le thème (`md-concours/widget.php`).
+- **WP Rocket** : si « Retarder l’exécution du JavaScript » est activé, ajouter `concourio/assets/js/front.js` aux exclusions.
+- Derrière Cloudflare, transmettre la vraie IP avec le filtre `concourio_client_ip` (pour l’anti-triche ; le pays est lu dans l’en-tête de Cloudflare).
+- Apparence : couleur principale dans les réglages ; variables CSS `--mdc-accent`, `--mdc-radius`… ; gabarit surchargeable dans le thème (`concourio/widget.php`).
 
 ## Données
 
@@ -116,6 +118,6 @@ Les données ne sont effacées à la suppression de l’extension que si l’opt
 
 ## Points d’extension
 
-Filtres : `md_concours_action_types`, `md_concours_brands`, `md_concours_newsletter_providers`, `md_concours_newsletter_subscribe_{service}`, `md_concours_pre_enter`, `md_concours_front_config`,
-`md_concours_disposable_domains`, `md_concours_client_ip`, `md_concours_promo_auto_contest`, `md_concours_pre_country`, `md_concours_country`, `md_concours_countries`, `md_concours_mail_subject`, `md_concours_mail_body`, `md_concours_rafflepress_compat`.
-Actions : `md_concours_participant_created`, `md_concours_action_completed`, `md_concours_newsletter_subscribed`, `md_concours_winners_drawn`, `md_concours_winner_accepted`.
+Filtres : `concourio_action_types`, `concourio_brands`, `concourio_newsletter_providers`, `concourio_newsletter_subscribe_{service}`, `concourio_pre_enter`, `concourio_front_config`,
+`concourio_disposable_domains`, `concourio_client_ip`, `concourio_promo_auto_contest`, `concourio_pre_country`, `concourio_country`, `concourio_countries`, `concourio_mail_subject`, `concourio_mail_body`, `concourio_rafflepress_compat`.
+Actions : `concourio_participant_created`, `concourio_action_completed`, `concourio_newsletter_subscribed`, `concourio_winners_drawn`, `concourio_winner_accepted`.

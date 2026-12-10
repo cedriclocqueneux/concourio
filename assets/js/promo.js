@@ -1,4 +1,4 @@
-/* MD Concours – mise en avant : compte à rebours des cartes. Aucune dépendance. */
+/* Concourio – mise en avant : compte à rebours des cartes. Aucune dépendance. */
 (function () {
 	'use strict';
 

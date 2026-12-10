@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
  *  - poll       : sondage à choix unique ou multiple
  *  - newsletter : inscription Brevo ou Mailchimp (jamais obligatoire, RGPD)
  */
-class MD_Concours_Actions {
+class Concourio_Actions {
 
 	private static function t( $label, $kind, $brand, $cta, $title ) {
 		return compact( 'label', 'kind', 'brand', 'cta', 'title' );
@@ -21,29 +21,29 @@ class MD_Concours_Actions {
 
 	public static function types() {
 		return apply_filters(
-			'md_concours_action_types',
+			'concourio_action_types',
 			array(
-				'fb_visit'         => self::t( __( 'Visit a Facebook page', 'md-concours' ), 'visit', 'facebook', __( 'Visit the page', 'md-concours' ), __( 'Visit our Facebook page', 'md-concours' ) ),
-				'fb_like'          => self::t( __( 'Like a Facebook page', 'md-concours' ), 'visit', 'facebook', __( 'Open the page', 'md-concours' ), __( 'Like our Facebook page', 'md-concours' ) ),
-				'fb_post'          => self::t( __( 'View a Facebook post', 'md-concours' ), 'visit', 'facebook', __( 'View the post', 'md-concours' ), __( 'Check out our Facebook post', 'md-concours' ) ),
-				'fb_share'         => self::t( __( 'Share on Facebook', 'md-concours' ), 'share', 'facebook', __( 'Share on Facebook', 'md-concours' ), __( 'Share the giveaway on Facebook', 'md-concours' ) ),
-				'x_follow'         => self::t( __( 'Follow us on X', 'md-concours' ), 'visit', 'x', __( 'Open our X account', 'md-concours' ), __( 'Follow us on X', 'md-concours' ) ),
-				'x_tweet'          => self::t( __( 'Post a message on X', 'md-concours' ), 'share', 'x', __( 'Post on X', 'md-concours' ), __( 'Tell your followers about the giveaway on X', 'md-concours' ) ),
-				'ig_visit'         => self::t( __( 'Visit our Instagram page', 'md-concours' ), 'visit', 'instagram', __( 'Open Instagram', 'md-concours' ), __( 'Visit our Instagram account', 'md-concours' ) ),
-				'ig_post'          => self::t( __( 'View an Instagram post', 'md-concours' ), 'visit', 'instagram', __( 'View the post', 'md-concours' ), __( 'Check out our Instagram post', 'md-concours' ) ),
-				'yt_visit'         => self::t( __( 'Visit our YouTube channel', 'md-concours' ), 'visit', 'youtube', __( 'Open the channel', 'md-concours' ), __( 'Visit our YouTube channel', 'md-concours' ) ),
-				'yt_video'         => self::t( __( 'Watch a YouTube video', 'md-concours' ), 'video', 'youtube', __( 'Play the video', 'md-concours' ), __( 'Watch our video', 'md-concours' ) ),
-				'tiktok_follow'    => self::t( __( 'Follow us on TikTok', 'md-concours' ), 'visit', 'tiktok', __( 'Open TikTok', 'md-concours' ), __( 'Follow us on TikTok', 'md-concours' ) ),
-				'tiktok_video'     => self::t( __( 'Watch a TikTok video', 'md-concours' ), 'visit', 'tiktok', __( 'Watch the video', 'md-concours' ), __( 'Watch our TikTok video', 'md-concours' ) ),
-				'pinterest_follow' => self::t( __( 'Follow us on Pinterest', 'md-concours' ), 'visit', 'pinterest', __( 'Open Pinterest', 'md-concours' ), __( 'Follow us on Pinterest', 'md-concours' ) ),
-				'linkedin_follow'  => self::t( __( 'Follow us on LinkedIn', 'md-concours' ), 'visit', 'linkedin', __( 'Open LinkedIn', 'md-concours' ), __( 'Follow us on LinkedIn', 'md-concours' ) ),
-				'linkedin_share'   => self::t( __( 'Share on LinkedIn', 'md-concours' ), 'share', 'linkedin', __( 'Share on LinkedIn', 'md-concours' ), __( 'Share the giveaway on LinkedIn', 'md-concours' ) ),
-				'trustpilot'       => self::t( __( 'Leave a review on Trustpilot', 'md-concours' ), 'visit', 'trustpilot', __( 'Open Trustpilot', 'md-concours' ), __( 'Review us on Trustpilot', 'md-concours' ) ),
-				'visit_page'       => self::t( __( 'Visit a page', 'md-concours' ), 'visit', 'web', __( 'Open the page', 'md-concours' ), __( 'Visit this page', 'md-concours' ) ),
-				'refer'            => self::t( __( 'Invite a friend (referral)', 'md-concours' ), 'refer', 'friend', '', __( 'Invite your friends', 'md-concours' ) ),
-				'question'         => self::t( __( 'Answer a question', 'md-concours' ), 'question', 'question', __( 'Submit my answer', 'md-concours' ), __( 'Answer the question', 'md-concours' ) ),
-				'poll'             => self::t( __( 'Poll', 'md-concours' ), 'poll', 'poll', __( 'Submit', 'md-concours' ), __( 'Give us your opinion', 'md-concours' ) ),
-				'newsletter'       => self::t( __( 'Newsletter sign-up (Brevo or Mailchimp)', 'md-concours' ), 'newsletter', 'newsletter', __( 'Sign me up', 'md-concours' ), __( 'Subscribe to our newsletter', 'md-concours' ) ),
+				'fb_visit'         => self::t( __( 'Visit a Facebook page', 'concourio' ), 'visit', 'facebook', __( 'Visit the page', 'concourio' ), __( 'Visit our Facebook page', 'concourio' ) ),
+				'fb_like'          => self::t( __( 'Like a Facebook page', 'concourio' ), 'visit', 'facebook', __( 'Open the page', 'concourio' ), __( 'Like our Facebook page', 'concourio' ) ),
+				'fb_post'          => self::t( __( 'View a Facebook post', 'concourio' ), 'visit', 'facebook', __( 'View the post', 'concourio' ), __( 'Check out our Facebook post', 'concourio' ) ),
+				'fb_share'         => self::t( __( 'Share on Facebook', 'concourio' ), 'share', 'facebook', __( 'Share on Facebook', 'concourio' ), __( 'Share the giveaway on Facebook', 'concourio' ) ),
+				'x_follow'         => self::t( __( 'Follow us on X', 'concourio' ), 'visit', 'x', __( 'Open our X account', 'concourio' ), __( 'Follow us on X', 'concourio' ) ),
+				'x_tweet'          => self::t( __( 'Post a message on X', 'concourio' ), 'share', 'x', __( 'Post on X', 'concourio' ), __( 'Tell your followers about the giveaway on X', 'concourio' ) ),
+				'ig_visit'         => self::t( __( 'Visit our Instagram page', 'concourio' ), 'visit', 'instagram', __( 'Open Instagram', 'concourio' ), __( 'Visit our Instagram account', 'concourio' ) ),
+				'ig_post'          => self::t( __( 'View an Instagram post', 'concourio' ), 'visit', 'instagram', __( 'View the post', 'concourio' ), __( 'Check out our Instagram post', 'concourio' ) ),
+				'yt_visit'         => self::t( __( 'Visit our YouTube channel', 'concourio' ), 'visit', 'youtube', __( 'Open the channel', 'concourio' ), __( 'Visit our YouTube channel', 'concourio' ) ),
+				'yt_video'         => self::t( __( 'Watch a YouTube video', 'concourio' ), 'video', 'youtube', __( 'Play the video', 'concourio' ), __( 'Watch our video', 'concourio' ) ),
+				'tiktok_follow'    => self::t( __( 'Follow us on TikTok', 'concourio' ), 'visit', 'tiktok', __( 'Open TikTok', 'concourio' ), __( 'Follow us on TikTok', 'concourio' ) ),
+				'tiktok_video'     => self::t( __( 'Watch a TikTok video', 'concourio' ), 'visit', 'tiktok', __( 'Watch the video', 'concourio' ), __( 'Watch our TikTok video', 'concourio' ) ),
+				'pinterest_follow' => self::t( __( 'Follow us on Pinterest', 'concourio' ), 'visit', 'pinterest', __( 'Open Pinterest', 'concourio' ), __( 'Follow us on Pinterest', 'concourio' ) ),
+				'linkedin_follow'  => self::t( __( 'Follow us on LinkedIn', 'concourio' ), 'visit', 'linkedin', __( 'Open LinkedIn', 'concourio' ), __( 'Follow us on LinkedIn', 'concourio' ) ),
+				'linkedin_share'   => self::t( __( 'Share on LinkedIn', 'concourio' ), 'share', 'linkedin', __( 'Share on LinkedIn', 'concourio' ), __( 'Share the giveaway on LinkedIn', 'concourio' ) ),
+				'trustpilot'       => self::t( __( 'Leave a review on Trustpilot', 'concourio' ), 'visit', 'trustpilot', __( 'Open Trustpilot', 'concourio' ), __( 'Review us on Trustpilot', 'concourio' ) ),
+				'visit_page'       => self::t( __( 'Visit a page', 'concourio' ), 'visit', 'web', __( 'Open the page', 'concourio' ), __( 'Visit this page', 'concourio' ) ),
+				'refer'            => self::t( __( 'Invite a friend (referral)', 'concourio' ), 'refer', 'friend', '', __( 'Invite your friends', 'concourio' ) ),
+				'question'         => self::t( __( 'Answer a question', 'concourio' ), 'question', 'question', __( 'Submit my answer', 'concourio' ), __( 'Answer the question', 'concourio' ) ),
+				'poll'             => self::t( __( 'Poll', 'concourio' ), 'poll', 'poll', __( 'Submit', 'concourio' ), __( 'Give us your opinion', 'concourio' ) ),
+				'newsletter'       => self::t( __( 'Newsletter sign-up (Brevo or Mailchimp)', 'concourio' ), 'newsletter', 'newsletter', __( 'Sign me up', 'concourio' ), __( 'Subscribe to our newsletter', 'concourio' ) ),
 			)
 		);
 	}
@@ -51,7 +51,7 @@ class MD_Concours_Actions {
 	/** Couleur et pictogramme texte de chaque marque. */
 	public static function brands() {
 		return apply_filters(
-			'md_concours_brands',
+			'concourio_brands',
 			array(
 				'facebook'   => array( '#1877f2', 'f' ),
 				'x'          => array( '#000000', 'X' ),
@@ -78,7 +78,7 @@ class MD_Concours_Actions {
 	public static function default_consent() {
 		return sprintf(
 			/* translators: %s: site name. */
-			__( 'I agree to receive the %s newsletter. I can unsubscribe at any time.', 'md-concours' ),
+			__( 'I agree to receive the %s newsletter. I can unsubscribe at any time.', 'concourio' ),
 			wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES )
 		);
 	}
@@ -152,7 +152,7 @@ class MD_Concours_Actions {
 					break;
 				case 'newsletter':
 					$provider            = isset( $a['provider'] ) ? $a['provider'] : 'brevo';
-					$item['provider']    = isset( MD_Concours_Newsletter::providers()[ $provider ] ) ? $provider : 'brevo';
+					$item['provider']    = isset( Concourio_Newsletter::providers()[ $provider ] ) ? $provider : 'brevo';
 					$item['list_id']     = preg_replace( '/[^A-Za-z0-9_-]/', '', isset( $a['list_id'] ) ? (string) $a['list_id'] : '' );
 					$consent             = sanitize_textarea_field( isset( $a['consent'] ) ? $a['consent'] : '' );
 					$item['consent']     = '' !== $consent ? $consent : self::default_consent();

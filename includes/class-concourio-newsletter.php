@@ -3,14 +3,14 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Inscription aux newsletters : Brevo et Mailchimp.
- * Un autre service peut être ajouté avec le filtre « mdc_newsletter_providers »
- * et l'action « mdc_newsletter_subscribe_{provider} ».
+ * Un autre service peut être ajouté avec le filtre « concourio_newsletter_providers »
+ * et l'action « concourio_newsletter_subscribe_{provider} ».
  */
-class MD_Concours_Newsletter {
+class Concourio_Newsletter {
 
 	public static function providers() {
 		return apply_filters(
-			'md_concours_newsletter_providers',
+			'concourio_newsletter_providers',
 			array(
 				'brevo'     => 'Brevo',
 				'mailchimp' => 'Mailchimp',
@@ -20,11 +20,11 @@ class MD_Concours_Newsletter {
 
 	/**
 	 * Name of the wp-config.php constant that holds the key, if one is defined.
-	 * MD_CONCOURS_BREVO_API_KEY / MD_CONCOURS_MAILCHIMP_API_KEY; the MDC_… names of versions before 1.6 still work.
+	 * CONCOURIO_BREVO_API_KEY / CONCOURIO_MAILCHIMP_API_KEY; the MD_CONCOURS_… and MDC_… names of earlier versions still work.
 	 */
 	public static function key_constant( $provider ) {
 		$upper = strtoupper( $provider );
-		foreach ( array( 'MD_CONCOURS_' . $upper . '_API_KEY', 'MDC_' . $upper . '_API_KEY' ) as $name ) {
+		foreach ( array( 'CONCOURIO_' . $upper . '_API_KEY', 'MD_CONCOURS_' . $upper . '_API_KEY', 'MDC_' . $upper . '_API_KEY' ) as $name ) {
 			if ( defined( $name ) ) {
 				return $name;
 			}
@@ -37,7 +37,7 @@ class MD_Concours_Newsletter {
 		if ( $const ) {
 			return (string) constant( $const );
 		}
-		return (string) MD_Concours_Settings::get( $provider . '_key' );
+		return (string) Concourio_Settings::get( $provider . '_key' );
 	}
 
 	public static function is_configured( $provider ) {
@@ -52,22 +52,22 @@ class MD_Concours_Newsletter {
 	public static function subscribe( $p, array $action ) {
 		$provider = isset( $action['provider'] ) ? $action['provider'] : 'brevo';
 		if ( ! self::is_configured( $provider ) ) {
-			return self::fail( $provider, __( 'API key missing in the settings.', 'md-concours' ) );
+			return self::fail( $provider, __( 'API key missing in the settings.', 'concourio' ) );
 		}
 		if ( empty( $action['list_id'] ) ) {
-			return self::fail( $provider, /* translators: %s: action title. */ sprintf( __( 'No list chosen in the “%s” action.', 'md-concours' ), $action['title'] ) );
+			return self::fail( $provider, /* translators: %s: action title. */ sprintf( __( 'No list chosen in the “%s” action.', 'concourio' ), $action['title'] ) );
 		}
 		if ( 'brevo' === $provider ) {
 			$r = self::brevo_subscribe( $p, $action );
 		} elseif ( 'mailchimp' === $provider ) {
 			$r = self::mailchimp_subscribe( $p, $action );
 		} else {
-			$r = apply_filters( 'md_concours_newsletter_subscribe_' . $provider, new WP_Error( 'mdc_provider', __( 'Unknown service.', 'md-concours' ) ), $p, $action );
+			$r = apply_filters( 'concourio_newsletter_subscribe_' . $provider, new WP_Error( 'concourio_provider', __( 'Unknown service.', 'concourio' ) ), $p, $action );
 		}
 		if ( is_wp_error( $r ) ) {
 			return self::fail( $provider, $r->get_error_message() );
 		}
-		do_action( 'md_concours_newsletter_subscribed', $p, $action );
+		do_action( 'concourio_newsletter_subscribed', $p, $action );
 		return true;
 	}
 
@@ -79,7 +79,7 @@ class MD_Concours_Newsletter {
 		if ( ! self::is_configured( 'brevo' ) || ! is_email( $email ) ) {
 			return 0;
 		}
-		$key    = 'mdc_nl_since_' . md5( strtolower( $email ) );
+		$key    = 'concourio_nl_since_' . md5( strtolower( $email ) );
 		$cached = get_transient( $key );
 		if ( false !== $cached ) {
 			return (int) $cached;
@@ -98,7 +98,7 @@ class MD_Concours_Newsletter {
 		if ( ! self::is_configured( $provider ) ) {
 			return array();
 		}
-		$key = 'mdc_lists_' . $provider;
+		$key = 'concourio_lists_' . $provider;
 		if ( ! $refresh ) {
 			$cached = get_transient( $key );
 			if ( is_array( $cached ) ) {
@@ -122,7 +122,7 @@ class MD_Concours_Newsletter {
 			}
 		}
 		if ( isset( $r ) && is_wp_error( $r ) ) {
-			self::log( $provider, /* translators: %s: error message. */ sprintf( __( 'Reading lists: %s', 'md-concours' ), $r->get_error_message() ) );
+			self::log( $provider, /* translators: %s: error message. */ sprintf( __( 'Reading lists: %s', 'concourio' ), $r->get_error_message() ) );
 			return array();
 		}
 		set_transient( $key, $lists, HOUR_IN_SECONDS );
@@ -149,8 +149,8 @@ class MD_Concours_Newsletter {
 
 	private static function brevo_subscribe( $p, $action ) {
 		$attrs = array();
-		$first = MD_Concours_Settings::get( 'brevo_attr_first' );
-		$last  = MD_Concours_Settings::get( 'brevo_attr_last' );
+		$first = Concourio_Settings::get( 'brevo_attr_first' );
+		$last  = Concourio_Settings::get( 'brevo_attr_last' );
 		if ( $first && $p->first_name ) {
 			$attrs[ $first ] = $p->first_name;
 		}
@@ -160,9 +160,9 @@ class MD_Concours_Newsletter {
 		$list = (int) $action['list_id'];
 
 		if ( ! empty( $action['doi'] ) ) {
-			$template = $action['template_id'] ? (int) $action['template_id'] : (int) MD_Concours_Settings::get( 'brevo_doi_template' );
+			$template = $action['template_id'] ? (int) $action['template_id'] : (int) Concourio_Settings::get( 'brevo_doi_template' );
 			if ( ! $template ) {
-				return new WP_Error( 'mdc_brevo', __( 'Double opt-in: no Brevo template set.', 'md-concours' ) );
+				return new WP_Error( 'concourio_brevo', __( 'Double opt-in: no Brevo template set.', 'concourio' ) );
 			}
 			$redirect = $action['redirect'] ? $action['redirect'] : ( $p->source_url ? $p->source_url : home_url( '/' ) );
 			$body     = array(
@@ -201,7 +201,7 @@ class MD_Concours_Newsletter {
 		$key = self::key( 'mailchimp' );
 		$dc  = substr( strrchr( $key, '-' ), 1 );
 		if ( ! $dc || ! preg_match( '/^[a-z]+[0-9]+$/', $dc ) ) {
-			return new WP_Error( 'mdc_mailchimp', __( 'Invalid Mailchimp key (it must end with -us1, -us21…).', 'md-concours' ) );
+			return new WP_Error( 'concourio_mailchimp', __( 'Invalid Mailchimp key (it must end with -us1, -us21…).', 'concourio' ) );
 		}
 		$args = array(
 			'method'  => $method,
@@ -219,8 +219,8 @@ class MD_Concours_Newsletter {
 
 	private static function mailchimp_subscribe( $p, $action ) {
 		$merge = array();
-		$first = MD_Concours_Settings::get( 'mailchimp_attr_first' );
-		$last  = MD_Concours_Settings::get( 'mailchimp_attr_last' );
+		$first = Concourio_Settings::get( 'mailchimp_attr_first' );
+		$last  = Concourio_Settings::get( 'mailchimp_attr_last' );
 		if ( $first && $p->first_name ) {
 			$merge[ $first ] = $p->first_name;
 		}
@@ -244,7 +244,7 @@ class MD_Concours_Newsletter {
 
 	private static function parse( $response, $label ) {
 		if ( is_wp_error( $response ) ) {
-			return new WP_Error( 'mdc_http', /* translators: 1: service name, 2: error message. */ sprintf( __( '%1$s unreachable: %2$s', 'md-concours' ), $label, $response->get_error_message() ) );
+			return new WP_Error( 'concourio_http', /* translators: 1: service name, 2: error message. */ sprintf( __( '%1$s unreachable: %2$s', 'concourio' ), $label, $response->get_error_message() ) );
 		}
 		$code = (int) wp_remote_retrieve_response_code( $response );
 		$data = json_decode( wp_remote_retrieve_body( $response ), true );
@@ -254,8 +254,8 @@ class MD_Concours_Newsletter {
 				$msg = isset( $data['message'] ) ? $data['message'] : ( isset( $data['detail'] ) ? $data['detail'] : '' );
 			}
 			return new WP_Error(
-				'mdc_api',
-				$label . ' (' . $code . '): ' . ( $msg ? $msg : __( 'unknown error', 'md-concours' ) ),
+				'concourio_api',
+				$label . ' (' . $code . '): ' . ( $msg ? $msg : __( 'unknown error', 'concourio' ) ),
 				array( 'api_code' => is_array( $data ) && isset( $data['code'] ) ? $data['code'] : '' )
 			);
 		}
@@ -264,11 +264,11 @@ class MD_Concours_Newsletter {
 
 	private static function fail( $provider, $message ) {
 		self::log( $provider, $message );
-		return new WP_Error( 'mdc_newsletter', $message );
+		return new WP_Error( 'concourio_newsletter', $message );
 	}
 
 	public static function log( $provider, $message ) {
-		$log = get_option( 'mdc_newsletter_log', array() );
+		$log = get_option( 'concourio_newsletter_log', array() );
 		$log = is_array( $log ) ? $log : array();
 		array_unshift(
 			$log,
@@ -278,6 +278,6 @@ class MD_Concours_Newsletter {
 				'm' => mb_substr( $message, 0, 300 ),
 			)
 		);
-		update_option( 'mdc_newsletter_log', array_slice( $log, 0, 20 ), false );
+		update_option( 'concourio_newsletter_log', array_slice( $log, 0, 20 ), false );
 	}
 }

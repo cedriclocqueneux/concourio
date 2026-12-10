@@ -10,16 +10,16 @@ defined( 'ABSPATH' ) || exit;
  *  - refer:<id>      : participation gagnée grâce à l'ami <id>
  * Les autres sont les identifiants des actions bonus (a + 8 caractères).
  */
-class MD_Concours_Participants {
+class Concourio_Participants {
 
 	public static function table() {
 		global $wpdb;
-		return $wpdb->prefix . 'mdc_participants';
+		return $wpdb->prefix . 'concourio_participants';
 	}
 
 	public static function etable() {
 		global $wpdb;
-		return $wpdb->prefix . 'mdc_entries';
+		return $wpdb->prefix . 'concourio_entries';
 	}
 
 	/**
@@ -41,7 +41,7 @@ class MD_Concours_Participants {
 
 	/** Mots-clés qui signalent un site de concours (réglage), en minuscules. */
 	public static function origin_flags() {
-		$raw = (string) MD_Concours_Settings::get( 'origin_flags' );
+		$raw = (string) Concourio_Settings::get( 'origin_flags' );
 		return array_values( array_filter( array_map( 'trim', explode( ',', strtolower( $raw ) ) ), 'strlen' ) );
 	}
 
@@ -64,11 +64,11 @@ class MD_Concours_Participants {
 			return '';
 		}
 		if ( 'direct' === $origin ) {
-			return __( 'Direct / unknown', 'md-concours' );
+			return __( 'Direct / unknown', 'concourio' );
 		}
 		if ( 0 === strpos( $origin, 'utm:' ) ) {
 			/* translators: %s: campaign source, e.g. newsletter. */
-			return sprintf( __( '%s (tracked link)', 'md-concours' ), substr( $origin, 4 ) );
+			return sprintf( __( '%s (tracked link)', 'concourio' ), substr( $origin, 4 ) );
 		}
 		return $origin;
 	}
@@ -243,12 +243,12 @@ class MD_Concours_Participants {
 	}
 
 	public static function flush( $contest_id ) {
-		delete_transient( 'mdc_tot_' . $contest_id );
+		delete_transient( 'concourio_tot_' . $contest_id );
 	}
 
 	/** Nombre de participants et de participations (mis en cache une minute). */
 	public static function totals( $contest_id ) {
-		$key = 'mdc_tot_' . $contest_id;
+		$key = 'concourio_tot_' . $contest_id;
 		$t   = get_transient( $key );
 		if ( is_array( $t ) ) {
 			return $t;
@@ -272,8 +272,8 @@ class MD_Concours_Participants {
 	 */
 	public static function pool( $contest_id, $round = 'main' ) {
 		global $wpdb;
-		$s     = MD_Concours_Contest::settings( $contest_id );
-		$mand  = MD_Concours_Contest::mandatory_ids( $contest_id );
+		$s     = Concourio_Contest::settings( $contest_id );
+		$mand  = Concourio_Contest::mandatory_ids( $contest_id );
 		$need  = count( $mand );
 		$in    = $need ? implode( ',', array_fill( 0, $need, '%s' ) ) : "''";
 		$conf  = $s['require_confirm'] ? ' AND p.confirmed = 1' : '';
@@ -307,11 +307,11 @@ class MD_Concours_Participants {
 
 	/** Le participant remplit-il les conditions (e-mail confirmé, actions obligatoires) ? */
 	public static function is_eligible( $contest_id, $p ) {
-		$s = MD_Concours_Contest::settings( $contest_id );
+		$s = Concourio_Contest::settings( $contest_id );
 		if ( $s['require_confirm'] && ! $p->confirmed ) {
 			return false;
 		}
-		$mand = MD_Concours_Contest::mandatory_ids( $contest_id );
+		$mand = Concourio_Contest::mandatory_ids( $contest_id );
 		if ( ! $mand ) {
 			return true;
 		}

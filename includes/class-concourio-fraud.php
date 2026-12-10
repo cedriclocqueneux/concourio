@@ -4,15 +4,15 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Protections de base contre la triche.
  */
-class MD_Concours_Fraud {
+class Concourio_Fraud {
 
 	public static function ip() {
 		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
 		/**
 		 * Derrière un proxy (Cloudflare…), renvoyer ici la vraie IP du visiteur.
-		 * Exemple : add_filter( 'md_concours_client_ip', fn() => $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '' );
+		 * Exemple : add_filter( 'concourio_client_ip', fn() => $_SERVER['HTTP_CF_CONNECTING_IP'] ?? '' );
 		 */
-		return (string) apply_filters( 'md_concours_client_ip', $ip );
+		return (string) apply_filters( 'concourio_client_ip', $ip );
 	}
 
 	/** L'IP n'est jamais stockée en clair. */
@@ -23,7 +23,7 @@ class MD_Concours_Fraud {
 
 	public static function disposable_domains() {
 		return apply_filters(
-			'md_concours_disposable_domains',
+			'concourio_disposable_domains',
 			array(
 				'yopmail.com', 'yopmail.fr', 'yopmail.net', 'jetable.org', 'mailinator.com', 'guerrillamail.com', 'guerrillamail.net',
 				'guerrillamail.org', 'sharklasers.com', 'grr.la', '10minutemail.com', '10minutemail.net', 'temp-mail.org', 'tempmail.com',
@@ -43,12 +43,12 @@ class MD_Concours_Fraud {
 	}
 
 	private static function rate_key( $contest_id ) {
-		return 'mdc_rl_' . md5( $contest_id . '|' . self::ip_hash() );
+		return 'concourio_rl_' . md5( $contest_id . '|' . self::ip_hash() );
 	}
 
 	/** Limite le nombre d'inscriptions par connexion et par heure. */
 	public static function rate_ok( $contest_id ) {
-		$max = (int) MD_Concours_Settings::get( 'ip_limit' );
+		$max = (int) Concourio_Settings::get( 'ip_limit' );
 		if ( $max <= 0 || '' === self::ip_hash() ) {
 			return true;
 		}

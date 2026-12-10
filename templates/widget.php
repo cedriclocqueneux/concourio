@@ -1,7 +1,7 @@
 <?php
 /**
  * Structure du widget. Le contenu interactif est construit par assets/js/front.js.
- * Pour personnaliser ce gabarit, copiez-le dans votre thème : md-concours/widget.php
+ * Pour personnaliser ce gabarit, copiez-le dans votre thème : concourio/widget.php
  *
  * @var int     $id
  * @var WP_Post $post
@@ -12,32 +12,32 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-$md_concours_theme_tpl = locate_template( 'md-concours/widget.php' );
-if ( $md_concours_theme_tpl && __FILE__ !== $md_concours_theme_tpl ) {
-	include $md_concours_theme_tpl;
+$concourio_theme_tpl = locate_template( 'concourio/widget.php' );
+if ( $concourio_theme_tpl && __FILE__ !== $concourio_theme_tpl ) {
+	include $concourio_theme_tpl;
 	return;
 }
 ?>
-<section class="mdc<?php echo $is_cal ? ' mdc--calendar' : ''; ?>" id="mdc-<?php echo (int) $id; ?>" style="--mdc-accent:<?php echo esc_attr( $accent ); ?>" data-mdc="<?php echo esc_attr( wp_json_encode( $cfg ) ); ?>" aria-label="<?php /* translators: %s: giveaway title. */ echo esc_attr( sprintf( __( 'Giveaway: %s', 'md-concours' ), get_the_title( $id ) ) ); ?>">
+<section class="mdc<?php echo $is_cal ? ' mdc--calendar' : ''; ?>" id="mdc-<?php echo (int) $id; ?>" style="--mdc-accent:<?php echo esc_attr( $accent ); ?>" data-mdc="<?php echo esc_attr( wp_json_encode( $cfg ) ); ?>" aria-label="<?php /* translators: %s: giveaway title. */ echo esc_attr( sprintf( __( 'Giveaway: %s', 'concourio' ), get_the_title( $id ) ) ); ?>">
 	<?php if ( 'publish' !== $post->post_status ) : ?>
-		<p class="mdc-draft"><?php esc_html_e( 'Preview: this giveaway is not published, only editors can see it.', 'md-concours' ); ?></p>
+		<p class="mdc-draft"><?php esc_html_e( 'Preview: this giveaway is not published, only editors can see it.', 'concourio' ); ?></p>
 	<?php endif; ?>
 
 	<div class="mdc-hero">
-		<span class="mdc-kicker"><?php echo esc_html( $is_cal ? __( 'Giveaway calendar', 'md-concours' ) : __( 'Giveaway', 'md-concours' ) ); ?></span>
+		<span class="mdc-kicker"><?php echo esc_html( $is_cal ? __( 'Giveaway calendar', 'concourio' ) : __( 'Giveaway', 'concourio' ) ); ?></span>
 		<h2 class="mdc-title"><?php echo esc_html( get_the_title( $id ) ); ?></h2>
 		<?php if ( has_post_thumbnail( $id ) ) : ?>
 			<figure class="mdc-hero-img"><?php echo get_the_post_thumbnail( $id, 'large', array( 'loading' => 'lazy', 'sizes' => '(max-width: 900px) 100vw, 840px' ) ); ?></figure>
 		<?php endif; ?>
-		<?php $md_concours_dates = MD_Concours_Front::dates_label( $s ); ?>
-		<?php $md_concours_prize = MD_Concours_Front::prize_label( $id, $s ); ?>
-		<?php if ( $md_concours_prize || $md_concours_dates ) : ?>
+		<?php $concourio_dates = Concourio_Front::dates_label( $s ); ?>
+		<?php $concourio_prize = Concourio_Front::prize_label( $id, $s ); ?>
+		<?php if ( $concourio_prize || $concourio_dates ) : ?>
 			<div class="mdc-meta">
-				<?php if ( $md_concours_prize ) : ?>
-					<span class="mdc-chip mdc-value"><span aria-hidden="true">🎁</span> <?php echo esc_html( $md_concours_prize ); ?></span>
+				<?php if ( $concourio_prize ) : ?>
+					<span class="mdc-chip mdc-value"><span aria-hidden="true">🎁</span> <?php echo esc_html( $concourio_prize ); ?></span>
 				<?php endif; ?>
-				<?php if ( $md_concours_dates ) : ?>
-					<span class="mdc-chip mdc-dates"><span aria-hidden="true">📅</span> <?php echo esc_html( $md_concours_dates ); ?></span>
+				<?php if ( $concourio_dates ) : ?>
+					<span class="mdc-chip mdc-dates"><span aria-hidden="true">📅</span> <?php echo esc_html( $concourio_dates ); ?></span>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>
@@ -48,34 +48,34 @@ if ( $md_concours_theme_tpl && __FILE__ !== $md_concours_theme_tpl ) {
 	<?php endif; ?>
 
 	<div class="mdc-stats" aria-live="polite">
-		<div class="mdc-stat"><span class="mdc-stat-n" data-mdc-countdown>–</span><span class="mdc-stat-l" data-mdc-countdown-label><?php esc_html_e( 'Time left', 'md-concours' ); ?></span></div>
-		<div class="mdc-stat"><span class="mdc-stat-n" data-mdc-mine>0</span><span class="mdc-stat-l"><?php esc_html_e( 'Your entries', 'md-concours' ); ?></span></div>
+		<div class="mdc-stat"><span class="mdc-stat-n" data-mdc-countdown>–</span><span class="mdc-stat-l" data-mdc-countdown-label><?php esc_html_e( 'Time left', 'concourio' ); ?></span></div>
+		<div class="mdc-stat"><span class="mdc-stat-n" data-mdc-mine>0</span><span class="mdc-stat-l"><?php esc_html_e( 'Your entries', 'concourio' ); ?></span></div>
 		<?php if ( $s['show_count'] ) : ?>
-			<div class="mdc-stat"><span class="mdc-stat-n" data-mdc-total>–</span><span class="mdc-stat-l"><?php esc_html_e( 'Total entries', 'md-concours' ); ?></span></div>
+			<div class="mdc-stat"><span class="mdc-stat-n" data-mdc-total>–</span><span class="mdc-stat-l"><?php esc_html_e( 'Total entries', 'concourio' ); ?></span></div>
 		<?php endif; ?>
 	</div>
 
 	<div class="mdc-body">
-		<p class="mdc-loading"><?php esc_html_e( 'Loading the giveaway…', 'md-concours' ); ?></p>
-		<noscript><p><?php esc_html_e( 'Enable JavaScript to enter this giveaway.', 'md-concours' ); ?></p></noscript>
+		<p class="mdc-loading"><?php esc_html_e( 'Loading the giveaway…', 'concourio' ); ?></p>
+		<noscript><p><?php esc_html_e( 'Enable JavaScript to enter this giveaway.', 'concourio' ); ?></p></noscript>
 	</div>
 
-	<?php $md_concours_zone = MD_Concours_Geo::allowed( $id ); ?>
-	<?php $md_concours_rules = MD_Concours_Rules::get( $id ); ?>
-	<?php if ( $md_concours_zone || $md_concours_rules['mode'] ) : ?>
+	<?php $concourio_zone = Concourio_Geo::allowed( $id ); ?>
+	<?php $concourio_rules = Concourio_Rules::get( $id ); ?>
+	<?php if ( $concourio_zone || $concourio_rules['mode'] ) : ?>
 	<footer class="mdc-footer">
 	<?php endif; ?>
-	<?php if ( $md_concours_zone ) : ?>
-		<p class="mdc-foot mdc-zone"><span aria-hidden="true">🌍</span> <?php /* translators: %s: allowed countries. */ echo esc_html( sprintf( __( 'Giveaway open to residents of: %s.', 'md-concours' ), MD_Concours_Geo::names( $md_concours_zone ) ) ); ?></p>
+	<?php if ( $concourio_zone ) : ?>
+		<p class="mdc-foot mdc-zone"><span aria-hidden="true">🌍</span> <?php /* translators: %s: allowed countries. */ echo esc_html( sprintf( __( 'Giveaway open to residents of: %s.', 'concourio' ), Concourio_Geo::names( $concourio_zone ) ) ); ?></p>
 	<?php endif; ?>
 
-	<?php if ( 'text' === $md_concours_rules['mode'] ) : ?>
-		<p class="mdc-foot"><span aria-hidden="true">📄</span> <button type="button" class="mdc-link" data-mdc-rules><?php esc_html_e( 'Contest rules', 'md-concours' ); ?></button></p>
-		<template class="mdc-rules-tpl"><?php echo MD_Concours_Rules::render( $id, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtré par wp_kses_post. ?></template>
-	<?php elseif ( $md_concours_rules['mode'] ) : ?>
-		<p class="mdc-foot"><span aria-hidden="true">📄</span> <a href="<?php echo esc_url( $md_concours_rules['url'] ); ?>" target="_blank" rel="noopener" data-mdc-rules><?php esc_html_e( 'Contest rules', 'md-concours' ); ?></a></p>
+	<?php if ( 'text' === $concourio_rules['mode'] ) : ?>
+		<p class="mdc-foot"><span aria-hidden="true">📄</span> <button type="button" class="mdc-link" data-mdc-rules><?php esc_html_e( 'Contest rules', 'concourio' ); ?></button></p>
+		<template class="mdc-rules-tpl"><?php echo Concourio_Rules::render( $id, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtré par wp_kses_post. ?></template>
+	<?php elseif ( $concourio_rules['mode'] ) : ?>
+		<p class="mdc-foot"><span aria-hidden="true">📄</span> <a href="<?php echo esc_url( $concourio_rules['url'] ); ?>" target="_blank" rel="noopener" data-mdc-rules><?php esc_html_e( 'Contest rules', 'concourio' ); ?></a></p>
 	<?php endif; ?>
-	<?php if ( $md_concours_zone || $md_concours_rules['mode'] ) : ?>
+	<?php if ( $concourio_zone || $concourio_rules['mode'] ) : ?>
 	</footer>
 	<?php endif; ?>
 </section>

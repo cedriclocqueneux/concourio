@@ -1,8 +1,8 @@
-/* MD Concours – éditeur d'actions (écran d'édition d'un concours) */
+/* Concourio – éditeur d'actions (écran d'édition d'un concours) */
 (function () {
 	'use strict';
 
-	var D = window.MDC_ADMIN;
+	var D = window.CONCOURIO_ADMIN;
 	if (!D) { return; }
 	var L = D.i18n || {};
 
@@ -216,11 +216,11 @@
 	render();
 })();
 
-/* MD Concours – règlement : choix du type, modèle, PDF */
+/* Concourio – règlement : choix du type, modèle, PDF */
 (function () {
 	'use strict';
 
-	var D = window.MDC_ADMIN || {};
+	var D = window.CONCOURIO_ADMIN || {};
 	var L = D.i18n || {};
 	var radios = document.querySelectorAll('input[name="mdc[rules_mode]"]');
 	if (!radios.length) { return; }
@@ -283,7 +283,7 @@
 /* Pays autorisés : case à cocher, étiquettes, ajout depuis la liste. */
 (function () {
 	'use strict';
-	var L = (window.MDC_ADMIN || {}).i18n || {};
+	var L = (window.CONCOURIO_ADMIN || {}).i18n || {};
 	var box = document.getElementById('mdc-geo');
 	var limit = document.getElementById('mdc-geo-limit');
 	if (!box || !limit) { return; }

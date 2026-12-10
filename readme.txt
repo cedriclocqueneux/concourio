@@ -1,18 +1,18 @@
-=== MD Concours ===
+=== Concourio – Giveaways & Advent Calendars ===
 Contributors: cedriclocqueneux
 Tags: giveaway, contest, sweepstakes, advent calendar, prize draw
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Giveaways and advent calendars with bonus actions, Brevo/Mailchimp sign-up, country restriction and a fair, controlled prize draw.
+Giveaways and advent calendars with bonus actions, Brevo/Mailchimp sign-up, a country warning and a fair, controlled prize draw.
 
 == Description ==
 
-MD Concours runs giveaways on your own WordPress site. You need no account, and no data leaves your site unless you turn on a newsletter service.
+Concourio runs giveaways on your own WordPress site, with no account to create. Participants and their entries are stored in your own database. Third-party services are only reached for the features you use: newsletter sign-up (Brevo, Mailchimp), the optional country database (DB-IP), embedded YouTube videos and social share links. See *External services* below.
 
 **Two giveaway types**
 
@@ -32,7 +32,7 @@ Follow or visit on Facebook, Instagram, X, YouTube, TikTok, Pinterest and Linked
 **Everything a real giveaway needs**
 
 * Rules shown in a dialog, as a PDF or as a link, with a ready-to-adapt template whose tags (prize, dates, organizer…) stay up to date.
-* Country restriction: visitors who seem to be elsewhere see a warning but can still enter, and the guessed country of each participant is shown in the admin.
+* Country warning: you list the countries the giveaway is open to. Visitors who seem to connect from elsewhere see a warning, but they are not blocked; the guessed country of each participant is shown in the admin, and you can leave them out of the draw.
 * A promotion card (block, widget, shortcode) for your home page or sidebar, with a live countdown and an "Enter now" button.
 * Anti-cheating:
   * optional e-mail confirmation and a honeypot field;
@@ -45,10 +45,10 @@ Follow or visit on Facebook, Instagram, X, YouTube, TikTok, Pinterest and Linked
 
 == Installation ==
 
-1. Upload the `md-concours` folder to `/wp-content/plugins/`, or install the ZIP from *Plugins → Add New → Upload*.
+1. Upload the `concourio` folder to `/wp-content/plugins/`, or install the ZIP from *Plugins → Add New → Upload*.
 2. Activate the plugin.
 3. Go to *Giveaways → Settings* to set the colors, the organizer details used in the rules and, optionally, your Brevo or Mailchimp API key.
-4. Create a giveaway in *Giveaways → New giveaway*, then paste its shortcode `[md_concours id="…"]` into a post or page.
+4. Create a giveaway in *Giveaways → New giveaway*, then paste its shortcode `[concourio id="…"]` into a post or page.
 5. Draw the winners in *Giveaways → Participants*.
 
 == Frequently Asked Questions ==
@@ -94,9 +94,15 @@ This plugin connects to the following third-party services, only for features yo
 
 == Trademarks ==
 
-RafflePress is a trademark of its owner. MD Concours is an independent project: it is not affiliated with, endorsed by or sponsored by RafflePress. The name is only used to describe compatibility with existing RafflePress shortcodes and blocks. Other product names mentioned belong to their respective owners.
+RafflePress is a trademark of its owner. Concourio is an independent project: it is not affiliated with, endorsed by or sponsored by RafflePress. The name is only used to describe compatibility with existing RafflePress shortcodes and blocks. Other product names mentioned belong to their respective owners.
 
 == Changelog ==
+
+= 2.0.0 =
+* The plugin is renamed Concourio (formerly MD Concours). Giveaways, participants, settings, widgets and shortcodes of MD Concours are taken over automatically; MD Concours is deactivated when Concourio is activated.
+* The widget's REST routes only answer for published giveaways.
+* Shorter (contest, e-mail) index, for older MySQL setups.
+* Translations come from translate.wordpress.org.
 
 = 1.8.0 =
 * Optional draw exclusions: participants who came from a giveaway listing site and/or whose connection is outside the giveaway countries. Set per giveaway, adjustable at draw time; the {exclusions} rules tag adds the matching clause.
@@ -133,6 +139,9 @@ RafflePress is a trademark of its owner. MD Concours is an independent project: 
 * First release.
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+MD Concours is now Concourio. Install Concourio and activate it: your MD Concours data is taken over and MD Concours is deactivated. You can then delete MD Concours.
 
 = 1.5.0 =
 New winner settings (response deadline, politeness clause). Re-insert the rules template to use the new tags.

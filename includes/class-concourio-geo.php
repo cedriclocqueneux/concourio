@@ -6,23 +6,23 @@ defined( 'ABSPATH' ) || exit;
  * (VPN, déplacement à l'étranger…) : elle sert à prévenir, jamais à bloquer.
  *
  * Sources, dans l'ordre :
- *  1. le filtre « mdc_pre_country » ;
+ *  1. le filtre « concourio_pre_country » ;
  *  2. le pays transmis par le serveur ou le CDN (Cloudflare, CloudFront, mod_geoip…) ;
  *  3. la base locale « IP to Country Lite » de DB-IP (CC BY 4.0), téléchargée
  *     depuis les réglages et mise à jour chaque mois. L'IP n'est envoyée à aucun service.
  */
-class MD_Concours_Geo {
+class Concourio_Geo {
 
-	const DIR       = 'md-concours';
+	const DIR       = 'concourio';
 	const FILE      = 'dbip-country-lite.mmdb';
-	const OPTION    = 'mdc_geo_db';
+	const OPTION    = 'concourio_geo_db';
 	const SOURCE    = 'https://download.db-ip.com/free/dbip-country-lite-%s.mmdb.gz';
 	const MAX_AGE   = 35; // Jours avant mise à jour automatique.
 
 	private static $country = null;
 
 	public static function init() {
-		add_action( 'mdc_daily', array( __CLASS__, 'maybe_update' ) );
+		add_action( 'concourio_daily', array( __CLASS__, 'maybe_update' ) );
 	}
 
 	/* --------------------------------------------------------------- Pays */
@@ -52,7 +52,7 @@ class MD_Concours_Geo {
 					}
 				);
 			}
-			$cache[ $locale ] = (array) apply_filters( 'md_concours_countries', $list, $locale );
+			$cache[ $locale ] = (array) apply_filters( 'concourio_countries', $list, $locale );
 		}
 		return $cache[ $locale ];
 	}
@@ -70,7 +70,7 @@ class MD_Concours_Geo {
 		}
 		$last = array_pop( $names );
 		/* translators: 1: comma-separated countries, 2: last country. */
-		return sprintf( __( '%1$s and %2$s', 'md-concours' ), implode( ', ', $names ), $last );
+		return sprintf( __( '%1$s and %2$s', 'concourio' ), implode( ', ', $names ), $last );
 	}
 
 	/** Pays supposé du visiteur (code ISO à 2 lettres), ou '' si inconnu. */
@@ -78,15 +78,15 @@ class MD_Concours_Geo {
 		if ( null !== self::$country ) {
 			return self::$country;
 		}
-		$c = apply_filters( 'md_concours_pre_country', null );
+		$c = apply_filters( 'concourio_pre_country', null );
 		if ( null === $c ) {
 			$c = self::from_server();
 		}
 		if ( null === $c || '' === $c ) {
-			$c = self::lookup( MD_Concours_Fraud::ip() );
+			$c = self::lookup( Concourio_Fraud::ip() );
 		}
 		$c = strtoupper( (string) $c );
-		self::$country = (string) apply_filters( 'md_concours_country', preg_match( '/^[A-Z]{2}$/', $c ) ? $c : '' );
+		self::$country = (string) apply_filters( 'concourio_country', preg_match( '/^[A-Z]{2}$/', $c ) ? $c : '' );
 		return self::$country;
 	}
 
@@ -137,7 +137,7 @@ class MD_Concours_Geo {
 			return '';
 		}
 		try {
-			$db  = new MD_Concours_Mmdb( $path );
+			$db  = new Concourio_Mmdb( $path );
 			$rec = $db->get( $ip );
 			$db->close();
 		} catch ( Exception $e ) {
@@ -173,17 +173,17 @@ class MD_Concours_Geo {
 			$error = $r;
 		}
 		$info          = self::db_info();
-		$info['error'] = $error ? $error->get_error_message() : __( 'Download failed.', 'md-concours' );
+		$info['error'] = $error ? $error->get_error_message() : __( 'Download failed.', 'concourio' );
 		unset( $info['ok'] );
 		update_option( self::OPTION, $info, false );
-		return $error ? $error : new WP_Error( 'mdc_geo', __( 'Download failed.', 'md-concours' ) );
+		return $error ? $error : new WP_Error( 'concourio_geo', __( 'Download failed.', 'concourio' ) );
 	}
 
 	/** Décompresse le fichier .gz, vérifie qu'il est lisible, puis remplace l'ancienne base. */
 	private static function install( $gz, $month ) {
 		$path = self::db_path();
 		if ( ! wp_mkdir_p( dirname( $path ) ) ) {
-			return new WP_Error( 'mdc_geo', /* translators: %s: folder path. */ sprintf( __( 'Cannot create the folder %s.', 'md-concours' ), dirname( $path ) ) );
+			return new WP_Error( 'concourio_geo', /* translators: %s: folder path. */ sprintf( __( 'Cannot create the folder %s.', 'concourio' ), dirname( $path ) ) );
 		}
 		$index = dirname( $path ) . '/index.php';
 		if ( ! file_exists( $index ) ) {
@@ -193,7 +193,7 @@ class MD_Concours_Geo {
 		$in  = gzopen( $gz, 'rb' );
 		$out = fopen( $new, 'wb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
 		if ( ! $in || ! $out ) {
-			return new WP_Error( 'mdc_geo', /* translators: %s: folder path. */ sprintf( __( 'Cannot write the database to %s.', 'md-concours' ), dirname( $path ) ) );
+			return new WP_Error( 'concourio_geo', /* translators: %s: folder path. */ sprintf( __( 'Cannot write the database to %s.', 'concourio' ), dirname( $path ) ) );
 		}
 		while ( ! gzeof( $in ) ) {
 			fwrite( $out, gzread( $in, 1 << 16 ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
@@ -201,15 +201,15 @@ class MD_Concours_Geo {
 		gzclose( $in );
 		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 		try {
-			$db = new MD_Concours_Mmdb( $new );
+			$db = new Concourio_Mmdb( $new );
 			$db->close();
 		} catch ( Exception $e ) {
 			wp_delete_file( $new );
-			return new WP_Error( 'mdc_geo', /* translators: %s: month (YYYY-MM). */ sprintf( __( 'The downloaded file (%s) is not a valid database.', 'md-concours' ), $month ) );
+			return new WP_Error( 'concourio_geo', /* translators: %s: month (YYYY-MM). */ sprintf( __( 'The downloaded file (%s) is not a valid database.', 'concourio' ), $month ) );
 		}
 		if ( ! rename( $new, $path ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
 			wp_delete_file( $new );
-			return new WP_Error( 'mdc_geo', __( 'Cannot replace the old database.', 'md-concours' ) );
+			return new WP_Error( 'concourio_geo', __( 'Cannot replace the old database.', 'concourio' ) );
 		}
 		return true;
 	}
@@ -229,31 +229,31 @@ class MD_Concours_Geo {
 
 	/** Source utilisée pour la requête en cours (affichage admin), '' si aucune. */
 	public static function source_label() {
-		if ( has_filter( 'md_concours_pre_country' ) ) {
-			return __( 'mdc_pre_country filter', 'md-concours' );
+		if ( has_filter( 'concourio_pre_country' ) ) {
+			return __( 'concourio_pre_country filter', 'concourio' );
 		}
 		if ( ! empty( $_SERVER['HTTP_CF_IPCOUNTRY'] ) ) {
 			return 'Cloudflare';
 		}
 		if ( null !== self::from_server() ) {
-			return __( 'server header', 'md-concours' );
+			return __( 'server header', 'concourio' );
 		}
 		$i = self::db_info();
-		return $i['ok'] ? __( 'DB-IP database', 'md-concours' ) . ( $i['date'] ? ' (' . $i['date'] . ')' : '' ) : '';
+		return $i['ok'] ? __( 'DB-IP database', 'concourio' ) . ( $i['date'] ? ' (' . $i['date'] . ')' : '' ) : '';
 	}
 
 	/* ------------------------------------------------- Restriction d'un concours */
 
 	public static function default_message( $count = 1 ) {
 		if ( $count > 1 ) {
-			return __( 'This giveaway is open only to people living in one of these countries: {countries}. Prizes are only shipped to an address in one of these countries.', 'md-concours' );
+			return __( 'This giveaway is open only to people living in one of these countries: {countries}. Prizes are only shipped to an address in one of these countries.', 'concourio' );
 		}
-		return __( 'This giveaway is open only to people living in this country: {countries}. Prizes are only shipped to an address in this country.', 'md-concours' );
+		return __( 'This giveaway is open only to people living in this country: {countries}. Prizes are only shipped to an address in this country.', 'concourio' );
 	}
 
 	/** Message d'avertissement du concours, balise {pays} remplacée. */
 	public static function message( $contest_id ) {
-		$s       = MD_Concours_Contest::settings( $contest_id );
+		$s       = Concourio_Contest::settings( $contest_id );
 		$allowed = self::allowed( $contest_id );
 		$msg     = trim( (string) $s['geo_message'] );
 		$msg     = '' !== $msg ? $msg : self::default_message( count( $allowed ) );
@@ -263,7 +263,7 @@ class MD_Concours_Geo {
 
 	/** Pays autorisés du concours ([] = pas de restriction). */
 	public static function allowed( $contest_id ) {
-		$s = MD_Concours_Contest::settings( $contest_id );
+		$s = Concourio_Contest::settings( $contest_id );
 		return ( $s['geo_limit'] && $s['geo_countries'] ) ? array_values( (array) $s['geo_countries'] ) : array();
 	}
 
@@ -282,7 +282,7 @@ class MD_Concours_Geo {
  * Lit le fichier à la demande (fseek) : quelques kilo-octets lus par recherche.
  * Spécification : https://maxmind.github.io/MaxMind-DB/
  */
-class MD_Concours_Mmdb {
+class Concourio_Mmdb {
 
 	const BLOCK = 4096;
 

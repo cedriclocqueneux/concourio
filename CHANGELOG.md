@@ -1,6 +1,14 @@
 # Changelog
 
-All notable changes to MD Concours.
+All notable changes to Concourio (named MD Concours before 2.0).
+
+## 2.0.0
+- Renamed **Concourio** (slug `concourio`, text domain `concourio`). Classes `Concourio_*`, constants `CONCOURIO_*`, hooks `concourio_*`, shortcodes `[concourio]` / `[concourio_promo]`, block `concourio/promo`, REST namespace `concourio/v1`, stored data `concourio_*` / `_concourio_*`.
+- Automatic migration from MD Concours: tables, giveaways (post type), meta, options, widgets, shortcodes and blocks in the content, geolocation database; MD Concours is deactivated on activation. `MD_CONCOURS_…` / `MDC_…` API key constants still work.
+- Widget REST routes only answer for published giveaways (or for users who can edit them).
+- (contest, e-mail) index limited to 150 characters of the e-mail (767-byte limit of older MySQL); the schema version is only saved once the tables exist. Database version 4.
+- Translations: no more `load_plugin_textdomain()`; `.po`/`.mo` files kept in the repository but not shipped.
+- Readme: accurate description of external services and of the country warning.
 
 ## 1.8.0
 - Optional draw exclusions (giveaway listing sites, connection outside the giveaway countries), set per giveaway and adjustable at draw time. `{exclusions}` rules tag, added to the rules template.

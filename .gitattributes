@@ -7,3 +7,5 @@ LISEZMOI.md export-ignore
 .gitignore export-ignore
 README.md export-ignore
 CHANGELOG.md export-ignore
+languages/*.po export-ignore
+languages/*.mo export-ignore
