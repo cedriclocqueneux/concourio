@@ -1,4 +1,4 @@
-/* MD Concours – mise en avant d'un concours (accueil, barre latérale).
+/* Concourio – mise en avant d'un concours (accueil, barre latérale).
    Carte sombre façon « spotlight », couleur principale pour le bouton et les accents.
    Personnalisable : .mdc-promo { --mdc-accent: …; --mdc-promo-bg: …; --mdc-promo-radius: …; } */
 .mdc-promo {

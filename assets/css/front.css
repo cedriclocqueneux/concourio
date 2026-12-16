@@ -1,4 +1,4 @@
-/* MD Concours – widget public.
+/* Concourio – widget public.
    Reprend la police et la couleur du texte du thème ; fonctionne sur fond clair comme sombre.
    Variables personnalisables dans le thème : .mdc { --mdc-accent: …; --mdc-radius: …; } */
 .mdc {

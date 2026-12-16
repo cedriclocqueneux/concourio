@@ -80,7 +80,7 @@ The draw happens in **Giveaways → Participants**: *Suggest a random winner*, t
 - **Actions**: `concourio_participant_created`, `concourio_action_completed`, `concourio_newsletter_subscribed`, `concourio_winner_accepted`, `concourio_winners_drawn`.
 - **Template**: copy `templates/widget.php` to `your-theme/concourio/widget.php` to override it.
 - **CSS variables**: `--mdc-accent`, `--mdc-radius`, `--mdc-promo-bg`…
-- **API keys**: they can be defined in `wp-config.php` with `MD_CONCOURS_BREVO_API_KEY` and `MD_CONCOURS_MAILCHIMP_API_KEY` (the older `MDC_…` names still work).
+- **API keys**: they can be defined in `wp-config.php` with `CONCOURIO_BREVO_API_KEY` and `CONCOURIO_MAILCHIMP_API_KEY` (the older `MD_CONCOURS_…` and `MDC_…` names still work).
 
 ## External services
 

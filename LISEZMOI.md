@@ -34,7 +34,7 @@ Avis Trustpilot · Visiter une page · Parrainage (« Envoyer à un ami ») · Q
 
 - **Brevo** : clé API v3, ID de liste, attributs PRENOM/NOM (ou FIRSTNAME/LASTNAME). Double opt-in possible avec un modèle Brevo contenant `{{ doubleoptin }}`.
 - **Mailchimp** : clé API (se termine par `-us21`…), ID d’audience, champs FNAME/LNAME. En double opt-in, Mailchimp envoie l’e-mail de confirmation.
-- Les clés peuvent aussi être placées dans `wp-config.php` : `MD_CONCOURS_BREVO_API_KEY`, `MD_CONCOURS_MAILCHIMP_API_KEY` (les anciens noms `MDC_…` fonctionnent toujours).
+- Les clés peuvent aussi être placées dans `wp-config.php` : `CONCOURIO_BREVO_API_KEY`, `CONCOURIO_MAILCHIMP_API_KEY` (les anciens noms `MD_CONCOURS_…` et `MDC_…` fonctionnent toujours).
 - Les erreurs sont visibles en bas de Concours → Réglages.
 
 ## Règlement
