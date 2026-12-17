@@ -370,7 +370,7 @@ class Concourio_Admin {
 		$code = '[concourio id="' . (int) $post->ID . '"]';
 		echo '<p>' . esc_html__( 'Paste this code into a post or a page (“Shortcode” block):', 'concourio' ) . '</p>';
 		echo '<input type="text" readonly class="widefat mdc-code" value="' . esc_attr( $code ) . '" onfocus="this.select()">';
-		$url = add_query_arg( array( 'post_type' => CONCOURIO_CPT, 'page' => 'concourio-participants', 'contest' => $post->ID ), admin_url( 'edit.php' ) );
+		$url = self::page_url( $post->ID );
 		$t   = Concourio_Participants::totals( $post->ID );
 		/* translators: 1: number of participants, 2: number of entries. */
 		echo '<p>' . sprintf( esc_html__( '%1$s participant(s), %2$s entry(ies)', 'concourio' ), '<strong>' . (int) $t['participants'] . '</strong>', '<strong>' . (int) $t['entries'] . '</strong>' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -510,7 +510,7 @@ class Concourio_Admin {
 
 	public static function row_actions( $actions, $post ) {
 		if ( CONCOURIO_CPT === $post->post_type ) {
-			$url                      = add_query_arg( array( 'post_type' => CONCOURIO_CPT, 'page' => 'concourio-participants', 'contest' => $post->ID ), admin_url( 'edit.php' ) );
+			$url                      = self::page_url( $post->ID );
 			$actions['concourio_particip'] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Participants', 'concourio' ) . '</a>';
 		}
 		return $actions;
@@ -518,22 +518,63 @@ class Concourio_Admin {
 
 	/* ------------------------------------------------------ Participants */
 
-	private static function page_url( $contest, $extra = array() ) {
+	const VIEW_NONCE = 'concourio_view';
+	const VIEW_FIELD = 'concourio_nonce';
+
+	/**
+	 * Admin page URL carrying a nonce: the parameters of the plugin's admin screens
+	 * (giveaway, search, page, messages) are only read when this nonce is valid.
+	 *
+	 * @param string $page Admin page slug.
+	 * @param array  $args Query parameters.
+	 */
+	public static function admin_url( $page, $args = array() ) {
 		return add_query_arg(
 			array_merge(
 				array(
 					'post_type' => CONCOURIO_CPT,
-					'page'      => 'concourio-participants',
-					'contest'   => $contest,
+					'page'      => $page,
 				),
-				$extra
+				$args,
+				array( self::VIEW_FIELD => wp_create_nonce( self::VIEW_NONCE ) )
 			),
 			admin_url( 'edit.php' )
 		);
 	}
 
+	/** Hidden nonce field for the GET forms of the admin screens. */
+	private static function view_field() {
+		return '<input type="hidden" name="' . esc_attr( self::VIEW_FIELD ) . '" value="' . esc_attr( wp_create_nonce( self::VIEW_NONCE ) ) . '">';
+	}
+
+	/**
+	 * Display parameters of the admin screens, read only if the request carries a valid nonce.
+	 * Without it, every parameter keeps its default value.
+	 *
+	 * @param string $key     Parameter.
+	 * @param string $type    int, key or text.
+	 * @param mixed  $default Default value.
+	 */
+	private static function view_param( $key, $type = 'int', $default = 0 ) {
+		if ( ! isset( $_GET[ self::VIEW_FIELD ], $_GET[ $key ] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_GET[ self::VIEW_FIELD ] ) ), self::VIEW_NONCE ) ) {
+			return $default;
+		}
+		$value = wp_unslash( $_GET[ $key ] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized just below, per type.
+		if ( ! is_string( $value ) ) {
+			return $default;
+		}
+		if ( 'int' === $type ) {
+			return absint( $value );
+		}
+		return 'key' === $type ? sanitize_key( $value ) : sanitize_text_field( $value );
+	}
+
+	private static function page_url( $contest, $extra = array() ) {
+		return self::admin_url( 'concourio-participants', array_merge( array( 'contest' => $contest ), $extra ) );
+	}
+
 	public static function page_participants() {
-		$contest  = isset( $_GET['contest'] ) ? absint( $_GET['contest'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$contest  = self::view_param( 'contest' );
 		$contests = get_posts(
 			array(
 				'post_type'   => CONCOURIO_CPT,
@@ -541,9 +582,16 @@ class Concourio_Admin {
 				'numberposts' => 200,
 			)
 		);
+		// Only the giveaways the current user may edit (private giveaways of other authors are left out).
+		$contests = array_filter(
+			$contests,
+			function ( $c ) {
+				return current_user_can( 'edit_post', $c->ID );
+			}
+		);
 		echo '<div class="wrap mdc-admin"><h1>' . esc_html__( 'Participants', 'concourio' ) . '</h1>';
 
-		echo '<form method="get" class="mdc-picker"><input type="hidden" name="post_type" value="' . esc_attr( CONCOURIO_CPT ) . '"><input type="hidden" name="page" value="concourio-participants">';
+		echo '<form method="get" class="mdc-picker"><input type="hidden" name="post_type" value="' . esc_attr( CONCOURIO_CPT ) . '"><input type="hidden" name="page" value="concourio-participants">' . self::view_field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in view_field().
 		echo '<select name="contest" onchange="this.form.submit()"><option value="">' . esc_html__( 'Choose a giveaway…', 'concourio' ) . '</option>';
 		foreach ( $contests as $c ) {
 			echo '<option value="' . (int) $c->ID . '" ' . selected( $contest, $c->ID, false ) . '>' . esc_html( get_the_title( $c ) . ' (' . self::status_label( Concourio_Contest::status( $c->ID ) ) . ')' ) . '</option>';
@@ -601,12 +649,12 @@ class Concourio_Admin {
 		echo '<h2>' . esc_html__( 'List of participants', 'concourio' ) . '</h2>';
 		echo '<p><a class="button" href="' . esc_url( $export ) . '">' . esc_html__( 'Export to CSV (Excel)', 'concourio' ) . '</a></p>';
 
-		$q      = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$paged  = max( 1, isset( $_GET['paged'] ) ? absint( $_GET['paged'] ) : 1 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$q      = self::view_param( 's', 'text', '' );
+		$paged  = max( 1, self::view_param( 'paged', 'int', 1 ) );
 		$per    = 50;
 		list( $rows, $total ) = Concourio_Participants::query( $contest, $q, $per, ( $paged - 1 ) * $per );
 
-		echo '<form method="get" class="mdc-search"><input type="hidden" name="post_type" value="' . esc_attr( CONCOURIO_CPT ) . '"><input type="hidden" name="page" value="concourio-participants"><input type="hidden" name="contest" value="' . (int) $contest . '">';
+		echo '<form method="get" class="mdc-search"><input type="hidden" name="post_type" value="' . esc_attr( CONCOURIO_CPT ) . '"><input type="hidden" name="page" value="concourio-participants"><input type="hidden" name="contest" value="' . (int) $contest . '">' . self::view_field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in view_field().
 		echo '<input type="search" name="s" value="' . esc_attr( $q ) . '" placeholder="' . esc_attr__( 'Name or e-mail', 'concourio' ) . '"> <button class="button">' . esc_html__( 'Search', 'concourio' ) . '</button></form>';
 
 		echo '<table class="widefat mdc-ptable"><thead><tr><th>' . esc_html__( 'Participant', 'concourio' ) . '</th><th>' . esc_html__( 'E-mail', 'concourio' ) . '</th><th>' . esc_html__( 'Entries', 'concourio' ) . '</th><th>' . esc_html__( 'Guessed country', 'concourio' ) . '</th><th>' . esc_html__( 'Origin', 'concourio' ) . '</th><th>' . esc_html__( 'E-mail confirmed', 'concourio' ) . '</th><th>' . esc_html__( 'Newsletter', 'concourio' ) . '</th><th>' . esc_html__( 'Referred', 'concourio' ) . '</th><th>' . esc_html__( 'Signed up', 'concourio' ) . '</th><th></th></tr></thead>';
@@ -1442,13 +1490,11 @@ class Concourio_Admin {
 		$provider = isset( $_GET['provider'] ) ? sanitize_key( $_GET['provider'] ) : 'brevo';
 		$lists    = Concourio_Newsletter::lists( $provider, true );
 		$args     = array(
-			'post_type'    => CONCOURIO_CPT,
-			'page'         => 'concourio-settings',
-			'concourio_test'     => $provider,
-			'concourio_test_ok'  => $lists ? 1 : 0,
-			'concourio_test_n'   => count( $lists ),
+			'concourio_test'    => $provider,
+			'concourio_test_ok' => $lists ? 1 : 0,
+			'concourio_test_n'  => count( $lists ),
 		);
-		wp_safe_redirect( add_query_arg( $args, admin_url( 'edit.php' ) ) );
+		wp_safe_redirect( self::admin_url( 'concourio-settings', $args ) );
 		exit;
 	}
 
@@ -1463,7 +1509,7 @@ class Concourio_Admin {
 		} else {
 			$msg = true === Concourio_Geo::download() ? 'geo_ok' : 'geo_error';
 		}
-		wp_safe_redirect( add_query_arg( array( 'post_type' => CONCOURIO_CPT, 'page' => 'concourio-settings', 'concourio_msg' => $msg ), admin_url( 'edit.php' ) ) . '#mdc-geo-settings' );
+		wp_safe_redirect( self::admin_url( 'concourio-settings', array( 'concourio_msg' => $msg ) ) . '#mdc-geo-settings' );
 		exit;
 	}
 
@@ -1504,11 +1550,11 @@ class Concourio_Admin {
 
 	public static function notices() {
 		$screen = get_current_screen();
-		if ( ! $screen || CONCOURIO_CPT !== $screen->post_type || empty( $_GET['concourio_msg'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$msg = self::view_param( 'concourio_msg', 'key', '' );
+		if ( ! $screen || CONCOURIO_CPT !== $screen->post_type || '' === $msg ) {
 			return;
 		}
-		$msg  = sanitize_key( $_GET['concourio_msg'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$n    = isset( $_GET['n'] ) ? absint( $_GET['n'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$n    = self::view_param( 'n' );
 		$text = array(
 			'proposed'          => __( 'A participant has been drawn: accept or refuse them.', 'concourio' ),
 			'pending'           => __( 'A suggestion is already waiting for your decision for this draw.', 'concourio' ),
@@ -1596,13 +1642,13 @@ class Concourio_Admin {
 		$o = Concourio_Settings::OPTION;
 		echo '<div class="wrap mdc-admin"><h1>' . esc_html__( 'General giveaway settings', 'concourio' ) . '</h1>';
 
-		if ( isset( $_GET['concourio_test'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$prov  = sanitize_key( $_GET['concourio_test'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$ok    = ! empty( $_GET['concourio_test_ok'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$prov = self::view_param( 'concourio_test', 'key', '' );
+		if ( '' !== $prov ) {
+			$ok    = (bool) self::view_param( 'concourio_test_ok' );
 			$label = isset( Concourio_Newsletter::providers()[ $prov ] ) ? Concourio_Newsletter::providers()[ $prov ] : $prov;
 			if ( $ok ) {
 				/* translators: 1: service name, 2: number of lists. */
-				echo '<div class="notice notice-success"><p>' . esc_html( sprintf( __( 'Connected to %1$s: %2$d list(s) found.', 'concourio' ), $label, ( isset( $_GET['concourio_test_n'] ) ? absint( $_GET['concourio_test_n'] ) : 0 ) ) ) . '</p></div>'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+				echo '<div class="notice notice-success"><p>' . esc_html( sprintf( __( 'Connected to %1$s: %2$d list(s) found.', 'concourio' ), $label, self::view_param( 'concourio_test_n' ) ) ) . '</p></div>';
 			} else {
 				/* translators: %s: service name. */
 				echo '<div class="notice notice-error"><p>' . esc_html( sprintf( __( 'Cannot connect to %s, or no lists. See the log at the bottom of the page.', 'concourio' ), $label ) ) . '</p></div>';

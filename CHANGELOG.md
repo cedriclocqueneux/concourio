@@ -2,6 +2,9 @@
 
 All notable changes to Concourio (named MD Concours before 2.0).
 
+## 2.0.1
+- Admin screens: display parameters (giveaway, search, page, messages) are only read with a valid nonce (`concourio_view`); the giveaway selector on the Participants page only lists giveaways the user can edit.
+
 ## 2.0.0
 - Renamed **Concourio** (slug `concourio`, text domain `concourio`). Classes `Concourio_*`, constants `CONCOURIO_*`, hooks `concourio_*`, shortcodes `[concourio]` / `[concourio_promo]`, block `concourio/promo`, REST namespace `concourio/v1`, stored data `concourio_*` / `_concourio_*`.
 - Automatic migration from MD Concours: tables, giveaways (post type), meta, options, widgets, shortcodes and blocks in the content, geolocation database; MD Concours is deactivated on activation. `MD_CONCOURS_…` / `MDC_…` API key constants still work.

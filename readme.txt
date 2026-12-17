@@ -4,7 +4,7 @@ Tags: giveaway, contest, sweepstakes, advent calendar, prize draw
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,9 @@ This plugin connects to the following third-party services, only for features yo
 RafflePress is a trademark of its owner. Concourio is an independent project: it is not affiliated with, endorsed by or sponsored by RafflePress. The name is only used to describe compatibility with existing RafflePress shortcodes and blocks. Other product names mentioned belong to their respective owners.
 
 == Changelog ==
+
+= 2.0.1 =
+* Admin screens: display parameters (giveaway, search, page, messages) are only read with a valid nonce, and the giveaway selector only lists giveaways the user can edit.
 
 = 2.0.0 =
 * The plugin is renamed Concourio (formerly MD Concours). Giveaways, participants, settings, widgets and shortcodes of MD Concours are taken over automatically; MD Concours is deactivated when Concourio is activated.
