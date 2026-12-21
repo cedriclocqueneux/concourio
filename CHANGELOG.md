@@ -2,6 +2,11 @@
 
 All notable changes to Concourio (named MD Concours before 2.0).
 
+## 2.0.2
+- At most one e-mail (confirmation or resume link) per participant every 10 minutes.
+- Late escaping: HTML built by the admin screens is printed through `wp_kses()` with `Concourio_Admin::allowed_html()`, the promotion widget through `Concourio_Promo::allowed_html()`, widget wrappers and the rules template through `wp_kses_post()`.
+- Migration: the country database is also moved when `uploads/concourio/` already exists without it.
+
 ## 2.0.1
 - Admin screens: display parameters (giveaway, search, page, messages) are only read with a valid nonce (`concourio_view`); the giveaway selector on the Participants page only lists giveaways the user can edit.
 

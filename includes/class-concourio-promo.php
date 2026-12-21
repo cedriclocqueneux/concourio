@@ -243,6 +243,41 @@ class Concourio_Promo {
 	/**
 	 * @param array $args id (int|'auto'), layout (banner|card), button (texte du bouton).
 	 */
+	/**
+	 * Tags and attributes of the promotion card, for wp_kses() when it is printed by the widget.
+	 * The card keeps its post thumbnail (img with srcset) and the countdown data-* attributes.
+	 */
+	public static function allowed_html() {
+		$common = array(
+			'class'       => true,
+			'style'       => true,
+			'title'       => true,
+			'aria-label'  => true,
+			'aria-hidden' => true,
+			'data-*'      => true,
+		);
+		$out    = array();
+		foreach ( array( 'aside', 'div', 'p', 'span', 'small', 'b', 'strong', 'em' ) as $tag ) {
+			$out[ $tag ] = $common;
+		}
+		$out['a']   = $common + array(
+			'href'     => true,
+			'tabindex' => true,
+		);
+		$out['img'] = $common + array(
+			'src'           => true,
+			'srcset'        => true,
+			'sizes'         => true,
+			'alt'           => true,
+			'width'         => true,
+			'height'        => true,
+			'loading'       => true,
+			'decoding'      => true,
+			'fetchpriority' => true,
+		);
+		return $out;
+	}
+
 	public static function render( $args ) {
 		$id = self::pick( isset( $args['id'] ) ? $args['id'] : 'auto' );
 		if ( ! $id ) {

@@ -71,7 +71,7 @@ if ( $concourio_theme_tpl && __FILE__ !== $concourio_theme_tpl ) {
 
 	<?php if ( 'text' === $concourio_rules['mode'] ) : ?>
 		<p class="mdc-foot"><span aria-hidden="true">📄</span> <button type="button" class="mdc-link" data-mdc-rules><?php esc_html_e( 'Contest rules', 'concourio' ); ?></button></p>
-		<template class="mdc-rules-tpl"><?php echo Concourio_Rules::render( $id, get_permalink() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- filtré par wp_kses_post. ?></template>
+		<template class="mdc-rules-tpl"><?php echo wp_kses_post( Concourio_Rules::render( $id, get_permalink() ) ); ?></template>
 	<?php elseif ( $concourio_rules['mode'] ) : ?>
 		<p class="mdc-foot"><span aria-hidden="true">📄</span> <a href="<?php echo esc_url( $concourio_rules['url'] ); ?>" target="_blank" rel="noopener" data-mdc-rules><?php esc_html_e( 'Contest rules', 'concourio' ); ?></a></p>
 	<?php endif; ?>

@@ -3,7 +3,7 @@
  * Plugin Name:       Concourio
  * Plugin URI:        https://github.com/cedriclocqueneux/concourio
  * Description:       Giveaways, prize draws and advent calendars on your own site: bonus actions (social networks, referrals, questions, polls), newsletter sign-up (Brevo, Mailchimp), manual draw, rules template, country warning. Can take over old RafflePress giveaway shortcodes.
- * Version:           2.0.1
+ * Version:           2.0.2
  * Author:            Maison et Domotique
  * Author URI:        https://www.maison-et-domotique.com/
  * Requires at least: 6.2
@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CONCOURIO_VERSION', '2.0.1' );
+define( 'CONCOURIO_VERSION', '2.0.2' );
 define( 'CONCOURIO_FILE', __FILE__ );
 define( 'CONCOURIO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CONCOURIO_URL', plugin_dir_url( __FILE__ ) );

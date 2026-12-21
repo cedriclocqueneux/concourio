@@ -28,9 +28,11 @@ class Concourio_Mail {
 	 * @param string $reason confirm | resume
 	 */
 	public static function send_link( $p, $reason ) {
+		// At most one e-mail (confirmation or resume link) per participant every 10 minutes,
+		// however many times the public sign-up form is sent again.
 		$lock = 'concourio_mail_' . $p->id;
-		if ( 'resume' === $reason && get_transient( $lock ) ) {
-			return false; // An e-mail was already sent less than 10 minutes ago.
+		if ( get_transient( $lock ) ) {
+			return false;
 		}
 		set_transient( $lock, 1, 10 * MINUTE_IN_SECONDS );
 

@@ -141,11 +141,15 @@ class Concourio_Migrate {
 		$up  = wp_upload_dir( null, false );
 		$old = trailingslashit( $up['basedir'] ) . 'md-concours';
 		$new = trailingslashit( $up['basedir'] ) . Concourio_Geo::DIR;
-		if ( is_dir( $old ) && ! file_exists( $new ) ) {
+		if ( is_dir( $old ) ) {
 			global $wp_filesystem;
 			require_once ABSPATH . 'wp-admin/includes/file.php';
 			if ( WP_Filesystem() && $wp_filesystem ) {
-				$wp_filesystem->move( $old, $new );
+				if ( ! file_exists( $new ) ) {
+					$wp_filesystem->move( $old, $new );
+				} elseif ( ! file_exists( $new . '/' . Concourio_Geo::FILE ) && file_exists( $old . '/' . Concourio_Geo::FILE ) ) {
+					$wp_filesystem->move( $old . '/' . Concourio_Geo::FILE, $new . '/' . Concourio_Geo::FILE );
+				}
 			}
 		}
 

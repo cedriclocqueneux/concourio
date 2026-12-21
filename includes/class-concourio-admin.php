@@ -293,7 +293,7 @@ class Concourio_Admin {
 		if ( ! $src ) {
 			$url = add_query_arg( array( 'post_type' => CONCOURIO_CPT, 'page' => 'concourio-settings' ), admin_url( 'edit.php' ) ) . '#mdc-geo-settings';
 			/* translators: %s: link to the settings. */
-			echo '<p class="mdc-warn">' . sprintf( esc_html__( 'No geolocation source is available yet: %s in the settings.', 'concourio' ), '<a href="' . esc_url( $url ) . '">' . esc_html__( 'download the country database', 'concourio' ) . '</a>' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( '<p class="mdc-warn">' . sprintf( esc_html__( 'No geolocation source is available yet: %s in the settings.', 'concourio' ), '<a href="' . esc_url( $url ) . '">' . esc_html__( 'download the country database', 'concourio' ) . '</a>' ) . '</p>', self::allowed_html() );
 		}
 		echo '</div>';
 	}
@@ -334,7 +334,7 @@ class Concourio_Admin {
 		foreach ( Concourio_Rules::tags() as $tag => $desc ) {
 			$tags[] = '<code title="' . esc_attr( $desc ) . '">' . esc_html( $tag ) . '</code>';
 		}
-		echo '<p class="description">' . esc_html__( 'Tags replaced on display:', 'concourio' ) . ' ' . implode( ' ', $tags ) . '. ' . esc_html__( 'Organizer, address and contact e-mail are set in Giveaways → Settings.', 'concourio' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo wp_kses( '<p class="description">' . esc_html__( 'Tags replaced on display:', 'concourio' ) . ' ' . implode( ' ', $tags ) . '. ' . esc_html__( 'Organizer, address and contact e-mail are set in Giveaways → Settings.', 'concourio' ) . '</p>', self::allowed_html() );
 		echo '</div>';
 
 		echo '<div class="mdc-rules-pane" data-rules="pdf">';
@@ -373,7 +373,7 @@ class Concourio_Admin {
 		$url = self::page_url( $post->ID );
 		$t   = Concourio_Participants::totals( $post->ID );
 		/* translators: 1: number of participants, 2: number of entries. */
-		echo '<p>' . sprintf( esc_html__( '%1$s participant(s), %2$s entry(ies)', 'concourio' ), '<strong>' . (int) $t['participants'] . '</strong>', '<strong>' . (int) $t['entries'] . '</strong>' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo wp_kses( '<p>' . sprintf( esc_html__( '%1$s participant(s), %2$s entry(ies)', 'concourio' ), '<strong>' . (int) $t['participants'] . '</strong>', '<strong>' . (int) $t['entries'] . '</strong>' ) . '</p>', self::allowed_html() );
 		echo '<p><a class="button" href="' . esc_url( $url ) . '">' . esc_html__( 'Participants and prize draw', 'concourio' ) . '</a></p>';
 
 		/* Reprise d'un ancien concours RafflePress */
@@ -390,7 +390,7 @@ class Concourio_Admin {
 			echo '<input type="number" min="0" id="mdc-rp" name="mdc[rp_id]" value="' . ( $rp ? (int) $rp : '' ) . '" class="small-text" placeholder="ID">';
 		}
 		/* translators: %s: RafflePress shortcode. */
-		echo '<p class="description">' . sprintf( esc_html__( 'Posts that contain this RafflePress giveaway (%s shortcode or RafflePress block) will show this giveaway instead, once it is published. No need to edit the posts.', 'concourio' ), '<code>[rafflepress id="…"]</code>' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo wp_kses( '<p class="description">' . sprintf( esc_html__( 'Posts that contain this RafflePress giveaway (%s shortcode or RafflePress block) will show this giveaway instead, once it is published. No need to edit the posts.', 'concourio' ), '<code>[rafflepress id="…"]</code>' ) . '</p>', self::allowed_html() );
 	}
 
 	private static function sanitize_countries( $in ) {
@@ -518,6 +518,41 @@ class Concourio_Admin {
 
 	/* ------------------------------------------------------ Participants */
 
+	/**
+	 * Tags and attributes allowed in the HTML built by the admin screens (participant details,
+	 * statistics, winners, notices). Used with wp_kses() when that HTML is printed.
+	 */
+	public static function allowed_html() {
+		$common = array(
+			'class'         => true,
+			'style'         => true,
+			'title'         => true,
+			'id'            => true,
+			'hidden'        => true,
+			'aria-label'    => true,
+			'aria-hidden'   => true,
+			'aria-expanded' => true,
+			'aria-controls' => true,
+		);
+		$tags   = array( 'span', 'small', 'strong', 'b', 'em', 'i', 'code', 'br', 'p', 'div', 'ul', 'ol', 'li', 'h2', 'h3', 'h4', 'table', 'thead', 'tbody', 'tr', 'blockquote', 'time', 'abbr', 'mark' );
+		$out    = array();
+		foreach ( $tags as $tag ) {
+			$out[ $tag ] = $common;
+		}
+		$out['a']      = $common + array(
+			'href'   => true,
+			'target' => true,
+			'rel'    => true,
+		);
+		$out['th']     = $common + array(
+			'colspan' => true,
+			'scope'   => true,
+		);
+		$out['td']     = $common + array( 'colspan' => true );
+		$out['button'] = $common + array( 'type' => true );
+		return $out;
+	}
+
 	const VIEW_NONCE = 'concourio_view';
 	const VIEW_FIELD = 'concourio_nonce';
 
@@ -540,11 +575,6 @@ class Concourio_Admin {
 			),
 			admin_url( 'edit.php' )
 		);
-	}
-
-	/** Hidden nonce field for the GET forms of the admin screens. */
-	private static function view_field() {
-		return '<input type="hidden" name="' . esc_attr( self::VIEW_FIELD ) . '" value="' . esc_attr( wp_create_nonce( self::VIEW_NONCE ) ) . '">';
 	}
 
 	/**
@@ -591,7 +621,7 @@ class Concourio_Admin {
 		);
 		echo '<div class="wrap mdc-admin"><h1>' . esc_html__( 'Participants', 'concourio' ) . '</h1>';
 
-		echo '<form method="get" class="mdc-picker"><input type="hidden" name="post_type" value="' . esc_attr( CONCOURIO_CPT ) . '"><input type="hidden" name="page" value="concourio-participants">' . self::view_field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in view_field().
+		echo '<form method="get" class="mdc-picker"><input type="hidden" name="post_type" value="' . esc_attr( CONCOURIO_CPT ) . '"><input type="hidden" name="page" value="concourio-participants">' . '<input type="hidden" name="' . esc_attr( self::VIEW_FIELD ) . '" value="' . esc_attr( wp_create_nonce( self::VIEW_NONCE ) ) . '">';
 		echo '<select name="contest" onchange="this.form.submit()"><option value="">' . esc_html__( 'Choose a giveaway…', 'concourio' ) . '</option>';
 		foreach ( $contests as $c ) {
 			echo '<option value="' . (int) $c->ID . '" ' . selected( $contest, $c->ID, false ) . '>' . esc_html( get_the_title( $c ) . ' (' . self::status_label( Concourio_Contest::status( $c->ID ) ) . ')' ) . '</option>';
@@ -654,7 +684,7 @@ class Concourio_Admin {
 		$per    = 50;
 		list( $rows, $total ) = Concourio_Participants::query( $contest, $q, $per, ( $paged - 1 ) * $per );
 
-		echo '<form method="get" class="mdc-search"><input type="hidden" name="post_type" value="' . esc_attr( CONCOURIO_CPT ) . '"><input type="hidden" name="page" value="concourio-participants"><input type="hidden" name="contest" value="' . (int) $contest . '">' . self::view_field(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in view_field().
+		echo '<form method="get" class="mdc-search"><input type="hidden" name="post_type" value="' . esc_attr( CONCOURIO_CPT ) . '"><input type="hidden" name="page" value="concourio-participants"><input type="hidden" name="contest" value="' . (int) $contest . '">' . '<input type="hidden" name="' . esc_attr( self::VIEW_FIELD ) . '" value="' . esc_attr( wp_create_nonce( self::VIEW_NONCE ) ) . '">';
 		echo '<input type="search" name="s" value="' . esc_attr( $q ) . '" placeholder="' . esc_attr__( 'Name or e-mail', 'concourio' ) . '"> <button class="button">' . esc_html__( 'Search', 'concourio' ) . '</button></form>';
 
 		echo '<table class="widefat mdc-ptable"><thead><tr><th>' . esc_html__( 'Participant', 'concourio' ) . '</th><th>' . esc_html__( 'E-mail', 'concourio' ) . '</th><th>' . esc_html__( 'Entries', 'concourio' ) . '</th><th>' . esc_html__( 'Guessed country', 'concourio' ) . '</th><th>' . esc_html__( 'Origin', 'concourio' ) . '</th><th>' . esc_html__( 'E-mail confirmed', 'concourio' ) . '</th><th>' . esc_html__( 'Newsletter', 'concourio' ) . '</th><th>' . esc_html__( 'Referred', 'concourio' ) . '</th><th>' . esc_html__( 'Signed up', 'concourio' ) . '</th><th></th></tr></thead>';
@@ -669,26 +699,28 @@ class Concourio_Admin {
 			echo '<tbody class="mdc-p"><tr><td><button type="button" class="button-link mdc-did-toggle" aria-expanded="false" aria-controls="' . esc_attr( $target ) . '" title="' . esc_attr__( 'See what this participant did', 'concourio' ) . '">' . esc_html( trim( $r->first_name . ' ' . $r->last_name ) ) . ' <span class="mdc-caret" aria-hidden="true">▸</span></button>' . ( Concourio_Contest::is_winner( $contest, $r->id ) ? ' 🏆' : '' ) . '</td>';
 			echo '<td>' . esc_html( $r->email ) . '</td>';
 			echo '<td><button type="button" class="button-link mdc-did-toggle mdc-pts-btn" aria-expanded="false" aria-controls="' . esc_attr( $target ) . '" title="' . esc_attr( $d['summary'] ) . '">' . (int) $r->pts . '</button></td>';
-			echo '<td>' . self::country( $contest, $r->country ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo '<td>' . self::origin( $r->origin ) . '</td>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( '<td>' . self::country( $contest, $r->country ) . '</td>', self::allowed_html() );
+			echo wp_kses( '<td>' . self::origin( $r->origin ) . '</td>', self::allowed_html() );
 			echo '<td>' . ( $r->confirmed ? esc_html__( 'Yes', 'concourio' ) : esc_html__( 'No', 'concourio' ) ) . '</td>';
 			echo '<td>' . ( $r->newsletter ? esc_html__( 'Yes', 'concourio' ) : '—' ) . '</td>';
 			echo '<td>' . ( $r->referred_by ? esc_html__( 'Yes', 'concourio' ) : '—' ) . '</td>';
 			echo '<td>' . esc_html( Concourio_I18n::short_datetime( strtotime( $r->created_at . ' UTC' ) ) ) . '</td>';
 			echo '<td><a class="mdc-danger" href="' . esc_url( $del ) . '" onclick="return confirm(' . esc_attr( wp_json_encode( __( 'Delete this participant and all their entries?', 'concourio' ) ) ) . ')">' . esc_html__( 'Delete', 'concourio' ) . '</a></td></tr>';
-			echo '<tr class="mdc-did-row" id="' . esc_attr( $target ) . '" hidden><td colspan="10">' . $d['items'] . '</td></tr></tbody>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- construit et échappé dans participant_details().
+			echo wp_kses( '<tr class="mdc-did-row" id="' . esc_attr( $target ) . '" hidden><td colspan="10">' . $d['items'] . '</td></tr></tbody>', self::allowed_html() );
 		}
 		echo '</table>';
 
 		$pages = (int) ceil( $total / $per );
 		if ( $pages > 1 ) {
 			echo '<div class="tablenav"><div class="tablenav-pages">';
-			echo paginate_links( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses_post(
+				paginate_links(
 				array(
 					'base'    => add_query_arg( 'paged', '%#%', self::page_url( $contest, array( 's' => $q ) ) ),
 					'format'  => '',
 					'current' => $paged,
 					'total'   => $pages,
+				)
 				)
 			);
 			echo '</div></div>';
@@ -806,8 +838,8 @@ class Concourio_Admin {
 			}
 			/* translators: %s: date and time. */
 			$how = empty( $w['manual'] ) ? __( 'drawn, accepted on %s', 'concourio' ) : __( 'chosen, accepted on %s', 'concourio' );
-			echo '<div class="mdc-winner">🏆 ' . self::person( $p ) . ' <small>(' . esc_html( sprintf( $how, Concourio_I18n::short_datetime( $w['at'] ) ) ) . ')</small> '; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-			echo '<a href="' . esc_url( self::action_url( 'unwin', $contest, $p->id, $round ) ) . '" class="mdc-danger" onclick="return confirm(' . esc_attr( wp_json_encode( __( 'Remove this winner? They can no longer be drawn for this draw.', 'concourio' ) ) ) . ')">' . esc_html__( 'Remove', 'concourio' ) . '</a><div class="mdc-loyalty">' . self::loyalty_html( $p, true ) . '</div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( '<div class="mdc-winner">🏆 ' . self::person( $p ) . ' <small>(' . esc_html( sprintf( $how, Concourio_I18n::short_datetime( $w['at'] ) ) ) . ')</small> ', self::allowed_html() );
+			echo '<a href="' . esc_url( self::action_url( 'unwin', $contest, $p->id, $round ) ) . '" class="mdc-danger" onclick="return confirm(' . esc_attr( wp_json_encode( __( 'Remove this winner? They can no longer be drawn for this draw.', 'concourio' ) ) ) . ')">' . esc_html__( 'Remove', 'concourio' ) . '</a><div class="mdc-loyalty">' . wp_kses( self::loyalty_html( $p, true ), self::allowed_html() ) . '</div></div>';
 		}
 		foreach ( $pending as $w ) {
 			$p = Concourio_Participants::get( $w['pid'] );
@@ -815,10 +847,10 @@ class Concourio_Admin {
 				continue;
 			}
 			$chance = ! empty( $w['total'] ) ? round( 100 * $w['pts'] / $w['total'], 1 ) : 0;
-			echo '<div class="mdc-pending"><strong>' . esc_html__( 'Suggested by the draw:', 'concourio' ) . '</strong> ' . self::person( $p ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( '<div class="mdc-pending"><strong>' . esc_html__( 'Suggested by the draw:', 'concourio' ) . '</strong> ' . self::person( $p ), self::allowed_html() );
 			/* translators: 1: number of entries, 2: chance in percent. */
 			echo '<br><small>' . esc_html( sprintf( __( '%1$d entry(ies), %2$s%% chance', 'concourio' ), (int) ( isset( $w['pts'] ) ? $w['pts'] : 0 ), number_format_i18n( $chance, 1 ) ) . ', ' . ( $p->confirmed ? __( 'e-mail confirmed', 'concourio' ) : __( 'e-mail not confirmed', 'concourio' ) ) ) . '</small>';
-			echo '<div class="mdc-loyalty">' . self::loyalty_html( $p, true ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( '<div class="mdc-loyalty">' . self::loyalty_html( $p, true ) . '</div>', self::allowed_html() );
 			$applied = self::filters_label( isset( $w['filters'] ) ? $w['filters'] : array() );
 			if ( $applied ) {
 				/* translators: %s: exclusions applied, e.g. "giveaway sites excluded". */
@@ -984,7 +1016,7 @@ class Concourio_Admin {
 			}
 		}
 		if ( $blocks ) {
-			echo '<h2>' . esc_html__( 'Questions and polls', 'concourio' ) . '</h2>' . implode( '', $blocks ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( '<h2>' . esc_html__( 'Questions and polls', 'concourio' ) . '</h2>' . implode( '', $blocks ), self::allowed_html() );
 		}
 	}
 
@@ -1043,7 +1075,7 @@ class Concourio_Admin {
 		if ( Concourio_Contest::is_calendar( $contest ) ) {
 			/* translators: %s: average number of boxes opened. */
 			$avg = $days['people'] ? sprintf( __( 'average %s boxes', 'concourio' ), number_format_i18n( $days['n'] / $days['people'], 1 ) ) : '';
-			echo '<tr><td><span class="mdc-badge mdc-badge--sm" style="background:#16a34a">🎄</span> ' . esc_html__( 'Opened at least one box', 'concourio' ) . ( $avg ? ' <small class="mdc-muted">' . esc_html( $avg ) . '</small>' : '' ) . '</td>' . self::bar_cell( $days['people'], $total ) . '<td class="mdc-num">' . esc_html( number_format_i18n( $days['n'] ) ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( '<tr><td><span class="mdc-badge mdc-badge--sm" style="background:#16a34a">🎄</span> ' . esc_html__( 'Opened at least one box', 'concourio' ) . ( $avg ? ' <small class="mdc-muted">' . esc_html( $avg ) . '</small>' : '' ) . '</td>' . self::bar_cell( $days['people'], $total ) . '<td class="mdc-num">' . esc_html( number_format_i18n( $days['n'] ) ) . '</td></tr>', self::allowed_html() );
 		}
 		$brands = Concourio_Actions::brands();
 		$types  = Concourio_Actions::types();
@@ -1063,7 +1095,7 @@ class Concourio_Admin {
 				$extra  = '';
 			}
 			$label = '<span class="mdc-badge mdc-badge--sm" style="background:' . esc_attr( $brand[0] ) . '">' . esc_html( $brand[1] ) . '</span> ' . esc_html( $a['title'] ) . ( ! empty( $a['mandatory'] ) ? ' <span class="mdc-tag">' . esc_html__( 'required', 'concourio' ) . '</span>' : '' ) . $extra;
-			echo '<tr><td>' . $label . '</td>' . self::bar_cell( $people, $total ) . '<td class="mdc-num">' . esc_html( number_format_i18n( $pts ) ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( '<tr><td>' . $label . '</td>' . self::bar_cell( $people, $total ) . '<td class="mdc-num">' . esc_html( number_format_i18n( $pts ) ) . '</td></tr>', self::allowed_html() );
 		}
 		echo '</tbody></table>';
 	}
@@ -1089,7 +1121,7 @@ class Concourio_Admin {
 		echo '</h3><table class="widefat striped mdc-stats-table"><thead><tr><th>' . esc_html__( 'Origin', 'concourio' ) . '</th><th colspan="2">' . esc_html__( 'Participants', 'concourio' ) . '</th></tr></thead><tbody>';
 		foreach ( $rows as $r ) {
 			$label = '' === $r->origin ? '<span class="mdc-muted">' . esc_html__( 'Not recorded (before version 1.7)', 'concourio' ) . '</span>' : self::origin( $r->origin );
-			echo '<tr><td>' . $label . '</td>' . self::bar_cell( (int) $r->n, $total ) . '</tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( '<tr><td>' . $label . '</td>' . self::bar_cell( (int) $r->n, $total ) . '</tr>', self::allowed_html() );
 		}
 		echo '</tbody></table>';
 		echo '<p class="description">' . esc_html__( 'The origin is the site visitors came from before arriving on the giveaway page, or the utm_source of a tracked link (e.g. ?utm_source=newsletter). Some sites and apps hide it: those visitors count as “Direct / unknown”.', 'concourio' ) . '</p>';
@@ -1544,7 +1576,7 @@ class Concourio_Admin {
 			echo '<p class="mdc-warn">' . esc_html__( 'Last error:', 'concourio' ) . ' ' . esc_html( $info['error'] ) . '</p>';
 		}
 		/* translators: 1: DB-IP link, 2: folder. */
-		echo '<p class="description">' . sprintf( esc_html__( 'Free “IP to Country Lite” database by %1$s (CC BY 4.0 licence), a few megabytes, stored in %2$s. Lookups happen on your server: visitors’ IP addresses are sent to no one. Not needed if your site runs through Cloudflare, except for connections that bypass it.', 'concourio' ), '<a href="https://db-ip.com" target="_blank" rel="noopener">DB-IP.com</a>', '<code>wp-content/uploads/concourio/</code>' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo wp_kses( '<p class="description">' . sprintf( esc_html__( 'Free “IP to Country Lite” database by %1$s (CC BY 4.0 licence), a few megabytes, stored in %2$s. Lookups happen on your server: visitors’ IP addresses are sent to no one. Not needed if your site runs through Cloudflare, except for connections that bypass it.', 'concourio' ), '<a href="https://db-ip.com" target="_blank" rel="noopener">DB-IP.com</a>', '<code>wp-content/uploads/concourio/</code>' ) . '</p>', self::allowed_html() );
 		echo '</td></tr></table>';
 	}
 
@@ -1615,11 +1647,11 @@ class Concourio_Admin {
 		echo '<tr><th><label for="mdc-' . esc_attr( $provider ) . '-key">' . esc_html( $label ) . '</label></th><td>';
 		if ( $const ) {
 			/* translators: 1: wp-config.php, 2: constant name. */
-			echo '<p>' . sprintf( esc_html__( 'Key defined in %1$s (%2$s).', 'concourio' ), '<code>wp-config.php</code>', '<code>' . esc_html( $const ) . '</code>' ) . ' <code class="mdc-key-mask">' . esc_html( self::mask_key( constant( $const ) ) ) . '</code></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			echo wp_kses( '<p>' . sprintf( esc_html__( 'Key defined in %1$s (%2$s).', 'concourio' ), '<code>wp-config.php</code>', '<code>' . esc_html( $const ) . '</code>' ) . ' <code class="mdc-key-mask">' . esc_html( self::mask_key( constant( $const ) ) ) . '</code></p>', self::allowed_html() );
 		} else {
 			if ( $saved ) {
 				/* translators: %s: masked key, e.g. ••••••••abcde. */
-				echo '<p class="mdc-key-saved">✓ ' . sprintf( esc_html__( 'Key saved: %s', 'concourio' ), '<code class="mdc-key-mask">' . esc_html( self::mask_key( $saved ) ) . '</code>' ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				echo wp_kses( '<p class="mdc-key-saved">✓ ' . sprintf( esc_html__( 'Key saved: %s', 'concourio' ), '<code class="mdc-key-mask">' . esc_html( self::mask_key( $saved ) ) . '</code>' ) . '</p>', self::allowed_html() );
 			}
 			echo '<input type="password" autocomplete="new-password" id="mdc-' . esc_attr( $provider ) . '-key" name="' . esc_attr( $name ) . '" value="" class="regular-text" placeholder="' . ( $saved ? esc_attr__( 'Paste a new key to replace it', 'concourio' ) : '' ) . '">';
 			if ( $saved ) {
