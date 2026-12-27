@@ -17,7 +17,8 @@ $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'concou
 $concourio_ids = get_posts(
 	array(
 		'post_type'   => 'concourio',
-		'post_status' => 'any',
+		// Every status: 'any' leaves out the trash and auto-drafts.
+		'post_status' => array_keys( get_post_stati() ),
 		'numberposts' => -1,
 		'fields'      => 'ids',
 	)
@@ -29,8 +30,14 @@ foreach ( $concourio_ids as $concourio_id ) {
 foreach ( array( 'concourio_settings', 'concourio_db_version', 'concourio_newsletter_log', 'concourio_geo_db', 'concourio_migrated', 'widget_concourio_promo' ) as $concourio_opt ) {
 	delete_option( $concourio_opt );
 }
-delete_transient( 'concourio_lists_brevo' );
-delete_transient( 'concourio_lists_mailchimp' );
+
+// Temporary data (e-mail and sign-up limits, totals, lists): a new installation must not inherit it.
+$concourio_transients = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+	$wpdb->prepare( 'SELECT option_name FROM %i WHERE option_name LIKE %s', $wpdb->options, $wpdb->esc_like( '_transient_concourio_' ) . '%' )
+);
+foreach ( $concourio_transients as $concourio_transient ) {
+	delete_transient( substr( $concourio_transient, strlen( '_transient_' ) ) );
+}
 wp_clear_scheduled_hook( 'concourio_daily' );
 
 // Base de géolocalisation téléchargée.

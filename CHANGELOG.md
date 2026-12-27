@@ -2,6 +2,10 @@
 
 All notable changes to Concourio (named MD Concours before 2.0).
 
+## 2.0.3
+- CSV export: `fputcsv()` is called with an explicit, empty escape character (PHP 8.4 deprecation notice).
+- Uninstall with data removal: giveaways in the trash, auto-drafts and `concourio_*` transients are deleted too.
+
 ## 2.0.2
 - At most one e-mail (confirmation or resume link) per participant every 10 minutes.
 - Late escaping: HTML built by the admin screens is printed through `wp_kses()` with `Concourio_Admin::allowed_html()`, the promotion widget through `Concourio_Promo::allowed_html()`, widget wrappers and the rules template through `wp_kses_post()`.

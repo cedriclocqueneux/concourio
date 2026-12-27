@@ -4,7 +4,7 @@ Tags: giveaway, contest, sweepstakes, advent calendar, prize draw
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,10 @@ This plugin connects to the following third-party services, only for features yo
 RafflePress is a trademark of its owner. Concourio is an independent project: it is not affiliated with, endorsed by or sponsored by RafflePress. The name is only used to describe compatibility with existing RafflePress shortcodes and blocks. Other product names mentioned belong to their respective owners.
 
 == Changelog ==
+
+= 2.0.3 =
+* CSV export: no more PHP 8.4 deprecation notice.
+* Uninstalling with data removal also deletes giveaways in the trash, auto-drafts and temporary data.
 
 = 2.0.2 =
 * At most one e-mail (confirmation or resume link) per participant every 10 minutes, however often the sign-up form is sent.

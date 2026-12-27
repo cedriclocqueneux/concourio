@@ -1451,7 +1451,7 @@ class Concourio_Admin {
 		foreach ( $actions as $a ) {
 			$head[] = $a['title'];
 		}
-		fputcsv( $out, $head, ';' );
+		fputcsv( $out, $head, ';', '"', '' );
 
 		$offset = 0;
 		do {
@@ -1505,7 +1505,7 @@ class Concourio_Admin {
 						$line[] = $yes;
 					}
 				}
-				fputcsv( $out, array_map( array( __CLASS__, 'csv_cell' ), $line ), ';' );
+				fputcsv( $out, array_map( array( __CLASS__, 'csv_cell' ), $line ), ';', '"', '' );
 			}
 			$offset += 500;
 		} while ( count( $rows ) === 500 );
